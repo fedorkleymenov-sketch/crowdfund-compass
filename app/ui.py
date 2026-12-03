@@ -115,7 +115,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-flow {{display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem; margin:1rem 0 .4rem 0;}}
 .cc-flow > div {{background:#fff; border:1px solid {LINE}; border-radius:16px; padding:1.2rem 1rem; text-align:center; position:relative;}}
 .cc-flow > div:not(:last-child)::after {{content:'→'; position:absolute; right:-1.25rem; top:40%; color:{TEAL}; font-weight:800; font-size:1.2rem;}}
-.cc-flow span {{display:block; font-size:2.2rem; margin-bottom:.4rem;}}
+.cc-flow .cc-ic {{display:inline-flex;}}
 .cc-flow b {{color:{INK}; font-size:1rem;}}
 .cc-big3 {{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0;}}
 .cc-big3 > div {{background:#fff; border:1px solid {LINE}; border-radius:16px; padding:1.3rem 1.2rem;}}
@@ -123,7 +123,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-big3 .t {{font-size:.95rem; color:{INK}; margin-top:.3rem; line-height:1.4;}}
 .cc-verdicts {{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0;}}
 .cc-verdicts > div {{background:#fff; border:1px solid {LINE}; border-radius:16px; padding:1rem 1.1rem;}}
-.cc-verdicts span:last-child {{display:block; margin-top:.55rem; color:{INK}; font-size:.95rem; line-height:1.4;}}
+.cc-verdicts > div > span:last-child {{display:block; margin-top:.55rem; color:{INK}; font-size:.95rem; line-height:1.4;}}
 .cc-keep {{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0;}}
 .cc-keep > div {{background:#F1F4F8; border-radius:14px; padding:.9rem 1rem; font-size:.92rem; color:{INK}; line-height:1.45;}}
 .cc-try {{display:inline-block; margin-top:.7rem; color:#fff !important; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:.3rem .9rem; font-size:.9rem;}}
@@ -134,6 +134,8 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-compass .cc-needle, .cc-compass .cc-needle-static {{transform-box: view-box; transform-origin: 110px 112px;}}
 .cc-compass .cc-needle {{animation: ccswing 1.2s cubic-bezier(.2,.9,.25,1.15) both;}}
 .cc-dial {{display:flex; align-items:center; gap:1.1rem; flex-wrap:wrap; margin-top:.6rem;}}
+.cc-ic {{display:inline-flex; align-items:center; justify-content:center; width:3rem; height:3rem; border-radius:14px; background:{TEAL_SOFT};}}
+.cc-flow .cc-ic {{margin-bottom:.55rem;}}
 .cc-proof {{display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:.4rem 0 1rem 0;}}
 .cc-proof > div {{background:#fff; border:1px solid {LINE}; border-radius:14px; padding:1rem;}}
 .cc-proof .n {{font-size:1.6rem; font-weight:800; color:{TEAL}; letter-spacing:-.02em;}}
@@ -243,8 +245,32 @@ def compass(mid, low, high, colour, ghost=None, size=230):
             f"{ghost_svg}{needle(mid, colour, 'cc-needle')}"
             f"<circle cx='{cx}' cy='{cy}' r='7' fill='#fff' stroke='{NAVY}' stroke-width='2.5'/></svg>")
 
-def door(icon, title, text):
-    return f"<div class='cc-door'><div class='ic'>{icon}</div><h3>{title}</h3><p>{text}</p></div>"
+# Line icons (our own simple SVG drawings, 24x24, drawn in the current text colour) instead of emojis
+_ICON_PATHS = {
+    "founder": "<path d='M3 20 L9.5 9 L13 14.5 L15.5 11.5 L21 20 Z'/><path d='M15.5 11.5 V3.5 L20 5.3 L15.5 7.1'/>",          # summit with a flag
+    "coach": "<circle cx='8' cy='8' r='3'/><circle cx='16.5' cy='9' r='2.4'/><path d='M2.5 20c0-3.4 2.5-5.6 5.5-5.6s5.5 2.2 5.5 5.6'/><path d='M14.2 20c0-2.7 1.5-4.5 3.9-4.5 2.2 0 3.6 1.7 3.6 4.5'/>",
+    "data": "<ellipse cx='12' cy='5.5' rx='7.5' ry='2.8'/><path d='M4.5 5.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6'/><path d='M4.5 11.5v6c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-6'/>",
+    "inputs": "<path d='M10 6.5h10M10 12h10M10 17.5h10'/><path d='M3.5 6.5l1.6 1.6 2.6-2.8M3.5 12l1.6 1.6 2.6-2.8M3.5 17.5l1.6 1.6 2.6-2.8'/>",
+    "model": "<circle cx='5' cy='12' r='2'/><circle cx='12' cy='5' r='2'/><circle cx='12' cy='19' r='2'/><circle cx='19' cy='12' r='2'/><path d='M6.5 10.6l4-4M6.5 13.4l4 4M13.5 6.4l4 4M13.5 17.6l4-4M7 12h10'/>",
+    "compass": "<circle cx='12' cy='12' r='9'/><path d='M12 6.2 L14.3 12 L12 17.8 L9.7 12 Z'/>",
+    "pattern": "<circle cx='5.5' cy='17' r='1.3'/><circle cx='9' cy='13.5' r='1.3'/><circle cx='12.5' cy='14.5' r='1.3'/><circle cx='15.5' cy='9.5' r='1.3'/><circle cx='19' cy='7' r='1.3'/><path d='M3.5 19.5 L20.5 4.5' stroke-dasharray='2 2.2'/>",
+    "range": "<path d='M4 12h16M4 8.5v7M20 8.5v7'/><circle cx='12' cy='12' r='2.2'/>",
+    "hidden": "<path d='M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z'/><circle cx='12' cy='12' r='2.8'/><path d='M4 4l16 16'/>",
+    "sliders": "<path d='M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1'/><circle cx='15' cy='6.5' r='2'/><circle cx='9' cy='12' r='2'/><circle cx='17' cy='17.5' r='2'/>",
+    "slot": "<circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3.2' fill='currentColor'/>",
+}
+
+def icon(name, size=20, colour=TEAL, stroke=1.8):
+    """One of our line icons as inline SVG."""
+    return (f"<svg viewBox='0 0 24 24' width='{size}' height='{size}' fill='none' stroke='{colour}' stroke-width='{stroke}' "
+            f"stroke-linecap='round' stroke-linejoin='round' style='color:{colour};vertical-align:-0.18em' aria-hidden='true'>{_ICON_PATHS[name]}</svg>")
+
+def icon_badge(name, size=26):
+    """An icon in a soft teal circle (doors, How it works)."""
+    return f"<span class='cc-ic'>{icon(name, size)}</span>"
+
+def door(icon_name, title, text):
+    return f"<div class='cc-door'>{icon_badge(icon_name)}<h3>{title}</h3><p>{text}</p></div>"
 
 def chart_theme():
     """One Altair style for every chart in the app."""

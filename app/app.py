@@ -397,7 +397,7 @@ def what_if(c, r):
     hi_goal = int(max(c["goal_usd"] * 3, lo_goal + 1000))
     step_goal = 10 ** max(2, len(str(int(c["goal_usd"]))) - 3)
     with st.container(border=True, key="whatif_box"):
-        st.markdown("<div id='try' style='scroll-margin-top:1rem'></div><span class='cc-eyebrow' style='color:#0F6E56'>🎛️ Try it yourself</span>"
+        st.markdown(f"<div id='try' style='scroll-margin-top:1rem'></div><span class='cc-eyebrow' style='color:#0F6E56'>{ui.icon('sliders', 15)} Try it yourself</span>"
                     "<div class='cc-h' style='margin-top:.2rem;font-size:1.2rem'>What if you changed your plan?</div>", unsafe_allow_html=True)
         a, b = st.columns(2)
         goal = a.slider("Funding goal (USD)", lo_goal, hi_goal, int(min(max(c["goal_usd"], lo_goal), hi_goal)), step=step_goal, key=f"wi_goal_{k}",
@@ -495,7 +495,8 @@ def cohort_table(scored, n_coach):
 
 PAGES = ["Home", "Check-up", "Coach view", "How it works"]
 OLD = {"Goal optimizer": "Check-up", "Similar campaigns": "Check-up", "Benchmarks": "Check-up"}     # old deep links still work
-NAV = {"Home": "🏠 Home", "Check-up": "🚀 Check-up", "Coach view": "🧭 Coach view", "How it works": "🔍 How it works"}
+NAV = {"Home": "Home", "Check-up": "Check-up", "Coach view": "Coach view", "How it works": "How it works"}
+NAV_ICON = {"Home": ":material/home:", "Check-up": ":material/explore:", "Coach view": ":material/groups:", "How it works": ":material/info:"}
 page = st.query_params.get("page", "Home")
 page = OLD.get(page, page)
 if page not in PAGES:
@@ -510,7 +511,7 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small", key
     st.markdown(ui.header(), unsafe_allow_html=True, width="content")
     st.space("stretch")
     for target in PAGES:
-        st.button(NAV[target], on_click=go, args=(target,), disabled=page == target, key=f"nav_{target}", width="content")
+        st.button(NAV[target], icon=NAV_ICON[target], on_click=go, args=(target,), disabled=page == target, key=f"nav_{target}", width="content")
 
 
 #### Home
@@ -524,7 +525,7 @@ Crowdfund Compass checks a plan before it goes live and tells you what to change
     founder, coach = st.columns(2, gap="medium")
     # Left door: the founder, with the example campaign scored live by the same check() as the Check-up page
     with founder:
-        st.markdown(ui.door("🚀", "I'm a founder", "Check my campaign in two minutes: a clear verdict, my chance, and the one change that helps most."), unsafe_allow_html=True)
+        st.markdown(ui.door("founder", "I'm a founder", "Check my campaign in two minutes: a clear verdict, my chance, and the one change that helps most."), unsafe_allow_html=True)
         ex = dict(DEFAULT, cat_id=int(CATS[(CATS.parent == DEFAULT["parent"]) & (CATS.name == DEFAULT["cat_name"])].cat_id.iloc[0]),
                   launch_date=pd.Timestamp(DEFAULT["launch_date"]))
         rx = check(ex)
@@ -540,7 +541,7 @@ Crowdfund Compass checks a plan before it goes live and tells you what to change
         st.button("Check my campaign →", type="primary", on_click=go, args=("Check-up", dict(DEFAULT)), width="stretch", key="home_example")
     # Right door: the coach, with the example cohort scored by the same score_cohort() as the Coach view
     with coach:
-        st.markdown(ui.door("🧭", "I'm a coach", "Rank a whole cohort and see who needs my time first, and what each team should fix."), unsafe_allow_html=True)
+        st.markdown(ui.door("coach", "I'm a coach", "Rank a whole cohort and see who needs my time first, and what each team should fix."), unsafe_allow_html=True)
         sc, _ = score_cohort(EXAMPLE_COHORT, CODE_VERSION)
         n_home = int(round(len(sc) * META["verdict"]["default_capacity"]))
         cohort = cohort_table(sc, n_home)
@@ -590,7 +591,7 @@ if page == "Check-up":
                         f"{ui.before_after(f['mid_before'], f['mid'], 'Your plan', 'With this change')}"
                         f"<span class='cc-gain'>{gain_text(f)}</span>"
                         f"<div class='sub' style='margin-top:.5rem'>Funded campaigns did this more often.{groundwork}</div>"
-                        f"<a class='cc-try' href='#try'>🎛️ Try your own changes ↓</a></div>", unsafe_allow_html=True)
+                        f"<a class='cc-try' href='#try'>{ui.icon('sliders', 16, '#FFFFFF')} Try your own changes ↓</a></div>", unsafe_allow_html=True)
         else:
             st.markdown("<div class='cc-card cc-fade'><span class='cc-eyebrow'>Your best move</span><div class='cc-h'>No single change stands out</div>"
                         "<span class='cc-note'>None of the changes we test adds 2 points. Try your own below.</span></div>", unsafe_allow_html=True)
@@ -632,7 +633,7 @@ if page == "Check-up":
             st.caption("Patterns in past campaigns, not causes. One change is tried at a time, never a goal below your minimum budget.")
     # Go deeper: the former Goal optimizer and Similar campaigns pages (Benchmarks removed 03.12: it did not help a decision)
     st.markdown("<div class='cc-h' style='margin-top:1.4rem;font-size:1.2rem'>Go deeper</div>", unsafe_allow_html=True)
-    t1, t2 = st.tabs(["🎯 Find your goal", "🔎 Similar past campaigns"])
+    t1, t2 = st.tabs([":material/flag: Find your goal", ":material/travel_explore: Similar past campaigns"])
     with t1:
         goal_tab(c)
     with t2:
@@ -674,12 +675,12 @@ if page == "Coach view":
         summary = " ".join(f"<span>{ui.badge(v)} {counts.get(v, 0)}</span>" for v in ("Rethink", "Adjust", "Launch"))
         st.markdown(f"<div class='cc-counts' style='margin:.4rem 0 .8rem 0'>{summary}</div>", unsafe_allow_html=True)
         coach_map(out, n_coach)
-        cutoff = f"<div class='cc-cutoff'>✂ Your capacity: {n_coach} {'team' if n_coach == 1 else 'teams'} · above this line = coaching slot</div>"
+        cutoff = f"<div class='cc-cutoff'>Your capacity: {n_coach} {'team' if n_coach == 1 else 'teams'} · above this line = coaching slot</div>"
         if n_coach == 0:
             st.markdown(cutoff, unsafe_allow_html=True)
         for i, row in out.iterrows():
             rank = row["Risk rank"]
-            slot = "🎯 " if rank <= n_coach else ""
+            slot = ui.icon("slot", 15) + " " if rank <= n_coach else ""
             st.markdown(
                 f"<div class='cc-queue-row'><b>{slot}#{rank}</b><strong>{escape(row['Campaign'])}</strong>"
                 f"{ui.badge(row['Verdict'])}<span>{row['Middle estimate (%)']}%</span>"
@@ -713,11 +714,11 @@ if page == "How it works":
                 "<span class='cc-note' style='font-size:1rem'>We studied 489,000 past Kickstarter campaigns to learn what funded ones did differently.</span>",
                 unsafe_allow_html=True)
     # 1. The idea in four icons
-    st.markdown("""<div class='cc-flow cc-fade'>
-<div><span>📦</span><b>489,000 past campaigns</b></div>
-<div><span>🔎</span><b>32 things known before launch</b></div>
-<div><span>🤖</span><b>A model learns the patterns</b></div>
-<div><span>✅</span><b>Your verdict and best move</b></div></div>""", unsafe_allow_html=True)
+    st.markdown(f"""<div class='cc-flow cc-fade'>
+<div>{ui.icon_badge('data')}<br><b>489,000 past campaigns</b></div>
+<div>{ui.icon_badge('inputs')}<br><b>32 things known before launch</b></div>
+<div>{ui.icon_badge('model')}<br><b>A model learns the patterns</b></div>
+<div>{ui.icon_badge('compass')}<br><b>Your verdict and best move</b></div></div>""", unsafe_allow_html=True)
     # 2. Can you trust it? Three numbers, one line each
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>Can you trust it?</div>", unsafe_allow_html=True)
     st.markdown(f"""<div class='cc-big3 cc-fade'>
@@ -731,12 +732,12 @@ if page == "How it works":
                 f"<div>{ui.badge('Rethink')}<span>Among the riskiest plans. Talk to a coach first.</span></div></div>", unsafe_allow_html=True)
     # 4. Keep in mind: three one-liners
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>Keep in mind</div>"
-                "<div class='cc-keep'><div>🧭 <b>Patterns, not causes.</b> It shows what funded campaigns did, not what makes them succeed.</div>"
-                "<div>📏 <b>The ranking is solid, the % is rough.</b> That is why you see a range.</div>"
-                "<div>🙈 <b>Many failed campaigns are hidden.</b> Our data misses about half of them.</div></div>", unsafe_allow_html=True)
+                f"<div class='cc-keep'><div>{ui.icon('pattern', 18)} <b>Patterns, not causes.</b> It shows what funded campaigns did, not what makes them succeed.</div>"
+                f"<div>{ui.icon('range', 18)} <b>The ranking is solid, the % is rough.</b> That is why you see a range.</div>"
+                f"<div>{ui.icon('hidden', 18)} <b>Many failed campaigns are hidden.</b> Our data misses about half of them.</div></div>", unsafe_allow_html=True)
     # 5. Everything else, folded: for profs and the curious
     st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
-    with st.expander("🔬 For the curious: test results, calibration, limits and methods"):
+    with st.expander(":material/science: For the curious: test results, calibration, limits and methods"):
         st.markdown(f"""<div class='cc-proof'>
 <div><div class='n'>{T['auc_within_category_2025']:.2f}</div><div class='t'><b>AUC within category</b>, 2025 test ({T['auc_within_category_2026h1']:.2f} on Jan–Jun 2026). Above 0.85 = high on the course's scale.</div></div>
 <div><div class='n'>{T['accuracy_2025'] * 100:.0f}%</div><div class='t'><b>Accuracy</b> on 2025, against 71% for always saying "funded".</div></div>

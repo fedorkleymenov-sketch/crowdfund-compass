@@ -344,13 +344,6 @@ def goal_tab(c):
             st.markdown(f"<div class='cc-next'><span class='cc-eyebrow'>Recommended goal</span><div class='big' style='font-size:1.7rem'>${(c['goal_usd'] if keep else rec.goal):,.0f}</div>"
                         f"<div class='sub'>{'Keep your goal.' if keep else 'The highest goal that stays out of the riskiest group.'} "
                         f"Estimate {rec.mid:.0f}% (range {rec.low:.0f}–{rec.high:.0f}%).{why}</div></div>", unsafe_allow_html=True)
-        rows = ""
-        for label, g in [("Minimum budget", c["min_budget_usd"]), ("Your goal", c["goal_usd"]), ("Your goal + 50%", c["goal_usd"] * 1.5)]:
-            row = exact.iloc[(exact.goal - max(g, 100)).abs().argmin()]                  # as Check-up scores this figure
-            shown = f"${g:,.0f}" + (" (scored at $100, the smallest goal)" if g < 100 else "")
-            rows += (f"<div style='display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid {ui.LINE}'><span><b>{label}</b><br>"
-                     f"<span class='cc-note'>{shown}</span></span><span style='text-align:right'><b>{row.mid:.0f}%</b><br><span class='cc-note'>{row.low:.0f}–{row.high:.0f}%</span></span></div>")
-        st.markdown(f"<div class='cc-card'><span class='cc-eyebrow'>{ui.tip('Chance at three goals', TIP_CHANCE)}</span>{rows}</div>", unsafe_allow_html=True)
 
 
 def similar_tab(c):
@@ -383,35 +376,6 @@ def similar_tab(c):
     st.markdown(f"<div class='cc-grid'>{cards}</div>", unsafe_allow_html=True)
     st.markdown(f"<p class='cc-note' style='margin-top:.9rem'>Drawn from {sm['n']:,} campaigns launched from 2023 to June 2026. Source: public Kickstarter listings "
                 f"collected by Web Robots (webrobots.io/kickstarter-datasets). No creator names are stored.</p>", unsafe_allow_html=True)
-
-
-def bench_tab(default_parent):
-    """Official funding rates and what funded campaigns look like (was the Benchmarks page). Unchanged."""
-    parents = sorted(META["official_rate"])
-    parent = st.selectbox("Main category", parents, index=parents.index(default_parent), key="bench_parent")
-    rate = META["official_rate"][parent]
-    a, b = st.columns([2, 5], gap="large")
-    a.markdown(f"<div class='cc-card cc-fade'><span class='cc-eyebrow'>{ui.tip('Official funding rate', 'Share of all campaigns ever launched in this category that reached their goal. Source: Kickstarter.')}</span>"
-               f"<div style='font-size:2.6rem;font-weight:800;color:{ui.INK}'>{rate * 100:.0f}%</div><span class='cc-note'>of all {META['official_launched'][parent]:,} {parent} "
-               f"campaigns ever launched on Kickstarter. All categories: 43%. All-time average; recent rates are higher.</span></div>", unsafe_allow_html=True)
-    off = pd.DataFrame({"Category": parents, "rate": [META["official_rate"][p] * 100 for p in parents]}); off["picked"] = off.Category == parent
-    chart = alt.Chart(off).mark_bar(cornerRadiusEnd=5, height=16).encode(
-        x=alt.X("rate:Q", title="Official funding rate, all time (%)", scale=alt.Scale(domain=[0, 80])), y=alt.Y("Category:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False, labelLimit=160)),
-        color=alt.condition(alt.datum.picked, alt.value(ui.TEAL), alt.value("#CBD3DC")), tooltip=["Category", alt.Tooltip("rate:Q", title="Funded (%)", format=".0f")])
-    b.altair_chart(chart.properties(height=420), width='stretch')
-    st.markdown(f"<div class='cc-h'>What funded {parent} campaigns look like</div><span class='cc-note'>Funded campaigns launched 2023 to June 2026 ('typical' = median).</span>",
-                unsafe_allow_html=True)
-    B = META["benchmarks"]; rows = [("All " + parent, B["parent"][parent])]
-    for _, r in CATS[CATS.parent == parent].iterrows():
-        if str(r.cat_id) in B["category"]: rows.append((r["name"], B["category"][str(r.cat_id)]))
-    table = pd.DataFrame([{"Category": n, "Funded campaigns": p["n"], "Typical goal (USD)": round(p["median_goal"]), "Typical amount raised (USD)": round(p["median_raised"]),
-                           "Typical length (days)": round(p["median_days"]), "With pre-launch page (%)": round(p["prelaunch"] * 100),
-                           "With video (%)": round(p["video"] * 100), "First-time creators (%)": round(p["first_timer"] * 100)} for n, p in rows])
-    st.dataframe(table, hide_index=True, width='stretch',
-                 column_config={"Typical goal (USD)": st.column_config.NumberColumn(format="$%d"), "Typical amount raised (USD)": st.column_config.NumberColumn(format="$%d"),
-                                "With pre-launch page (%)": st.column_config.ProgressColumn(format="%d%%", min_value=0, max_value=100),
-                                "With video (%)": st.column_config.ProgressColumn(format="%d%%", min_value=0, max_value=100)})
-    st.markdown("<span class='cc-note'>Sources: Kickstarter stats page (1 January 2026); public listings collected by Web Robots.</span>", unsafe_allow_html=True)
 
 
 #### Small display helpers (final redesign, 03.12): they only format numbers that check() already computed
@@ -572,15 +536,13 @@ if page == "Check-up":
         st.download_button("⬇ Download my result card", result_card(c, r).encode("utf-8"), file_name="crowdfund_compass_result.html",
                            mime="text/html", width="stretch")
         # Layer 3: details, folded
-        with st.expander("Details: what drives this result"):
-            st.markdown(ui.range_bar(r["low"] * 100, r["mid"] * 100, r["high"] * 100, colour, r["low_is_official"]), unsafe_allow_html=True)
-            st.caption(RANGE_LABELS)
+        with st.expander("Why this result?"):
             def weak_note(area):
                 """One line under a weak bar when no single change in that area helps much."""
                 if float(r["areas"][area]) > 25: return ""
                 g = r["area_best"].get(area, 0)
-                if g < 2: return "Weak, but no single change here is linked to 2 more points. It is the overall set-up, not one setting."
-                if g < 8: return f"Weak, yet the best single change here adds only about {int(g)} points: within the limits you set, the plan stays far from what is typical."
+                if g < 2: return "Weak, but no single change here helps: it is the overall set-up."
+                if g < 8: return f"Weak, and the best single change here adds only about {int(g)} points."
                 return ""
             bars = "".join(ui.bar(a_, sub, float(r["areas"][a_]), weak_note(a_)) for a_, sub in LEVERS.items())
             st.markdown(f"<span class='cc-eyebrow'>What you can change</span><span class='cc-note'> · compared with recent campaigns, 50 = typical</span>"
@@ -591,23 +553,21 @@ if page == "Check-up":
             product = f"<b>Product type:</b> campaigns for this kind of product have done {'well' if market > 60 else 'about average' if market > 25 else 'poorly'} on Kickstarter."
             st.markdown(f"<span class='cc-eyebrow'>What you cannot change before launch</span><div style='margin-top:.5rem'><span class='cc-chip'>{founder}</span>"
                         f"<span class='cc-chip'>{product}</span></div><span class='cc-note'>{FOUNDER_CONTROL}.</span>", unsafe_allow_html=True)
-        with st.expander("Why this result?"):
             up = r["shap"][r["shap"] > 0.03].sort_values(ascending=False).head(4); down = r["shap"][r["shap"] < -0.03].head(4)
+            st.markdown("<div style='height:.4rem'></div><span class='cc-eyebrow'>What helps and what holds you back</span>", unsafe_allow_html=True)
             a, b = st.columns(2)
             a.markdown("**Helps your chances**\n\n" + ("\n".join(f"- {LABELS.get(k, k).capitalize()}" for k in up.index) or "- Nothing stands out"))
             b.markdown("**Holds your chances back**\n\n" + ("\n".join(f"- {LABELS.get(k, k).capitalize()}" for k in down.index) or "- Nothing stands out"))
             steps, level = tree_path(r["X"].iloc[0])
             st.markdown("**In three steps:** " + " → ".join(steps) + f" → campaigns on this path had a **{level}** funding rate.")
             st.caption("Patterns in past campaigns, not causes. One change is tried at a time, never a goal below your minimum budget.")
-    # Go deeper: the former Goal optimizer, Similar campaigns and Benchmarks pages
+    # Go deeper: the former Goal optimizer and Similar campaigns pages (Benchmarks removed 03.12: it did not help a decision)
     st.markdown("<div class='cc-h' style='margin-top:1.4rem;font-size:1.2rem'>Go deeper</div>", unsafe_allow_html=True)
-    t1, t2, t3 = st.tabs(["🎯 Find your goal", "🔎 Similar past campaigns", "📊 Your category"])
+    t1, t2 = st.tabs(["🎯 Find your goal", "🔎 Similar past campaigns"])
     with t1:
         goal_tab(c)
     with t2:
         similar_tab(c)
-    with t3:
-        bench_tab(c["parent"])
 
 
 #### Coach view: the coach's door

@@ -326,14 +326,14 @@ def goal_tab(c):
     with right:
         if rec is None:
             st.markdown(f"<div class='cc-card'><span class='cc-eyebrow'>Recommended goal</span><div class='cc-h' style='color:{ui.RED}'>None covers your budget</div>"
-                        "<span class='cc-note'>At any goal that covers your minimum budget, this plan stays in the riskiest group. The goal is not the main problem: look at the check-up.</span></div>", unsafe_allow_html=True)
+                        "<span class='cc-note'>Even the lowest goal that covers your budget stays among the riskiest. The goal is not the main problem.</span></div>", unsafe_allow_html=True)
         else:
             keep = rec.goal == here.goal
             atmin = exact.iloc[(exact.goal - c["min_budget_usd"]).abs().argmin()]
-            why = (f" A lower goal would raise the chance a little ({atmin.mid:.0f}% at your minimum budget), but you would also ask for less money."
+            why = (f" A goal at your minimum budget: {atmin.mid:.0f}%, but less money."
                    if keep and c["min_budget_usd"] < c["goal_usd"] * 0.98 else "")
             st.markdown(f"<div class='cc-next'><span class='cc-eyebrow'>Recommended goal</span><div class='big' style='font-size:1.7rem'>${(c['goal_usd'] if keep else rec.goal):,.0f}</div>"
-                        f"<div class='sub'>{'Keep your goal: it is outside the riskiest group.' if keep else 'The highest goal that covers your minimum budget and stays out of the riskiest group.'} "
+                        f"<div class='sub'>{'Keep your goal.' if keep else 'The highest goal that stays out of the riskiest group.'} "
                         f"Estimate {rec.mid:.0f}% (range {rec.low:.0f}–{rec.high:.0f}%).{why}</div></div>", unsafe_allow_html=True)
         rows = ""
         for label, g in [("Minimum budget", c["min_budget_usd"]), ("Your goal", c["goal_usd"]), ("Your goal + 50%", c["goal_usd"] * 1.5)]:
@@ -390,8 +390,7 @@ def bench_tab(default_parent):
         x=alt.X("rate:Q", title="Official funding rate, all time (%)", scale=alt.Scale(domain=[0, 80])), y=alt.Y("Category:N", sort="-x", title=None, axis=alt.Axis(labelOverlap=False, labelLimit=160)),
         color=alt.condition(alt.datum.picked, alt.value(ui.TEAL), alt.value("#CBD3DC")), tooltip=["Category", alt.Tooltip("rate:Q", title="Funded (%)", format=".0f")])
     b.altair_chart(chart.properties(height=420), width='stretch')
-    st.markdown(f"<div class='cc-h'>What funded {parent} campaigns look like</div><span class='cc-note'>From funded campaigns in our data, launched from 2023 to June 2026. "
-                "We hold about 85% of all funded campaigns, so these figures describe funded campaigns fairly well, though coverage differs by year and category. Funding rates from our data are not shown: it misses too many failed campaigns.</span>",
+    st.markdown(f"<div class='cc-h'>What funded {parent} campaigns look like</div><span class='cc-note'>Funded campaigns launched 2023 to June 2026 ('typical' = median).</span>",
                 unsafe_allow_html=True)
     B = META["benchmarks"]; rows = [("All " + parent, B["parent"][parent])]
     for _, r in CATS[CATS.parent == parent].iterrows():
@@ -403,8 +402,7 @@ def bench_tab(default_parent):
                  column_config={"Typical goal (USD)": st.column_config.NumberColumn(format="$%d"), "Typical amount raised (USD)": st.column_config.NumberColumn(format="$%d"),
                                 "With pre-launch page (%)": st.column_config.ProgressColumn(format="%d%%", min_value=0, max_value=100),
                                 "With video (%)": st.column_config.ProgressColumn(format="%d%%", min_value=0, max_value=100)})
-    st.markdown("<span class='cc-note'>'Typical' = median. Many funded campaigns set a low goal on purpose and raise several times that amount. "
-                "Sources: Kickstarter stats page (last updated 1 January 2026); public Kickstarter listings collected by Web Robots.</span>", unsafe_allow_html=True)
+    st.markdown("<span class='cc-note'>Sources: Kickstarter stats page (1 January 2026); public listings collected by Web Robots.</span>", unsafe_allow_html=True)
 
 
 #### Small display helpers (final redesign, 03.12): they only format numbers that check() already computed
@@ -426,8 +424,7 @@ def what_if(c, r):
     hi_goal = int(max(c["goal_usd"] * 3, lo_goal + 1000))
     step_goal = 10 ** max(2, len(str(int(c["goal_usd"]))) - 3)
     with st.container(border=True):
-        st.markdown("<span class='cc-eyebrow'>Try it yourself</span><div class='cc-h' style='margin-top:.2rem'>What if you changed your plan?</div>"
-                    "<span class='cc-note'>Move the controls and watch the chance change. Your plan itself stays as it is.</span>", unsafe_allow_html=True)
+        st.markdown("<span class='cc-eyebrow'>Try it yourself</span><div class='cc-h' style='margin-top:.2rem'>What if you changed your plan?</div>", unsafe_allow_html=True)
         a, b = st.columns(2)
         goal = a.slider("Funding goal (USD)", lo_goal, hi_goal, int(min(max(c["goal_usd"], lo_goal), hi_goal)), step=step_goal, key=f"wi_goal_{k}",
                         help="Never below your minimum budget.")
@@ -443,12 +440,11 @@ def what_if(c, r):
         st.markdown(f"<div class='cc-whatif'>{ui.before_after(r['mid'] * 100, mid2 * 100, 'Your plan', 'What-if version', dark=False)}</div>", unsafe_allow_html=True)
         diff = round(mid2 * 100) - round(r["mid"] * 100)
         if not changed:
-            st.caption("Change something above to compare.")
+            st.caption("Move a control to compare.")
         else:
             risky = float(lo2[0]) < META["verdict"]["reference_cut"]
-            st.caption(f"{'+' if diff >= 0 else ''}{diff} points against your plan. Range {pct(float(lo2[0]))}–{pct(float(hi2[0]))}."
-                       + (" This version would be among the riskiest plans (Rethink)." if risky else "")
-                       + " Patterns in past campaigns, not a promise.")
+            st.caption(f"{'+' if diff >= 0 else ''}{diff} points · range {pct(float(lo2[0]))}–{pct(float(hi2[0]))}"
+                       + (" · among the riskiest plans (Rethink)" if risky else ""))
 
 def result_card(c, r):
     """A one-page summary to download (HTML, opens in any browser and prints to PDF)."""
@@ -532,36 +528,33 @@ if page == "Check-up":
         st.markdown("<a class='cc-jump' href='#result'>See my result ↓</a>", unsafe_allow_html=True)
     r = check(c)
     colour = ui.VERDICT[r["verdict"]]
-    explain = {"Launch": "Not among the riskiest plans, and no single change adds much. Not a guarantee: read the range.",
-               "Adjust": "One change is linked to a clearly higher chance. Worth doing before you launch.",
-               "Rethink": "Among the riskiest plans. Rethink it before launching, ideally with a coach."}[r["verdict"]]
+    explain = {"Launch": "No change stands out. Not a guarantee.",
+               "Adjust": "One change is linked to a clearly higher chance.",
+               "Rethink": "Among the riskiest plans. Talk to a coach first."}[r["verdict"]]
     with right:
         # Layer 1: verdict, one number, one action
         st.markdown(f"<div id='result' style='scroll-margin-top:1rem'></div><div class='cc-verdict cc-fade' style='border-top:5px solid {colour}'>"
                     f"<div class='head'>{ui.badge(r['verdict'])}<span class='cc-note'>{escape(c['name'] if len(c['name']) <= 48 else c['name'][:46].rstrip() + '…')}</span></div>"
                     f"<div class='title'>{ui.HEADLINE[r['verdict']]}</div><span class='cc-note'>{explain}</span>"
                     f"<div style='display:flex;align-items:flex-end;gap:1rem;margin-top:.9rem'><span class='pct' style='color:{colour}'>{pct(r['mid'])}</span>"
-                    f"<span class='pctl'>{ui.tip('our estimate of the chance to reach your goal', TIP_CHANCE)}</span></div>"
+                    f"<span class='pctl'>{ui.tip('chance to reach your goal', TIP_CHANCE)}</span></div>"
                     f"{ui.simple_range(r['low'] * 100, r['mid'] * 100, r['high'] * 100, colour)}</div>", unsafe_allow_html=True)
         if r["fixes"]:
             f = r["fixes"][0]
-            groundwork = (" It stands for groundwork: building an audience before launch."
-                          if f["lever"] in ("Pre-launch page", "Preparation") else "")
+            groundwork = (" It stands for building an audience early." if f["lever"] in ("Pre-launch page", "Preparation") else "")
             st.markdown(f"<div class='cc-next cc-fade'><span class='cc-eyebrow'>Your best move</span><div class='big' style='font-size:1.35rem'>{escape(f['change'])}</div>"
                         f"{ui.before_after(f['mid_before'], f['mid'], 'Your plan', 'With this change')}"
                         f"<span class='cc-gain'>{gain_text(f)}</span>"
-                        f"<div class='sub' style='margin-top:.5rem'>Campaigns that did this were funded more often.{groundwork}</div></div>", unsafe_allow_html=True)
+                        f"<div class='sub' style='margin-top:.5rem'>Funded campaigns did this more often.{groundwork}</div></div>", unsafe_allow_html=True)
             if len(r["fixes"]) > 1:
                 chips = "".join(f"<span class='cc-chip'><b>{escape(x['change'])}</b> · {x['mid_before']:.0f}% → {x['mid']:.0f}%</span>" for x in r["fixes"][1:])
                 st.markdown(f"<span class='cc-eyebrow'>Also worth trying</span><div style='margin:.4rem 0 .6rem 0'>{chips}</div>", unsafe_allow_html=True)
         else:
             st.markdown("<div class='cc-card cc-fade'><span class='cc-eyebrow'>Your best move</span><div class='cc-h'>No single change stands out</div>"
-                        "<span class='cc-note'>None of the changes we test (goal, length, launch day, video, pre-launch page, preparation, title, blurb) "
-                        "is linked to 2 more points. Try your own changes below.</span></div>", unsafe_allow_html=True)
+                        "<span class='cc-note'>None of the changes we test adds 2 points. Try your own below.</span></div>", unsafe_allow_html=True)
         market = float(r["areas"]["Market"])
         if market <= 15:
-            st.warning("**Is Kickstarter the right route?** This type of product has rarely been funded on Kickstarter (typical examples: apps, software, "
-                       "web platforms, restaurants, drinks). In past campaigns, changing the set-up rarely made up for that.")
+            st.warning("**Is Kickstarter the right route?** Products like this (apps, software, restaurants, drinks) rarely get funded there, whatever the set-up.")
         # Layer 2: try it yourself, download
         what_if(c, r)
         st.download_button("⬇ Download my result card", result_card(c, r).encode("utf-8"), file_name="crowdfund_compass_result.html",

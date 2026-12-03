@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowdfund Compass · Group 11</title>
+<link rel="stylesheet" href="css/deck.css">
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body data-look="night">
+<!-- the backdrop under every slide: night or day colour, two soft lights and an Alpine contour map that drifts slowly -->
+<svg id="bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="g1" cx="8%" cy="0%" r="70%"><stop offset="0" style="stop-color:var(--glow1)"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="100%" cy="100%" r="70%"><stop offset="0" style="stop-color:var(--glow2)"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect class="base" width="1600" height="900"/>
+  <rect width="1600" height="900" fill="url(#g1)"/>
+  <rect width="1600" height="900" fill="url(#g2)"/>
+  <g class="topo" id="topo"></g>
+</svg>
+<div id="stage"></div>
+<div id="toast" hidden></div>
+<script src="js/data.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/topo.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/slides.js"></script>
+<script>
+  document.getElementById('topo').innerHTML = TOPO.map(([m, d]) => `<path class="${m ? 'major' : ''}" d="${d}"/>`).join('');
+  const missing = TALK.slides.filter((s) => !SLIDES[s.id]).map((s) => s.id);
+  if (missing.length) console.error('No slide for', missing);
+  document.fonts.ready.then(() => Deck.start());
+</script>
+</body>
+</html>

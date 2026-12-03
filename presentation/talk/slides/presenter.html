@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter · Crowdfund Compass</title>
+<link rel="stylesheet" href="css/deck.css">
+<style>
+  html, body { overflow: auto; }
+  body { background: #061420; color: #EAF3F0; font-family: Inter, sans-serif; margin: 0; padding: 22px 26px; }
+  .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; height: calc(100vh - 44px); }
+  .mirror { position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); }
+  .mirror iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .top { display: flex; gap: 14px; align-items: center; margin: 14px 0; flex-wrap: wrap; }
+  .clock { font: 700 44px 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+  .plan { font: 500 15px 'JetBrains Mono', monospace; color: #7290A2; }
+  .late { color: #FF7A6B; } .early { color: #3DD6A6; }
+  button { font: 600 15px Inter; color: #EAF3F0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 9px 14px; cursor: pointer; }
+  button:hover { background: rgba(61,214,166,.18); }
+  .who { display: inline-block; font: 700 15px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; padding: 5px 12px; border-radius: 8px; background: #3DD6A6; color: #061420; }
+  .cue { color: #7290A2; font: 500 15px 'JetBrains Mono', monospace; margin: 12px 0 6px; }
+  .say { font-size: 27px; line-height: 1.5; margin: 0; }
+  .next { margin-top: 22px; padding: 14px 18px; border-radius: 12px; background: rgba(255,255,255,.05); }
+  .next .say { font-size: 18px; color: #B3C4CF; }
+  .list { margin-top: 18px; font-size: 14px; color: #B3C4CF; border-top: 1px solid rgba(255,255,255,.1); padding-top: 10px; }
+  .list div { display: grid; grid-template-columns: 34px 1fr 70px 56px; gap: 8px; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+  .list div.cur { background: rgba(61,214,166,.16); color: #fff; }
+  .hand { color: #F6B04E; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div>
+    <div class="mirror"><iframe id="m" src="deck.html?mirror"></iframe></div>
+    <div class="top">
+      <span class="clock" id="clock">0:00</span><span class="plan" id="plan"></span>
+      <span style="flex:1"></span>
+      <button data-cmd="prev">← Back</button><button data-cmd="next">Next →</button>
+      <button data-cmd="timer">Restart timer</button><button data-cmd="look">Night / day</button>
+    </div>
+    <div class="list" id="list"></div>
+  </div>
+  <div>
+    <div><span class="who" id="who">—</span> <span class="plan" id="where"></span></div>
+    <div class="cue" id="cue"></div>
+    <p class="say" id="say"></p>
+    <div class="next"><div class="cue" id="ncue" style="margin-top:0"></div><p class="say" id="nsay"></p></div>
+  </div>
+</div>
+<script src="js/notes.js"></script>
+<script>
+  // Planned clock: the words of each step at the speaker's pace (notes.js, wpm), plus 1.5 s per step for the slide itself.
+  const words = (s) => s.replace(/\[[^\]]*\]/g, '').split(/\s+/).filter(Boolean).length;
+  const steps = [];
+  let t = 0;
+  TALK.slides.forEach((s, i) => s.steps.forEach((st, k) => {
+    steps.push({ i, k, at: t, st, backup: s.backup });
+    if (!s.backup) t += words(st.say) / TALK.wpm[st.sp] * 60 + 1.5 + (s.id === 'demo' && k === 0 ? 30 : 0);   // the demo clicks take time too
+  }));
+  const total = t, mmss = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, '0')}`;
+  const chan = new BroadcastChannel('cc-talk');
+  let S = { i: 0, k: 0, t0: null };
+  const $ = (id) => document.getElementById(id);
+  const list = $('list');
+  list.innerHTML = TALK.slides.map((s, i) => {
+    const st = steps.find((x) => x.i === i), prev = i ? TALK.slides[i - 1].steps.at(-1).sp : null, hand = prev && prev !== s.steps[0].sp && !s.backup;
+    return `<div data-i="${i}"><span>${s.backup ? 'B' : i + 1}</span><span>${s.section || s.id}${hand ? ' <span class="hand">· handover</span>' : ''}</span><span>${TALK.speakers[s.steps[0].sp]}</span><span>${s.backup ? '' : mmss(st.at)}</span></div>`;
+  }).join('') + `<div><span></span><span><b>Total (planned)</b></span><span></span><span><b>${mmss(total)}</b></span></div>`;
+  list.querySelectorAll('[data-i]').forEach((d) => d.onclick = () => chan.postMessage({ type: 'cmd', cmd: 'goto', i: Number(d.dataset.i) }));
+  function show() {
+    const s = TALK.slides[S.i], st = s.steps[S.k], ix = steps.findIndex((x) => x.i === S.i && x.k === S.k), nx = steps[ix + 1];
+    $('who').textContent = TALK.speakers[st.sp]; $('where').textContent = `slide ${s.backup ? 'B' : S.i + 1} · step ${S.k + 1}/${s.steps.length}`;
+    $('cue').textContent = '▸ ' + st.cue; $('say').textContent = st.say;
+    if (nx) { $('ncue').textContent = `NEXT · ${TALK.speakers[nx.st.sp]} · ${nx.st.cue}`; $('nsay').textContent = nx.st.say; } else { $('ncue').textContent = 'END'; $('nsay').textContent = ''; }
+    list.querySelectorAll('[data-i]').forEach((d) => d.classList.toggle('cur', Number(d.dataset.i) === S.i));
+    $('plan').dataset.at = steps[ix].at;
+  }
+  setInterval(() => {
+    const el = S.t0 ? (Date.now() - S.t0) / 1000 : 0, at = Number($('plan').dataset.at || 0);
+    $('clock').textContent = mmss(el);
+    const d = el - at;
+    $('plan').innerHTML = `planned here ${mmss(at)} · <span class="${d > 15 ? 'late' : d < -15 ? 'early' : ''}">${d >= 0 ? '+' : '−'}${mmss(Math.abs(d))}</span> · limit 8:00`;
+  }, 250);
+  chan.onmessage = ({ data }) => { if (data.type === 'state') { S = data; show(); } };
+  chan.postMessage({ type: 'hello' });
+  document.querySelectorAll('[data-cmd]').forEach((b) => b.onclick = () => chan.postMessage({ type: 'cmd', cmd: b.dataset.cmd }));
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); chan.postMessage({ type: 'cmd', cmd: 'next' }); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); chan.postMessage({ type: 'cmd', cmd: 'prev' }); }
+  });
+  show();
+</script>
+</body>
+</html>

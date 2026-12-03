@@ -37,10 +37,9 @@ Paths inside the scripts point to the original work folder (`/home/claude/work/v
 - `shot_inter.py` — full-page screenshots of a local app (`streamlit run app/app.py` on port 8501, then `python shot_inter.py 1360 1100 "Check-up" "Coach view"`), with the Inter font injected.
 
 ## Presentation (`../presentation/`)
-- `build.js` — generates `Crowdfund_Compass_Group11.pptx` with pptxgenjs (`node build.js`). It needs the pptx skill's `apply_theme.js` (path on line 2; adjust in a new session). Slide notes come from `voiceover.json`.
-- `voiceover.json` / `voiceover_script.md` — the 15-minute script (13 recorded slides + 2 backup).
-- `pitch_script_3-5min.md` — the live pitch.
-- `s_check.png`, `s_coach.png`, `s_coach_big.png` — app pictures on slides 4 and 12.
+- `talk/` — the 8-minute live talk: an interactive web deck (`python3 talk/present.py`), presenter view, talking points, PDF/PPTX export. See `talk/README.md`.
+- `archive_voiceover_15min/` — the earlier 15-minute voice-over deck (dropped on 03.12), kept for reference.
+- `pitch_script_3-5min.md` — the earlier short pitch.
 
 ## Report (`../report_source/`)
 - `build_report.py` — generates `Crowdfund_Compass_Full_Report.pdf` with reportlab (`python build_report.py`).

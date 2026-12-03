@@ -2,7 +2,7 @@
 
 About 570 words: roughly 4.4 minutes at 130 words per minute, plus about 30 seconds for the live demo. Every number matches the app, the deck and the docs as of 26.11 (the value section now compares with a one-page scorecard: 29, 27, 25). This is a draft: say it in your own words.
 
-**What to have open:** the live app on the Coach view (https://azjftouvzzw5dbnqbqyrwl.streamlit.app/?page=Coach%20view), with the example cohort and the slider at 30%.
+**What to have open:** the live app on the Coach view (https://crowdfund-compass.streamlit.app/?page=Coach%20view), with the example cohort and "How many teams can you coach?" at 2 (= 30% of 6).
 
 ---
 

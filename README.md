@@ -4,6 +4,8 @@ A pre-launch readiness check for Kickstarter campaigns. Group project, HSG "Busi
 
 **Decision supported:** before launch, every campaign gets one verdict: *Launch*, *Adjust* (change one named thing) or *Rethink* (among the riskiest plans; called *Coach first* until 27.11). Made for startup coaches with limited hours, and for founders checking one plan.
 
+**Live app:** https://crowdfund-compass.streamlit.app (branch `final-redesign`, redesigned on 03.12 after the second feedback session). The version of 27.11 stays unchanged on branch `main`.
+
 ## What is in this repository
 | Folder | Content |
 |---|---|

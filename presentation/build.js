@@ -29,7 +29,7 @@ let s = S("Crowdfund Compass: which campaigns need a coach before they launch?",
 s.addImage({ path: "/home/claude/crowdfund-compass/app/assets/favicon.png", x: 0.6, y: 0.75, w: 0.7, h: 0.7 });
 T(s, "Know before you launch.", 1.45, 0.9, 5, 0.4, { fontSize: 16, color: C.accent2, bold: true });
 s.addText("A pre-launch readiness check for Kickstarter campaigns", { placeholder: "body" });
-T(s, [{ text: "Group 11 · Fedor Kleymenov, Alexandre Arcauz, Nico Braun", options: { breakLine: true } }, { text: "Business Analytics & Data Science Applications · Prof. Ivo Blohm · HSG", options: { breakLine: true } }, { text: "azjftouvzzw5dbnqbqyrwl.streamlit.app", options: { color: C.accent2, hyperlink: { url: "https://azjftouvzzw5dbnqbqyrwl.streamlit.app/" } } }], 0.6, 4.35, 8.5, 0.9, { fontSize: 12, color: C.accent6 });
+T(s, [{ text: "Group 11 · Fedor Kleymenov, Alexandre Arcauz, Nico Braun", options: { breakLine: true } }, { text: "Business Analytics & Data Science Applications · Prof. Ivo Blohm · HSG", options: { breakLine: true } }, { text: "crowdfund-compass.streamlit.app", options: { color: C.accent2, hyperlink: { url: "https://crowdfund-compass.streamlit.app/" } } }], 0.6, 4.35, 8.5, 0.9, { fontSize: 12, color: C.accent6 });
 
 s = S("A coach has hours for a third of the cohort, and no way to see who is at risk", "Speaker: Fedor.\nState the managerial problem and who has it: a startup coach, for example at Startup@HSG. Say once: funding is a market test, not proof that the company survives.");
 stat(s, 0.5, 1.45, 2.9, "All or nothing", "A campaign that misses its goal receives no money at all.", C.accent5, 1.45, 22);
@@ -48,7 +48,7 @@ T(s, "Which campaigns should a coach see first, and for each campaign, which cha
 
 s = S("The coach's view: six teams, time for two", "");
 s.addImage({ path: "s_coach_big.png", x: 0.8, y: 1.25, w: 8.4, h: 3.65, altText: "Coach view: six example campaigns ranked from riskiest to safest, with a line where the coach's capacity ends" });
-T(s, [{ text: "Above the line: a coaching slot. The slider never changes a verdict.  Live: " }, { text: "azjftouvzzw5dbnqbqyrwl.streamlit.app", options: { color: C.accent1, bold: true, hyperlink: { url: "https://azjftouvzzw5dbnqbqyrwl.streamlit.app/?page=Coach%20view" } } }], 0.8, 4.92, 8.4, 0.22, { fontSize: 10, color: C.text2 });
+T(s, [{ text: "Above the line: a coaching slot. The slider never changes a verdict.  Live: " }, { text: "crowdfund-compass.streamlit.app", options: { color: C.accent1, bold: true, hyperlink: { url: "https://crowdfund-compass.streamlit.app/?page=Coach%20view" } } }], 0.8, 4.92, 8.4, 0.22, { fontSize: 10, color: C.text2 });
 
 // ---------------- Section 2: data and model (Alex)
 sec = "Data and model (Alex)"; pres.addSection({ title: sec });
@@ -105,7 +105,7 @@ s = S("The founder's view: one plan, one verdict, one next step", "");
 s.addImage({ path: "s_check.png", x: 0.5, y: 1.3, w: 4.05, h: 3.74, altText: "Check-up page: the example board game, verdict Adjust, range 23 to 60 percent, best next step a pre-launch page" });
 card(s, 4.85, 1.3, 4.65, 3.2); T(s, "The example: a board game, first campaign, $15,000", 5.05, 1.42, 4.3, 0.3, { bold: true, fontSize: 12, color: C.accent1 });
 T(s, [{ text: "Verdict: Adjust", options: { bullet: true, breakLine: true } }, { text: "Chance: 23% to 60%, middle estimate 40%; each end says where it comes from", options: { bullet: true, breakLine: true } }, { text: "Best next step: a pre-launch page, middle estimate 40% → 63%", options: { bullet: true, breakLine: true } }, { text: "Four bars: where the plan is strong or weak", options: { bullet: true, breakLine: true } }, { text: "More pages: goal optimizer, similar campaigns, official benchmarks, how it works", options: { bullet: true } }], 5.05, 1.8, 4.3, 2.6, { fontSize: 12, paraSpaceAfter: 4 });
-T(s, [{ text: "Live: " }, { text: "azjftouvzzw5dbnqbqyrwl.streamlit.app", options: { color: C.accent1, bold: true, hyperlink: { url: "https://azjftouvzzw5dbnqbqyrwl.streamlit.app/?page=Check-up" } } }], 4.85, 4.7, 4.65, 0.3, { fontSize: 11 });
+T(s, [{ text: "Live: " }, { text: "crowdfund-compass.streamlit.app", options: { color: C.accent1, bold: true, hyperlink: { url: "https://crowdfund-compass.streamlit.app/?page=Check-up" } } }], 4.85, 4.7, 4.65, 0.3, { fontSize: 11 });
 
 s = S("Limits and next steps", "Speaker: Nico.\nWe know where this is weak and what would fix it. The remaining bias cannot be measured, because the failed campaigns we see are the visible ones. Next: follow live campaigns daily so that hidden failures get an outcome, test the advice with a real cohort, and add other platforms.");
 card(s, 0.5, 1.45, 4.4, 2.5); T(s, "Limits", 0.7, 1.57, 4.0, 0.3, { bold: true, fontSize: 14, color: C.accent5 });

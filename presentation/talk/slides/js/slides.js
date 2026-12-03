@@ -164,8 +164,8 @@
         <p style="font-size:20px;line-height:1.5;margin:12px 0 0">Take a <b class="green">funded</b> and a <b class="red">failed</b> campaign of the same kind. How often does the model rank the funded one higher?</p>
         <div class="small" style="margin-top:12px">0.5 = coin flip · 1.0 = always right</div></div>`)}
       ${box(560, 430, 930, `<div style="--lab:340px;--val:70px;position:relative" id="race">
-        ${RACE.map(([l, v, c]) => hbar(l, v - .45, .45, 2, { cls: c, txt: v.toFixed(2), gap: 160 })).join('')}
-        <div class="mono" style="display:grid;grid-template-columns:340px 1fr 70px;gap:18px;font-size:12px;color:var(--mute)" ${f(2, 'fade')}><span></span><span style="display:flex;justify-content:space-between"><span>0.45</span><span>0.60</span><span>0.75</span><span>0.90</span></span><span></span></div>
+        ${RACE.map(([l, v, c]) => hbar(l, v, 1, 2, { cls: c, txt: v.toFixed(2), gap: 160 })).join('')}
+        <div class="mono" style="display:grid;grid-template-columns:340px 1fr 70px;gap:18px;font-size:12px;color:var(--mute)" ${f(2, 'fade')}><span></span><span style="display:flex;justify-content:space-between"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1</span></span><span></span></div>
 </div>`)}
       ${box(110, 668, 400, `<div class="card" style="padding:20px 26px;border-color:var(--teal)" ${f(3, 'pop')}><b class="teal" style="font-size:22px">Same score, three algorithms.</b><div class="small" style="margin-top:6px">The inputs made the difference: 0.75 with 6, 0.86 with 32.</div></div>`)}`,
   };

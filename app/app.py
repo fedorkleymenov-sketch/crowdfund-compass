@@ -465,7 +465,10 @@ def coach_map_chart(out, n_coach, height=320, compact=False):
             alt.Tooltip("Best move (points):Q", format=".0f")]
     ring = base.transform_filter(alt.datum.Slot == "coaching slot").mark_circle(size=620, fill=None, stroke=ui.NAVY, strokeWidth=2)
     dots = base.mark_circle(size=230, opacity=.95, stroke="white", strokeWidth=1.5).encode(color=colour, tooltip=tips)
-    names = base.mark_text(dy=-17, fontSize=11, fontWeight="bold", color=ui.INK).encode(text="Label:N")
+    # labels to the right of each dot, so dots close in height (#2, #3) do not cover each other's label;
+    # near the right edge (chance >= 85%) the label goes above the dot instead, so it is not cut off
+    names = (base.transform_filter(alt.datum["Chance (%)"] < 85).mark_text(dx=13, align="left", fontSize=11, fontWeight="bold", color=ui.INK).encode(text="Label:N")
+             + base.transform_filter(alt.datum["Chance (%)"] >= 85).mark_text(dy=-17, fontSize=11, fontWeight="bold", color=ui.INK).encode(text="Label:N"))
     layers = (ring + dots + names) if compact else (line + line_lab + ring + dots + names)
     chart = layers.properties(height=height)
     if compact:   # the small version on Home: no legend (the badges above say it), short axis titles
@@ -532,7 +535,7 @@ Crowdfund Compass checks a plan before it goes live and tells you what to change
         cx_ = ui.VERDICT[rx["verdict"]]
         move = (f"Best move: {escape(rx['fixes'][0]['change'])}, {rx['fixes'][0]['mid_before']:.0f}% → {rx['fixes'][0]['mid']:.0f}%"
                 if rx["fixes"] else "Best move: no single change stands out")
-        with st.container(border=True, height=300, key="home_ex_founder"):
+        with st.container(border=True, key="home_ex_founder"):
             st.markdown(f"<span class='cc-eyebrow'>Live example · one campaign</span><div style='font-weight:700;margin:.15rem 0'>Alpine Trails, a board game from Zürich</div>"
                         f"<div class='cc-dial' style='margin-top:.9rem;justify-content:center;gap:1.6rem'>{ui.compass(rx['mid'] * 100, rx['low'] * 100, rx['high'] * 100, cx_, size=215)}"
                         f"<div>{ui.badge(rx['verdict'])}<div style='font-size:2rem;font-weight:800;color:{cx_};line-height:1.1;margin-top:.3rem'>{pct(rx['mid'])}</div>"
@@ -546,7 +549,7 @@ Crowdfund Compass checks a plan before it goes live and tells you what to change
         n_home = int(round(len(sc) * META["verdict"]["default_capacity"]))
         cohort = cohort_table(sc, n_home)
         counts = cohort["Verdict"].value_counts()
-        with st.container(border=True, height=300, key="home_ex_coach"):
+        with st.container(border=True, key="home_ex_coach"):
             st.markdown(f"<span class='cc-eyebrow'>Live example · six teams, time for {n_home}</span>"
                         f"<div style='font-weight:600;margin:.15rem 0;font-size:.9rem'>"
                         + " ".join(f"{ui.badge(v)} {counts.get(v, 0)}" for v in ("Rethink", "Adjust", "Launch")) + "</div>", unsafe_allow_html=True)

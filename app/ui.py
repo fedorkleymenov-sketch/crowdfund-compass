@@ -128,6 +128,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-keep > div {{background:#F1F4F8; border-radius:14px; padding:.9rem 1rem; font-size:.92rem; color:{INK}; line-height:1.45;}}
 .cc-try {{display:inline-block; margin-top:.7rem; color:#fff !important; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:.3rem .9rem; font-size:.9rem;}}
 .cc-try:hover {{background:rgba(255,255,255,.12);}}
+.st-key-home_ex_founder, .st-key-home_ex_coach {{min-height:330px; overflow:hidden;}}
 .st-key-whatif_box {{border:2px solid {TEAL} !important; border-radius:16px; background:{TEAL_SOFT} !important;}}
 @keyframes ccswing {{ from {{transform: rotate(-90deg);}} to {{transform: rotate(var(--rot));}} }}
 .cc-compass {{display:block; max-width:100%; height:auto;}}

@@ -108,6 +108,20 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-gain {{display:inline-block; background:#3FCFA4; color:{NAVY}; font-weight:800; border-radius:999px; padding:.25rem .8rem; font-size:1rem; margin-top:.3rem;}}
 .cc-whatif .cc-ba .lab, .cc-whatif .cc-ba .val {{color:{INK};}}
 .cc-whatif .cc-ba .trk {{background:#EEF1F5;}}
+.cc-flow {{display:grid; grid-template-columns:repeat(4,1fr); gap:1.6rem; margin:1rem 0 .4rem 0;}}
+.cc-flow > div {{background:#fff; border:1px solid {LINE}; border-radius:16px; padding:1.2rem 1rem; text-align:center; position:relative;}}
+.cc-flow > div:not(:last-child)::after {{content:'→'; position:absolute; right:-1.25rem; top:40%; color:{TEAL}; font-weight:800; font-size:1.2rem;}}
+.cc-flow span {{display:block; font-size:2.2rem; margin-bottom:.4rem;}}
+.cc-flow b {{color:{INK}; font-size:1rem;}}
+.cc-big3 {{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0;}}
+.cc-big3 > div {{background:#fff; border:1px solid {LINE}; border-radius:16px; padding:1.3rem 1.2rem;}}
+.cc-big3 .n {{font-size:2.3rem; font-weight:800; color:{TEAL}; letter-spacing:-.03em; line-height:1.1;}}
+.cc-big3 .t {{font-size:.95rem; color:{INK}; margin-top:.3rem; line-height:1.4;}}
+.cc-verdicts {{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0;}}
+.cc-verdicts > div {{background:#fff; border:1px solid {LINE}; border-radius:16px; padding:1rem 1.1rem;}}
+.cc-verdicts span:last-child {{display:block; margin-top:.55rem; color:{INK}; font-size:.95rem; line-height:1.4;}}
+.cc-keep {{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0;}}
+.cc-keep > div {{background:#F1F4F8; border-radius:14px; padding:.9rem 1rem; font-size:.92rem; color:{INK}; line-height:1.45;}}
 .cc-proof {{display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:.4rem 0 1rem 0;}}
 .cc-proof > div {{background:#fff; border:1px solid {LINE}; border-radius:14px; padding:1rem;}}
 .cc-proof .n {{font-size:1.6rem; font-weight:800; color:{TEAL}; letter-spacing:-.02em;}}
@@ -117,7 +131,8 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
   .cc-queue-row > :nth-child(4) {{grid-column:2;}}
   .cc-queue-fix {{grid-column:2 / -1;}}
   .cc-jump {{display: block; text-align: center; background: {TEAL}; color: #fff !important; font-weight: 700; border-radius: 10px; padding: .7rem; margin: .2rem 0 .8rem 0; text-decoration: none;}}
-  .cc-hero {{padding: 1.6rem 1.2rem;}} .cc-hero h1 {{font-size: 1.6rem;}} .cc-kpis, .cc-pipe, .cc-steps, .cc-proof {{grid-template-columns: 1fr;}}
+  .cc-hero {{padding: 1.6rem 1.2rem;}} .cc-hero h1 {{font-size: 1.6rem;}} .cc-kpis, .cc-pipe, .cc-steps, .cc-proof, .cc-flow, .cc-big3, .cc-verdicts, .cc-keep {{grid-template-columns: 1fr;}}
+  .cc-flow > div:not(:last-child)::after {{content: '';}}
   .cc-ba .row {{grid-template-columns: 6.5rem 1fr 3rem;}}
   .cc-pipe .box:not(:last-child)::after {{content: '';}} .cc-tag {{display: none;}} [data-tip]:hover::after {{width: 180px;}}
 }}

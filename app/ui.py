@@ -86,12 +86,39 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .stButton > button[kind="primary"] {{background: #3FCFA4; color: {NAVY}; border: none; padding: .6rem 1.3rem; font-size: 1rem;}}
 .stButton > button[kind="primary"]:hover {{background: #5ADBB4; transform: translateY(-1px);}}
 .cc-jump {{display: none;}}
+/* --- final redesign (03.12): doors, verdict hero, before -> after, steps --- */
+.cc-door {{background:#fff; border:1px solid {LINE}; border-radius:18px; padding:1.4rem 1.4rem 1rem 1.4rem; height:100%;}}
+.cc-door .ic {{font-size:2rem; line-height:1;}}
+.cc-door h3 {{font-size:1.25rem; margin:.6rem 0 .35rem 0;}}
+.cc-door p {{color:{MUTED}; font-size:.95rem; margin:0 0 .4rem 0; line-height:1.45;}}
+.cc-steps {{display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin:.4rem 0 1rem 0;}}
+.cc-steps div {{background:#fff; border:1px solid {LINE}; border-radius:14px; padding:.9rem 1rem; font-size:.92rem; color:{INK};}}
+.cc-steps b {{display:block; color:{TEAL}; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:.2rem;}}
+.cc-verdict {{border-radius:18px; padding:1.3rem 1.4rem; margin-bottom:.9rem; border:1px solid {LINE}; background:#fff;}}
+.cc-verdict .head {{display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap;}}
+.cc-verdict .title {{font-size:1.45rem; font-weight:800; color:{INK}; letter-spacing:-.02em; margin:.5rem 0 .2rem 0;}}
+.cc-verdict .pct {{font-size:3rem; font-weight:800; letter-spacing:-.03em; line-height:1;}}
+.cc-verdict .pctl {{font-size:.85rem; color:{MUTED};}}
+.cc-ba {{margin:.7rem 0 .2rem 0;}}
+.cc-ba .row {{display:grid; grid-template-columns: 9.5rem 1fr 3.2rem; align-items:center; gap:.7rem; margin:.45rem 0;}}
+.cc-ba .lab {{font-size:.88rem; color:rgba(255,255,255,.9);}}
+.cc-ba .trk {{background:rgba(255,255,255,.18); border-radius:99px; height:14px; overflow:hidden;}}
+.cc-ba .fil {{height:14px; border-radius:99px; animation: ccgrow 1s cubic-bezier(.2,.8,.2,1) both; transform-origin:left;}}
+.cc-ba .val {{font-weight:800; font-size:1.05rem; text-align:right;}}
+.cc-gain {{display:inline-block; background:#3FCFA4; color:{NAVY}; font-weight:800; border-radius:999px; padding:.25rem .8rem; font-size:1rem; margin-top:.3rem;}}
+.cc-whatif .cc-ba .lab, .cc-whatif .cc-ba .val {{color:{INK};}}
+.cc-whatif .cc-ba .trk {{background:#EEF1F5;}}
+.cc-proof {{display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:.4rem 0 1rem 0;}}
+.cc-proof > div {{background:#fff; border:1px solid {LINE}; border-radius:14px; padding:1rem;}}
+.cc-proof .n {{font-size:1.6rem; font-weight:800; color:{TEAL}; letter-spacing:-.02em;}}
+.cc-proof .t {{font-size:.86rem; color:{MUTED}; line-height:1.4;}}
 @media (max-width: 760px) {{
   .cc-queue-row {{grid-template-columns:auto minmax(0,1fr) auto; gap:.45rem;}}
   .cc-queue-row > :nth-child(4) {{grid-column:2;}}
   .cc-queue-fix {{grid-column:2 / -1;}}
   .cc-jump {{display: block; text-align: center; background: {TEAL}; color: #fff !important; font-weight: 700; border-radius: 10px; padding: .7rem; margin: .2rem 0 .8rem 0; text-decoration: none;}}
-  .cc-hero {{padding: 1.6rem 1.2rem;}} .cc-hero h1 {{font-size: 1.6rem;}} .cc-kpis, .cc-pipe {{grid-template-columns: 1fr;}}
+  .cc-hero {{padding: 1.6rem 1.2rem;}} .cc-hero h1 {{font-size: 1.6rem;}} .cc-kpis, .cc-pipe, .cc-steps, .cc-proof {{grid-template-columns: 1fr;}}
+  .cc-ba .row {{grid-template-columns: 6.5rem 1fr 3rem;}}
   .cc-pipe .box:not(:last-child)::after {{content: '';}} .cc-tag {{display: none;}} [data-tip]:hover::after {{width: 180px;}}
 }}
 </style>
@@ -103,7 +130,7 @@ def tip(text, explanation):
 
 def header():
     return (f"<div class='cc-top'>{LOGO.format(s=34)}<span class='cc-brand'>Crowdfund Compass</span>"
-            f"<span class='cc-tag'>Know before you launch.</span></div>")
+            "</div>")
 
 def badge(verdict):
     c = VERDICT[verdict]
@@ -131,6 +158,26 @@ def bar(title, sub, score, note=""):
             f"<span><b>{title}</b> <span class='cc-note'>· {sub}</span></span>"
             f"<span style='color:{c};font-weight:700;font-size:.9rem'>{word} · {score:.0f}</span></div>"
             f"<div class='cc-bar'><div class='cc-fill' style='width:{max(score, 3):.0f}%;background:{c}'></div></div>{note}</div>")
+
+HEADLINE = {"Launch": "Ready to launch", "Adjust": "Change one thing first", "Rethink": "Rethink before launching"}
+
+def simple_range(low, mid, high, colour):
+    """A plain range bar: band from low to high, a marker at the estimate. No sources named (those are in the details)."""
+    return (f"<div class='cc-range' role='img' aria-label='Estimate {mid:.0f}%, range {low:.0f} to {high:.0f}%'>"
+            f"<div class='cc-track'><i style='left:{low}%;right:{100-high}%;background:{colour}'></i><b style='left:{mid}%'></b></div>"
+            f"<div class='cc-scale' style='margin-top:.3rem'><span>0%</span><span>range {low:.0f}–{high:.0f}%</span><span>100%</span></div></div>")
+
+def before_after(before, after, label_before, label_after, dark=True):
+    """Two bars on the same 0-100 scale: the plan as it is, and the plan with one change."""
+    grey = "rgba(255,255,255,.55)" if dark else "#B6C0CC"
+    after_c = "#3FCFA4" if dark else TEAL
+    return (f"<div class='cc-ba'>"
+            f"<div class='row'><span class='lab'>{escape(label_before)}</span><div class='trk'><div class='fil' style='width:{max(before, 2):.0f}%;background:{grey}'></div></div><span class='val'>{before:.0f}%</span></div>"
+            f"<div class='row'><span class='lab'>{escape(label_after)}</span><div class='trk'><div class='fil' style='width:{max(after, 2):.0f}%;background:{after_c};animation-delay:.35s'></div></div><span class='val'>{after:.0f}%</span></div>"
+            f"</div>")
+
+def door(icon, title, text):
+    return f"<div class='cc-door'><div class='ic'>{icon}</div><h3>{title}</h3><p>{text}</p></div>"
 
 def chart_theme():
     """One Altair style for every chart in the app."""

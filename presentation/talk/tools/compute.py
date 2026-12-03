@@ -30,7 +30,7 @@ X = pd.concat(rows, ignore_index=True)
 X["goal_is_round"] = int(P.campaign_features(BASE, META, TEXT)["goal_is_round"].iloc[0])
 lo, hi = adv.chances(X)
 mid = np.array([A.middle(a, b) for a, b in zip(lo, hi)]) if np.ndim(A.middle(lo[:1], hi[:1])) == 0 else A.middle(lo, hi)
-grid = {k: [round(float(a) * 100, 1), round(float(m) * 100, 1), round(float(b) * 100, 1)] for k, a, m, b in zip(keys, lo, mid, hi)}
+grid = {k: [round(float(a) * 100, 2), round(float(m) * 100, 2), round(float(b) * 100, 2)] for k, a, m, b in zip(keys, lo, mid, hi)}
 base_key = "15000|30|30|1|0"
 best_key = max(grid, key=lambda k: grid[k][1])
 print("Alpine base", grid[base_key], " best", best_key, grid[best_key])

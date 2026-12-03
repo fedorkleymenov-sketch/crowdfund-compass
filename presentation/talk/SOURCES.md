@@ -13,7 +13,7 @@
 | 7 | 34 / 23 / 19 / 12 / 9 / 4%; 57% vs 43% | `docs/explanation_and_verdict.md` (mean absolute SHAP by area) |
 | 8 | Alpine Trails Adjust, 40%, pre-launch page 63% | the live app (same example as the Check-up) |
 | 9 | Official rates: Comics 69% … Journalism 24% | Kickstarter stats page, 1 Jan 2026 (`meta.json`) |
-| 9 | Alpine Trails 40 → 63 → 69 → 73 → 74%; same plan with 2 earlier funded campaigns 82% | `tools/compute.py`: the app's model (`advice.Advisor.chances`, middle estimate) on a grid of goal × length × preparation × video × pre-launch page. The round-number flag stays at the plan's own value, as in the app's advice. Changes are added one at a time, greedily |
+| 9 | Alpine Trails 40 → 63 → 69 → 72 → 74%; same plan with 2 earlier funded campaigns 82% | `tools/compute.py`: the app's model (`advice.Advisor.chances`, middle estimate) on a grid of goal × length × preparation × video × pre-launch page. The round-number flag stays at the plan's own value, as in the app's advice. Changes are added one at a time, greedily |
 | B1 | Video leak 0.90 → 0.92 on old data, worse on new; 695 campaigns re-checked, 0 mismatches | `docs/results.md`, `analysis/pipeline/leak.py`, `check_history.py` |
 | B2 | full model table, confusion matrix | `docs/results.md` §2 |
 | B3 | calibration before / after, Brier 0.105 → 0.103, tabletop 2024 80% vs 78% | `meta.json` (calibration), `docs/results.md` §4 |

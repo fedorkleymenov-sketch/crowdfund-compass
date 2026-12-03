@@ -29,7 +29,7 @@ print(n[["Risk rank", "Campaign", "Verdict", "Middle estimate (%)", "Chance (low
 # 2. Check-up example
 t_old = text(run(old_app, "Check-up", True)); t_new = text(run(new_app, "Check-up", False))
 a = re.findall(r"Lower value (\d+)% .*?Middle estimate (\d+)% .*?Upper value (\d+)%", t_old)[:1]
-b = [(lo, mid, hi) for mid, lo, hi in re.findall(r"(\d+)% chance to reach your goal .*?range (\d+)–(\d+)%", t_new)][:1]
+b = [(lo, mid, hi) for mid, lo, hi in re.findall(r"(\d+)% chance to reach your goal .*?range (\d+)%?–(\d+)%", t_new)][:1]
 print("Check-up range     old", a, "new", b); ok &= bool(a) and a == b
 a = re.findall(r"\b(Rethink|Adjust|Launch)\b", t_old)[:1]; b = re.findall(r"\b(Rethink|Adjust|Launch)\b", t_new)[:1]
 print("Check-up verdict   old", a, "new", b); ok &= bool(a) and a == b

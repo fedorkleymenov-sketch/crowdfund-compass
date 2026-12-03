@@ -411,12 +411,15 @@ def what_if(c, r):
         lo2, hi2 = advisor.chances(P.campaign_features(c2, META, TEXT))
         mid2 = middle(float(lo2[0]), float(hi2[0]))
         changed = (goal, duration, prep, int(video), int(prelaunch)) != (int(c["goal_usd"]), int(c["duration_days"]), int(c["prep_days"]), c["has_video"], c["prelaunch"])
-        st.markdown(f"<div class='cc-whatif'>{ui.before_after(r['mid'] * 100, mid2 * 100, 'Your plan', 'What-if version', dark=False)}</div>", unsafe_allow_html=True)
+        risky = float(lo2[0]) < META["verdict"]["reference_cut"]
+        needle = ui.VERDICT["Rethink"] if risky else ui.TEAL
+        st.markdown(f"<div class='cc-dial'>{ui.compass(mid2 * 100, float(lo2[0]) * 100, float(hi2[0]) * 100, needle, ghost=r['mid'] * 100, size=200)}"
+                    f"<div class='cc-whatif'><span class='pctl'>Your plan</span> <b>{pct(r['mid'])}</b> <span class='pctl'>(grey needle)</span><br>"
+                    f"<span class='pctl'>What-if version</span> <b style='font-size:1.6rem;color:{needle}'>{pct(mid2)}</b></div></div>", unsafe_allow_html=True)
         diff = round(mid2 * 100) - round(r["mid"] * 100)
         if not changed:
             st.caption("Move a control to compare.")
         else:
-            risky = float(lo2[0]) < META["verdict"]["reference_cut"]
             st.caption(f"{'+' if diff >= 0 else ''}{diff} points · range {pct(float(lo2[0]))}–{pct(float(hi2[0]))}"
                        + (" · among the riskiest plans (Rethink)" if risky else ""))
 
@@ -438,6 +441,35 @@ def result_card(c, r):
 <div class='box'>{move}{'<p><b>Also worth trying:</b></p><ul>' + others + '</ul>' if others else ''}</div>
 <small>Patterns in past Kickstarter campaigns (489,000 collected, 2016–2026), not causes and not a promise. Kickstarter hides many failed campaigns,
 so the chance is shown as a range. HSG · Business Analytics &amp; Data Science Applications · Group 11 · Kleymenov, Arcauz, Braun.</small></body></html>"""
+
+
+def coach_map(out, n_coach):
+    """The coach map: one dot per team. Left to right = chance to reach the goal (the app's estimate);
+    bottom to top = how much the team's best single change is linked to (points). Colour = verdict, ring = coaching slot.
+    A scatter plot as in the visualization lecture; all numbers come from the cohort table, nothing new is computed."""
+    d = pd.DataFrame({"Team": out["Campaign"].astype(str).str.slice(0, 28), "Verdict": out["Verdict"],
+                      "Chance (%)": pd.to_numeric(out["Middle estimate (%)"], errors="coerce"),
+                      "Best move (points)": pd.to_numeric(out["Gain (points)"], errors="coerce").fillna(0),
+                      "Best move": out["Top fix"], "Rank": out["Risk rank"], "Slot": np.where(out.index < n_coach, "coaching slot", "")})
+    d["Label"] = "#" + d["Rank"].astype(str)   # the same number as in the ranked list below
+    ymax = max(12.0, float(d["Best move (points)"].max()) + 4)
+    base = alt.Chart(d).encode(
+        x=alt.X("Chance (%):Q", scale=alt.Scale(domain=[0, 100]), title="Chance to reach the goal (%) →"),
+        y=alt.Y("Best move (points):Q", scale=alt.Scale(domain=[0, ymax]), title="Gain linked to the best move (points) →"))
+    line = alt.Chart(pd.DataFrame({"y": [META["verdict"]["adjust_gain"]]})).mark_rule(color="#B6C0CC", strokeDash=[4, 3]).encode(y="y:Q")
+    line_lab = alt.Chart(pd.DataFrame({"y": [META["verdict"]["adjust_gain"]], "x": [99], "t": ["Adjust from +5 points"]})).mark_text(
+        align="right", dy=-6, fontSize=10, color="#5B6B7C").encode(x="x:Q", y="y:Q", text="t:N")
+    colour = alt.Color("Verdict:N", scale=alt.Scale(domain=list(ui.VERDICT), range=list(ui.VERDICT.values())), legend=alt.Legend(orient="top", title=None))
+    tips = [alt.Tooltip("Rank:Q", title="Risk rank"), "Team:N", "Verdict:N", alt.Tooltip("Chance (%):Q", format=".0f"), "Best move:N",
+            alt.Tooltip("Best move (points):Q", format=".0f")]
+    ring = base.transform_filter(alt.datum.Slot == "coaching slot").mark_circle(size=620, fill=None, stroke=ui.NAVY, strokeWidth=2)
+    dots = base.mark_circle(size=230, opacity=.95, stroke="white", strokeWidth=1.5).encode(color=colour, tooltip=tips)
+    names = base.mark_text(dy=-17, fontSize=11, fontWeight="bold", color=ui.INK).encode(text="Label:N")
+    with st.container(border=True):
+        st.markdown("<span class='cc-eyebrow'>Coach map</span><div class='cc-h' style='margin-top:.2rem'>Where each team stands</div>"
+                    "<span class='cc-note'>Each dot is a team. Further right = better chance. Higher up = one change helps more. "
+                    "Ringed dots get your coaching slots. #1 = riskiest, as in the list below; hover a dot for its name.</span>", unsafe_allow_html=True)
+        st.altair_chart((line + line_lab + ring + dots + names).properties(height=320), width="stretch")
 
 
 #### Header and navigation: four doors
@@ -467,27 +499,39 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small", key
 #########################################################
 
 if page == "Home":
-    st.markdown("""<div class='cc-hero cc-fade'><span class='cc-eyebrow' style='color:#7FE3C4'>Pre-launch check for Kickstarter</span>
+    hero, example = st.columns([3, 2], gap="medium", vertical_alignment="top")
+    hero.markdown("""<div class='cc-hero cc-fade' style='margin:0;min-height:26rem;display:flex;flex-direction:column;justify-content:center'><span class='cc-eyebrow' style='color:#7FE3C4'>Pre-launch check for Kickstarter</span>
 <h1>Know before you launch.</h1>
 <p>On Kickstarter, a campaign that misses its goal gets nothing, and more than half of all campaigns miss it.
 Crowdfund Compass checks a plan before it goes live and tells you what to change.</p></div>""", unsafe_allow_html=True)
+    with example:
+        # Result first: the example campaign, scored live by the same check() as the Check-up page
+        ex = dict(DEFAULT, cat_id=int(CATS[(CATS.parent == DEFAULT["parent"]) & (CATS.name == DEFAULT["cat_name"])].cat_id.iloc[0]),
+                  launch_date=pd.Timestamp(DEFAULT["launch_date"]))
+        rx = check(ex)
+        cx_ = ui.VERDICT[rx["verdict"]]
+        move = (f"<b>Best move:</b> {escape(rx['fixes'][0]['change'])} · {rx['fixes'][0]['mid_before']:.0f}% → {rx['fixes'][0]['mid']:.0f}%"
+                if rx["fixes"] else "<b>Best move:</b> no single change stands out")
+        with st.container(border=True):
+            st.markdown(f"<span class='cc-eyebrow'>Live example</span><div style='font-weight:700;margin:.2rem 0 .1rem 0'>Alpine Trails, a board game from Zürich</div>"
+                        f"<div class='cc-dial' style='margin-top:.2rem'>{ui.compass(rx['mid'] * 100, rx['low'] * 100, rx['high'] * 100, cx_, size=170)}"
+                        f"<div>{ui.badge(rx['verdict'])}<div style='font-size:2rem;font-weight:800;color:{cx_};line-height:1.1;margin-top:.3rem'>{pct(rx['mid'])}</div>"
+                        f"<span class='pctl'>chance to reach the goal</span></div></div>"
+                        f"<div class='cc-note' style='margin-top:.3rem'>{move}</div>", unsafe_allow_html=True)
+            st.button("Open this example →", on_click=go, args=("Check-up", dict(DEFAULT)), width="stretch", key="home_example")
+    st.markdown("<div style='height:.8rem'></div>", unsafe_allow_html=True)
     a, b = st.columns(2, gap="medium")
     with a:
         st.markdown(ui.door("🚀", "I'm a founder", "Check my campaign in two minutes: a clear verdict, my chance, and the one change that helps most."), unsafe_allow_html=True)
         st.button("Check my campaign", type="primary", on_click=go, args=("Check-up",), width="stretch")
     with b:
-        st.markdown(ui.door("🧭", "I'm a coach", "Upload a cohort of teams and see who needs my time first, and what each team should fix."), unsafe_allow_html=True)
+        st.markdown(ui.door("🧭", "I'm a coach", "Upload a cohort of teams and see who needs my time first, and what each team should fix. Try it with an example cohort of six teams."), unsafe_allow_html=True)
         st.button("Open Coach view", type="primary", on_click=go, args=("Coach view",), width="stretch", key="door_coach")
     st.markdown("<div class='cc-h' style='margin-top:1.2rem'>How it works for you</div>"
                 "<div class='cc-steps'><div><b>1 · Describe</b>Goal, timing, video, pre-launch page, your track record.</div>"
                 "<div><b>2 · Get a verdict</b>"
                 f"{ui.badge('Launch')} {ui.badge('Adjust')} {ui.badge('Rethink')}</div>"
                 "<div><b>3 · Improve</b>See the one change linked to the biggest gain, and try your own.</div></div>", unsafe_allow_html=True)
-    with st.container(border=True):
-        st.markdown("<span class='cc-eyebrow'>See it in action</span><div class='cc-h'>Two examples, one click each</div>", unsafe_allow_html=True)
-        a, b = st.columns(2)
-        a.button("🎲 Alpine Trails, a board game from Zürich", on_click=go, args=("Check-up", dict(DEFAULT)), width="stretch")
-        b.button("👥 A coach with six teams and time for two", on_click=go, args=("Coach view",), width="stretch")
     st.markdown("<span class='cc-note'>Built on 489,000 past Kickstarter campaigns. Patterns in past campaigns, not promises. "
                 "HSG · Business Analytics & Data Science Applications · Group 11 · Kleymenov, Arcauz, Braun</span>", unsafe_allow_html=True)
 
@@ -511,9 +555,10 @@ if page == "Check-up":
         st.markdown(f"<div id='result' style='scroll-margin-top:1rem'></div><div class='cc-verdict cc-fade' style='border-top:5px solid {colour}'>"
                     f"<div class='head'>{ui.badge(r['verdict'])}<span class='cc-note'>{escape(c['name'] if len(c['name']) <= 48 else c['name'][:46].rstrip() + '…')}</span></div>"
                     f"<div class='title'>{ui.HEADLINE[r['verdict']]}</div><span class='cc-note'>{explain}</span>"
-                    f"<div style='display:flex;align-items:flex-end;gap:1rem;margin-top:.9rem'><span class='pct' style='color:{colour}'>{pct(r['mid'])}</span>"
-                    f"<span class='pctl'>{ui.tip('chance to reach your goal', TIP_CHANCE)}</span></div>"
-                    f"{ui.simple_range(r['low'] * 100, r['mid'] * 100, r['high'] * 100, colour)}</div>", unsafe_allow_html=True)
+                    f"<div class='cc-dial'>{ui.compass(r['mid'] * 100, r['low'] * 100, r['high'] * 100, colour)}"
+                    f"<div><span class='pct' style='color:{colour}'>{pct(r['mid'])}</span><br>"
+                    f"<span class='pctl'>{ui.tip('chance to reach your goal', TIP_CHANCE)}</span><br>"
+                    f"<span class='pctl'>range {pct(r['low'])}–{pct(r['high'])}</span></div></div></div>", unsafe_allow_html=True)
         if r["fixes"]:
             f = r["fixes"][0]
             groundwork = (" It stands for building an audience early." if f["lever"] in ("Pre-launch page", "Preparation") else "")
@@ -604,6 +649,7 @@ if page == "Coach view":
         counts = out["Verdict"].value_counts()
         summary = " ".join(f"<span>{ui.badge(v)} {counts.get(v, 0)}</span>" for v in ("Rethink", "Adjust", "Launch"))
         st.markdown(f"<div class='cc-counts' style='margin:.4rem 0 .8rem 0'>{summary}</div>", unsafe_allow_html=True)
+        coach_map(out, n_coach)
         cutoff = f"<div class='cc-cutoff'>✂ Your capacity: {n_coach} {'team' if n_coach == 1 else 'teams'} · above this line = coaching slot</div>"
         if n_coach == 0:
             st.markdown(cutoff, unsafe_allow_html=True)

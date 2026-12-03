@@ -129,12 +129,18 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-try {{display:inline-block; margin-top:.7rem; color:#fff !important; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:.3rem .9rem; font-size:.9rem;}}
 .cc-try:hover {{background:rgba(255,255,255,.12);}}
 .st-key-whatif_box {{border:2px solid {TEAL} !important; border-radius:16px; background:{TEAL_SOFT} !important;}}
+@keyframes ccswing {{ from {{transform: rotate(-90deg);}} to {{transform: rotate(var(--rot));}} }}
+.cc-compass {{display:block; max-width:100%; height:auto;}}
+.cc-compass .cc-needle, .cc-compass .cc-needle-static {{transform-box: view-box; transform-origin: 110px 112px;}}
+.cc-compass .cc-needle {{animation: ccswing 1.2s cubic-bezier(.2,.9,.25,1.15) both;}}
+.cc-dial {{display:flex; align-items:center; gap:1.1rem; flex-wrap:wrap; margin-top:.6rem;}}
 .cc-proof {{display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:.4rem 0 1rem 0;}}
 .cc-proof > div {{background:#fff; border:1px solid {LINE}; border-radius:14px; padding:1rem;}}
 .cc-proof .n {{font-size:1.6rem; font-weight:800; color:{TEAL}; letter-spacing:-.02em;}}
 .cc-proof .t {{font-size:.86rem; color:{MUTED}; line-height:1.4;}}
 @media (max-width: 760px) {{
   .st-key-topnav > div:first-child {{flex-basis: 100%;}}
+  .cc-hero {{min-height: 0 !important;}}
   .st-key-topnav {{column-gap: .3rem !important;}}
   .st-key-topnav > div:nth-child(2) {{display: none;}}
   .st-key-topnav > div:nth-child(n+3) {{flex: 1 1 40%; width: auto !important;}}
@@ -204,6 +210,38 @@ def before_after(before, after, label_before, label_after, dark=True):
             f"<div class='row'><span class='lab'>{escape(label_before)}</span><div class='trk'><div class='fil' style='width:{max(before, 2):.0f}%;background:{grey}'></div></div><span class='val'>{before:.0f}%</span></div>"
             f"<div class='row'><span class='lab'>{escape(label_after)}</span><div class='trk'><div class='fil' style='width:{max(after, 2):.0f}%;background:{after_c};animation-delay:.35s'></div></div><span class='val'>{after:.0f}%</span></div>"
             f"</div>")
+
+def compass(mid, low, high, colour, ghost=None, size=230):
+    """The Compass: a half dial from 0% (left) to 100% (right).
+    Needle = the chance (same number as written next to it); shaded arc = the range low-high; colour = the verdict.
+    ghost = an optional second, grey needle (the plan as it is), used in 'Try it yourself'.
+    Pure drawing: the numbers come from check(), nothing is computed here."""
+    import math
+    cx, cy, r = 110, 112, 88
+    def pt(p, rad):  # point on the dial for a chance p (0-100)
+        a = math.radians(180 - p * 1.8)
+        return cx + rad * math.cos(a), cy - rad * math.sin(a)
+    def arc(p0, p1, rad):
+        (x0, y0), (x1, y1) = pt(p0, rad), pt(p1, rad)
+        return f"M {x0:.1f} {y0:.1f} A {rad} {rad} 0 0 1 {x1:.1f} {y1:.1f}"
+    low, high, mid = (max(0.0, min(100.0, v)) for v in (low, high, mid))
+    ticks = "".join(
+        f"<line x1='{pt(p, r - 14)[0]:.1f}' y1='{pt(p, r - 14)[1]:.1f}' x2='{pt(p, r - 7)[0]:.1f}' y2='{pt(p, r - 7)[1]:.1f}' stroke='#9AA6B2' stroke-width='{1.6 if p % 50 == 0 else 1}'/>"
+        for p in range(0, 101, 10))
+    labels = "".join(f"<text x='{pt(p, r + 13)[0]:.1f}' y='{pt(p, r + 13)[1] + 4:.1f}' font-size='10' fill='#5B6B7C' text-anchor='middle'>{p}%</text>"
+                     for p in (0, 50, 100))
+    def needle(p, fill, cls, opacity=1):
+        rot = (p - 50) * 1.8   # 50% points straight up
+        return (f"<g class='{cls}' style='--rot:{rot:.1f}deg;transform:rotate({rot:.1f}deg)' opacity='{opacity}'>"
+                f"<polygon points='{cx},{cy - r + 18} {cx + 7},{cy} {cx},{cy + 12} {cx - 7},{cy}' fill='{fill}'/>"
+                f"<polygon points='{cx},{cy - r + 18} {cx},{cy + 12} {cx - 7},{cy}' fill='rgba(0,0,0,.18)'/></g>")
+    ghost_svg = needle(ghost, "#B6C0CC", "cc-needle-static", 0.9) if ghost is not None else ""
+    return (f"<svg class='cc-compass' viewBox='-14 0 248 136' width='{size}' role='img' aria-label='Chance {mid:.0f}%, range {low:.0f} to {high:.0f}%'>"
+            f"<path d='{arc(0, 100, r)}' fill='none' stroke='#EEF1F5' stroke-width='16' stroke-linecap='round'/>"
+            f"<path d='{arc(low, max(high, low + 0.5), r)}' fill='none' stroke='{colour}' stroke-opacity='.28' stroke-width='16' stroke-linecap='round'/>"
+            f"{ticks}{labels}"
+            f"{ghost_svg}{needle(mid, colour, 'cc-needle')}"
+            f"<circle cx='{cx}' cy='{cy}' r='7' fill='#fff' stroke='{NAVY}' stroke-width='2.5'/></svg>")
 
 def door(icon, title, text):
     return f"<div class='cc-door'><div class='ic'>{icon}</div><h3>{title}</h3><p>{text}</p></div>"

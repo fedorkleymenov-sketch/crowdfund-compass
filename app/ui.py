@@ -122,6 +122,9 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-verdicts span:last-child {{display:block; margin-top:.55rem; color:{INK}; font-size:.95rem; line-height:1.4;}}
 .cc-keep {{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:.5rem 0;}}
 .cc-keep > div {{background:#F1F4F8; border-radius:14px; padding:.9rem 1rem; font-size:.92rem; color:{INK}; line-height:1.45;}}
+.cc-try {{display:inline-block; margin-top:.7rem; color:#fff !important; font-weight:700; text-decoration:none; border:1px solid rgba(255,255,255,.5); border-radius:999px; padding:.3rem .9rem; font-size:.9rem;}}
+.cc-try:hover {{background:rgba(255,255,255,.12);}}
+.st-key-whatif_box {{border:2px solid {TEAL} !important; border-radius:16px; background:{TEAL_SOFT} !important;}}
 .cc-proof {{display:grid; grid-template-columns:repeat(4,1fr); gap:.8rem; margin:.4rem 0 1rem 0;}}
 .cc-proof > div {{background:#fff; border:1px solid {LINE}; border-radius:14px; padding:1rem;}}
 .cc-proof .n {{font-size:1.6rem; font-weight:800; color:{TEAL}; letter-spacing:-.02em;}}

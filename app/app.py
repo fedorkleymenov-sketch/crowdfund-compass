@@ -423,8 +423,9 @@ def what_if(c, r):
     lo_goal = int(max(100, c["min_budget_usd"]))
     hi_goal = int(max(c["goal_usd"] * 3, lo_goal + 1000))
     step_goal = 10 ** max(2, len(str(int(c["goal_usd"]))) - 3)
-    with st.container(border=True):
-        st.markdown("<span class='cc-eyebrow'>Try it yourself</span><div class='cc-h' style='margin-top:.2rem'>What if you changed your plan?</div>", unsafe_allow_html=True)
+    with st.container(border=True, key="whatif_box"):
+        st.markdown("<div id='try' style='scroll-margin-top:1rem'></div><span class='cc-eyebrow' style='color:#0F6E56'>🎛️ Try it yourself</span>"
+                    "<div class='cc-h' style='margin-top:.2rem;font-size:1.2rem'>What if you changed your plan?</div>", unsafe_allow_html=True)
         a, b = st.columns(2)
         goal = a.slider("Funding goal (USD)", lo_goal, hi_goal, int(min(max(c["goal_usd"], lo_goal), hi_goal)), step=step_goal, key=f"wi_goal_{k}",
                         help="Never below your minimum budget.")
@@ -545,18 +546,19 @@ if page == "Check-up":
             st.markdown(f"<div class='cc-next cc-fade'><span class='cc-eyebrow'>Your best move</span><div class='big' style='font-size:1.35rem'>{escape(f['change'])}</div>"
                         f"{ui.before_after(f['mid_before'], f['mid'], 'Your plan', 'With this change')}"
                         f"<span class='cc-gain'>{gain_text(f)}</span>"
-                        f"<div class='sub' style='margin-top:.5rem'>Funded campaigns did this more often.{groundwork}</div></div>", unsafe_allow_html=True)
-            if len(r["fixes"]) > 1:
-                chips = "".join(f"<span class='cc-chip'><b>{escape(x['change'])}</b> · {x['mid_before']:.0f}% → {x['mid']:.0f}%</span>" for x in r["fixes"][1:])
-                st.markdown(f"<span class='cc-eyebrow'>Also worth trying</span><div style='margin:.4rem 0 .6rem 0'>{chips}</div>", unsafe_allow_html=True)
+                        f"<div class='sub' style='margin-top:.5rem'>Funded campaigns did this more often.{groundwork}</div>"
+                        f"<a class='cc-try' href='#try'>🎛️ Try your own changes ↓</a></div>", unsafe_allow_html=True)
         else:
             st.markdown("<div class='cc-card cc-fade'><span class='cc-eyebrow'>Your best move</span><div class='cc-h'>No single change stands out</div>"
                         "<span class='cc-note'>None of the changes we test adds 2 points. Try your own below.</span></div>", unsafe_allow_html=True)
+        what_if(c, r)
+        if len(r["fixes"]) > 1:
+            chips = "".join(f"<span class='cc-chip'><b>{escape(x['change'])}</b> · {x['mid_before']:.0f}% → {x['mid']:.0f}%</span>" for x in r["fixes"][1:])
+            st.markdown(f"<span class='cc-eyebrow'>Also worth trying</span><div style='margin:.4rem 0 .6rem 0'>{chips}</div>", unsafe_allow_html=True)
         market = float(r["areas"]["Market"])
         if market <= 15:
             st.warning("**Is Kickstarter the right route?** Products like this (apps, software, restaurants, drinks) rarely get funded there, whatever the set-up.")
-        # Layer 2: try it yourself, download
-        what_if(c, r)
+        # Layer 2: download (the what-if box sits right under the best move)
         st.download_button("⬇ Download my result card", result_card(c, r).encode("utf-8"), file_name="crowdfund_compass_result.html",
                            mime="text/html", width="stretch")
         # Layer 3: details, folded

@@ -21,8 +21,12 @@ html, body, .stApp, .stApp p, .stApp div, .stApp label, .stApp li, .stApp a, .st
 .block-container {{padding-top: 1.4rem; padding-bottom: 4rem; max-width: 1180px;}}
 #MainMenu, footer, header[data-testid="stHeader"] {{visibility: hidden; height: 0;}}
 h1, h2, h3, h4 {{color: {INK}; letter-spacing: -0.02em;}}
-.cc-top {{display: flex; align-items: center; gap: .7rem; margin-bottom: .6rem;}}
-.cc-brand {{font-weight: 800; font-size: 1.15rem; color: {INK}; letter-spacing: -0.02em;}}
+.cc-top {{display: flex; align-items: center; gap: .7rem; margin: 0;}}
+.cc-brand {{font-weight: 800; font-size: 1.15rem; color: {INK}; letter-spacing: -0.02em; white-space: nowrap;}}
+.st-key-topnav {{flex-wrap: wrap; row-gap: .4rem; margin-bottom: .4rem;}}
+.st-key-topnav [data-testid="stMarkdownContainer"], .st-key-topnav .stMarkdown, .st-key-topnav [data-testid="stElementContainer"] {{margin: 0 !important;}}
+.st-key-topnav .cc-top {{height: 2.4rem;}}
+.st-key-topnav .stButton > button {{padding: .35rem .8rem; font-size: .9rem;}}
 .cc-tag {{color: {MUTED}; font-size: .9rem; margin-left: .2rem;}}
 .cc-card {{background: #fff; border: 1px solid {LINE}; border-radius: 16px; padding: 1.15rem 1.3rem; margin-bottom: .9rem;
           box-shadow: 0 1px 2px rgba(11,31,51,.04); transition: box-shadow .2s ease, transform .2s ease;}}
@@ -130,6 +134,13 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
 .cc-proof .n {{font-size:1.6rem; font-weight:800; color:{TEAL}; letter-spacing:-.02em;}}
 .cc-proof .t {{font-size:.86rem; color:{MUTED}; line-height:1.4;}}
 @media (max-width: 760px) {{
+  .st-key-topnav > div:first-child {{flex-basis: 100%;}}
+  .st-key-topnav {{column-gap: .3rem !important;}}
+  .st-key-topnav > div:nth-child(2) {{display: none;}}
+  .st-key-topnav > div:nth-child(n+3) {{flex: 1 1 40%; width: auto !important;}}
+  .st-key-topnav .stButton, .st-key-topnav .stButton > button {{width: 100% !important;}}
+  .st-key-topnav .stButton > button {{padding: .3rem .4rem; min-height: 2.1rem;}}
+  .st-key-topnav .stButton > button p {{font-size: .82rem !important;}}
   .cc-queue-row {{grid-template-columns:auto minmax(0,1fr) auto; gap:.45rem;}}
   .cc-queue-row > :nth-child(4) {{grid-column:2;}}
   .cc-queue-fix {{grid-column:2 / -1;}}

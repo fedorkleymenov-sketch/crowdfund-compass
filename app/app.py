@@ -225,6 +225,15 @@ EXAMPLE_COHORT = pd.DataFrame([
     ["Docu: Voices of the Rhine", "A feature documentary about the people living along the river.", "Film & Video", "Documentary", "Switzerland", 25000, 15000, 40, "2027-03-09", 20, 1, 0, 1, 0, 700],
 ], columns=COHORT_COLUMNS).assign(earlier_cancelled=0)
 
+def read_date(v):
+    """A launch date from an uploaded file: ISO (2027-03-05) first, otherwise day first (05.03.2027 = 5 March, as written in Switzerland).
+    Returns NaT when it is not a date."""
+    for fmt in ("%Y-%m-%d", "%Y/%m/%d", "%d.%m.%Y", "%d/%m/%Y", "%d-%m-%Y", "%Y-%m-%d %H:%M:%S"):
+        d = pd.to_datetime(str(v).strip(), format=fmt, errors="coerce")
+        if not pd.isna(d):
+            return d
+    return pd.NaT
+
 @st.cache_data(show_spinner="Scoring the cohort…")
 def score_cohort(df, code_version=CODE_VERSION):
     """Match the uploaded columns to the expected ones and score every campaign (cached per file)."""
@@ -247,7 +256,7 @@ def score_cohort(df, code_version=CODE_VERSION):
             elif not lo_ <= v <= hi_: bad.append(f"{col} = {x[col]} is outside {lo_}–{hi_:,}")
             elif col in whole and v != int(v): bad.append(f"{col} = {x[col]} must be a whole number" + (" (0 or 1)" if hi_ == 1 else ""))
         if pd.isna(x.title) or not str(x.title).strip(): bad.append("title is empty")
-        if pd.isna(pd.to_datetime(x.launch_date, errors="coerce")): bad.append("launch_date is not a date (use YYYY-MM-DD)")
+        if pd.isna(read_date(x.launch_date)): bad.append("launch_date is not a date (use YYYY-MM-DD or DD.MM.YYYY)")
         if COUNTRY_CODES.get(str(x.country).strip().lower(), str(x.country).strip().upper()) not in COUNTRY_NAMES: bad.append(f"country '{x.country}' is not one of the 25 countries in our data")
         if (str(x.main_category).strip().lower(), str(x.category).strip().lower()) not in lookup: bad.append(f"category '{x.main_category} / {x.category}' not found")
         if bad:
@@ -259,7 +268,7 @@ def score_cohort(df, code_version=CODE_VERSION):
             cat_id = lookup[(str(x.main_category).strip().lower(), str(x.category).strip().lower())]
             c = {"cat_id": cat_id, "country": COUNTRY_CODES.get(str(x.country).strip().lower(), str(x.country).strip().upper()), "name": str(x.title),
                  "blurb": "" if pd.isna(x.blurb) else str(x.blurb), "goal_usd": float(x.goal_usd), "min_budget_usd": float(min(x.min_budget_usd, x.goal_usd)),
-                 "duration_days": float(x.duration_days), "launch_date": pd.Timestamp(x.launch_date), "prep_days": float(x.prep_days), "has_video": int(x.has_video),
+                 "duration_days": float(x.duration_days), "launch_date": read_date(x.launch_date), "prep_days": float(x.prep_days), "has_video": int(x.has_video),
                  "prelaunch": int(x.prelaunch_page), "prior_n": int(x.earlier_campaigns), "prior_funded": int(x.earlier_funded), "prior_cancelled": int(x.earlier_cancelled),
                  "days_since_last": float(x.days_since_last)}
             r = check(c)
@@ -271,7 +280,7 @@ def score_cohort(df, code_version=CODE_VERSION):
                          "Assessment": r["verdict"],
                          "Product type rarely funded": "yes" if r["areas"]["Market"] <= 15 else "", "_low": r["low"],
                          "_c": dict(c, parent=CATS.set_index("cat_id").parent[cat_id], cat_name=CATS.set_index("cat_id")["name"][cat_id],   # for "Open in Check-up"
-                                    launch_date=pd.Timestamp(x.launch_date).date(), duration_days=int(c["duration_days"]), prep_days=int(c["prep_days"]),
+                                    launch_date=read_date(x.launch_date).date(), duration_days=int(c["duration_days"]), prep_days=int(c["prep_days"]),
                                     days_since_last=int(c["days_since_last"]))})
         except Exception as e:
             problems.append(f"Row {i + 1} ({str(x.title)[:40]}): could not be scored ({type(e).__name__})")
@@ -472,7 +481,7 @@ so the chance is shown as a range. HSG · Business Analytics &amp; Data Science 
 
 PAGES = ["Home", "Check-up", "Coach view", "How it works"]
 OLD = {"Goal optimizer": "Check-up", "Similar campaigns": "Check-up", "Benchmarks": "Check-up"}     # old deep links still work
-NAV = {"Home": "🏠 Home", "Check-up": "🚀 Check my campaign", "Coach view": "🧭 Coach view", "How it works": "🔍 How it works"}
+NAV = {"Home": "🏠 Home", "Check-up": "🚀 Check-up", "Coach view": "🧭 Coach view", "How it works": "🔍 How it works"}
 page = st.query_params.get("page", "Home")
 page = OLD.get(page, page)
 if page not in PAGES:
@@ -483,10 +492,11 @@ def go(target, campaign=None):
         st.session_state["campaign"] = campaign
     st.query_params["page"] = target
 
-top = st.columns([2.4, 1.5, 2.2, 1.8, 1.8], vertical_alignment="center")
-top[0].markdown(ui.header(), unsafe_allow_html=True)
-for col, target in zip(top[1:], PAGES):
-    col.button(NAV[target], on_click=go, args=(target,), disabled=page == target, width="stretch", type="tertiary" if page != target else "secondary")
+with st.container(horizontal=True, vertical_alignment="center", gap="small", key="topnav"):
+    st.markdown(ui.header(), unsafe_allow_html=True, width="content")
+    st.space("stretch")
+    for target in PAGES:
+        st.button(NAV[target], on_click=go, args=(target,), disabled=page == target, key=f"nav_{target}", width="content")
 
 
 #### Home

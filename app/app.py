@@ -443,7 +443,7 @@ def result_card(c, r):
 so the chance is shown as a range. HSG · Business Analytics &amp; Data Science Applications · Group 11 · Kleymenov, Arcauz, Braun.</small></body></html>"""
 
 
-def coach_map(out, n_coach):
+def coach_map_chart(out, n_coach, height=320, compact=False):
     """The coach map: one dot per team. Left to right = chance to reach the goal (the app's estimate);
     bottom to top = how much the team's best single change is linked to (points). Colour = verdict, ring = coaching slot.
     A scatter plot as in the visualization lecture; all numbers come from the cohort table, nothing new is computed."""
@@ -454,22 +454,40 @@ def coach_map(out, n_coach):
     d["Label"] = "#" + d["Rank"].astype(str)   # the same number as in the ranked list below
     ymax = max(12.0, float(d["Best move (points)"].max()) + 4)
     base = alt.Chart(d).encode(
-        x=alt.X("Chance (%):Q", scale=alt.Scale(domain=[0, 100]), title="Chance to reach the goal (%) →"),
-        y=alt.Y("Best move (points):Q", scale=alt.Scale(domain=[0, ymax]), title="Gain linked to the best move (points) →"))
+        x=alt.X("Chance (%):Q", scale=alt.Scale(domain=[0, 100]), title="Chance (%) →" if compact else "Chance to reach the goal (%) →"),
+        y=alt.Y("Best move (points):Q", scale=alt.Scale(domain=[0, ymax]), title="Best move (points) →" if compact else "Gain linked to the best move (points) →"))
     line = alt.Chart(pd.DataFrame({"y": [META["verdict"]["adjust_gain"]]})).mark_rule(color="#B6C0CC", strokeDash=[4, 3]).encode(y="y:Q")
     line_lab = alt.Chart(pd.DataFrame({"y": [META["verdict"]["adjust_gain"]], "x": [99], "t": ["Adjust from +5 points"]})).mark_text(
         align="right", dy=-6, fontSize=10, color="#5B6B7C").encode(x="x:Q", y="y:Q", text="t:N")
-    colour = alt.Color("Verdict:N", scale=alt.Scale(domain=list(ui.VERDICT), range=list(ui.VERDICT.values())), legend=alt.Legend(orient="top", title=None))
+    colour = alt.Color("Verdict:N", scale=alt.Scale(domain=list(ui.VERDICT), range=list(ui.VERDICT.values())),
+                       legend=None if compact else alt.Legend(orient="top", title=None))
     tips = [alt.Tooltip("Rank:Q", title="Risk rank"), "Team:N", "Verdict:N", alt.Tooltip("Chance (%):Q", format=".0f"), "Best move:N",
             alt.Tooltip("Best move (points):Q", format=".0f")]
     ring = base.transform_filter(alt.datum.Slot == "coaching slot").mark_circle(size=620, fill=None, stroke=ui.NAVY, strokeWidth=2)
     dots = base.mark_circle(size=230, opacity=.95, stroke="white", strokeWidth=1.5).encode(color=colour, tooltip=tips)
     names = base.mark_text(dy=-17, fontSize=11, fontWeight="bold", color=ui.INK).encode(text="Label:N")
+    layers = (ring + dots + names) if compact else (line + line_lab + ring + dots + names)
+    chart = layers.properties(height=height)
+    if compact:   # the small version on Home: no legend (the badges above say it), short axis titles
+        chart = chart.configure_axis(titleFontSize=10, labelFontSize=9)
+    return chart
+
+def coach_map(out, n_coach):
+    """The coach map in its box, as on the Coach view."""
     with st.container(border=True):
         st.markdown("<span class='cc-eyebrow'>Coach map</span><div class='cc-h' style='margin-top:.2rem'>Where each team stands</div>"
                     "<span class='cc-note'>Each dot is a team. Further right = better chance. Higher up = one change helps more. "
                     "Ringed dots get your coaching slots. #1 = riskiest, as in the list below; hover a dot for its name.</span>", unsafe_allow_html=True)
-        st.altair_chart((line + line_lab + ring + dots + names).properties(height=320), width="stretch")
+        st.altair_chart(coach_map_chart(out, n_coach), width="stretch")
+
+def cohort_table(scored, n_coach):
+    """The scored cohort as shown on the Coach view (rank, verdict, slot). Same steps as the Coach view, used on Home."""
+    out = scored.copy()
+    out.insert(0, "Risk rank", out.index + 1)
+    out = out.drop(columns=["_c", "_low"])
+    out["Coaching slot"] = np.where(out.index < n_coach, "yes", "")
+    out["Verdict"] = out.pop("Assessment")
+    return out
 
 
 #### Header and navigation: four doors
@@ -499,35 +517,41 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small", key
 #########################################################
 
 if page == "Home":
-    hero, example = st.columns([3, 2], gap="medium", vertical_alignment="top")
-    hero.markdown("""<div class='cc-hero cc-fade' style='margin:0;min-height:26rem;display:flex;flex-direction:column;justify-content:center'><span class='cc-eyebrow' style='color:#7FE3C4'>Pre-launch check for Kickstarter</span>
+    st.markdown("""<div class='cc-hero cc-fade' style='padding:2.2rem 2.4rem'><span class='cc-eyebrow' style='color:#7FE3C4'>Pre-launch check for Kickstarter</span>
 <h1>Know before you launch.</h1>
 <p>On Kickstarter, a campaign that misses its goal gets nothing, and more than half of all campaigns miss it.
 Crowdfund Compass checks a plan before it goes live and tells you what to change.</p></div>""", unsafe_allow_html=True)
-    with example:
-        # Result first: the example campaign, scored live by the same check() as the Check-up page
+    founder, coach = st.columns(2, gap="medium")
+    # Left door: the founder, with the example campaign scored live by the same check() as the Check-up page
+    with founder:
+        st.markdown(ui.door("🚀", "I'm a founder", "Check my campaign in two minutes: a clear verdict, my chance, and the one change that helps most."), unsafe_allow_html=True)
         ex = dict(DEFAULT, cat_id=int(CATS[(CATS.parent == DEFAULT["parent"]) & (CATS.name == DEFAULT["cat_name"])].cat_id.iloc[0]),
                   launch_date=pd.Timestamp(DEFAULT["launch_date"]))
         rx = check(ex)
         cx_ = ui.VERDICT[rx["verdict"]]
-        move = (f"<b>Best move:</b> {escape(rx['fixes'][0]['change'])} · {rx['fixes'][0]['mid_before']:.0f}% → {rx['fixes'][0]['mid']:.0f}%"
-                if rx["fixes"] else "<b>Best move:</b> no single change stands out")
-        with st.container(border=True):
-            st.markdown(f"<span class='cc-eyebrow'>Live example</span><div style='font-weight:700;margin:.2rem 0 .1rem 0'>Alpine Trails, a board game from Zürich</div>"
-                        f"<div class='cc-dial' style='margin-top:.2rem'>{ui.compass(rx['mid'] * 100, rx['low'] * 100, rx['high'] * 100, cx_, size=170)}"
+        move = (f"Best move: {escape(rx['fixes'][0]['change'])}, {rx['fixes'][0]['mid_before']:.0f}% → {rx['fixes'][0]['mid']:.0f}%"
+                if rx["fixes"] else "Best move: no single change stands out")
+        with st.container(border=True, height=300, key="home_ex_founder"):
+            st.markdown(f"<span class='cc-eyebrow'>Live example · one campaign</span><div style='font-weight:700;margin:.15rem 0'>Alpine Trails, a board game from Zürich</div>"
+                        f"<div class='cc-dial' style='margin-top:.9rem;justify-content:center;gap:1.6rem'>{ui.compass(rx['mid'] * 100, rx['low'] * 100, rx['high'] * 100, cx_, size=215)}"
                         f"<div>{ui.badge(rx['verdict'])}<div style='font-size:2rem;font-weight:800;color:{cx_};line-height:1.1;margin-top:.3rem'>{pct(rx['mid'])}</div>"
                         f"<span class='pctl'>chance to reach the goal</span></div></div>"
-                        f"<div class='cc-note' style='margin-top:.3rem'>{move}</div>", unsafe_allow_html=True)
-            st.button("Open this example →", on_click=go, args=("Check-up", dict(DEFAULT)), width="stretch", key="home_example")
-    st.markdown("<div style='height:.8rem'></div>", unsafe_allow_html=True)
-    a, b = st.columns(2, gap="medium")
-    with a:
-        st.markdown(ui.door("🚀", "I'm a founder", "Check my campaign in two minutes: a clear verdict, my chance, and the one change that helps most."), unsafe_allow_html=True)
-        st.button("Check my campaign", type="primary", on_click=go, args=("Check-up",), width="stretch")
-    with b:
-        st.markdown(ui.door("🧭", "I'm a coach", "Upload a cohort of teams and see who needs my time first, and what each team should fix. Try it with an example cohort of six teams."), unsafe_allow_html=True)
-        st.button("Open Coach view", type="primary", on_click=go, args=("Coach view",), width="stretch", key="door_coach")
-    st.markdown("<div class='cc-h' style='margin-top:1.2rem'>How it works for you</div>"
+                        f"<div class='cc-note' style='text-align:center;margin-top:.9rem'>{move}</div>", unsafe_allow_html=True)
+        st.button("Check my campaign →", type="primary", on_click=go, args=("Check-up", dict(DEFAULT)), width="stretch", key="home_example")
+    # Right door: the coach, with the example cohort scored by the same score_cohort() as the Coach view
+    with coach:
+        st.markdown(ui.door("🧭", "I'm a coach", "Rank a whole cohort and see who needs my time first, and what each team should fix."), unsafe_allow_html=True)
+        sc, _ = score_cohort(EXAMPLE_COHORT, CODE_VERSION)
+        n_home = int(round(len(sc) * META["verdict"]["default_capacity"]))
+        cohort = cohort_table(sc, n_home)
+        counts = cohort["Verdict"].value_counts()
+        with st.container(border=True, height=300, key="home_ex_coach"):
+            st.markdown(f"<span class='cc-eyebrow'>Live example · six teams, time for {n_home}</span>"
+                        f"<div style='font-weight:600;margin:.15rem 0;font-size:.9rem'>"
+                        + " ".join(f"{ui.badge(v)} {counts.get(v, 0)}" for v in ("Rethink", "Adjust", "Launch")) + "</div>", unsafe_allow_html=True)
+            st.altair_chart(coach_map_chart(cohort, n_home, height=205, compact=True), width="stretch")
+        st.button("Open Coach view →", type="primary", on_click=go, args=("Coach view",), width="stretch", key="door_coach")
+    st.markdown("<div class='cc-h' style='margin-top:1.4rem'>How it works for you</div>"
                 "<div class='cc-steps'><div><b>1 · Describe</b>Goal, timing, video, pre-launch page, your track record.</div>"
                 "<div><b>2 · Get a verdict</b>"
                 f"{ui.badge('Launch')} {ui.badge('Adjust')} {ui.badge('Rethink')}</div>"

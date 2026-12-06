@@ -27,11 +27,11 @@ async def main():
                 if not await pg.evaluate("Deck.busy"): break
                 await pg.wait_for_timeout(150)
             st = await pg.evaluate("[Deck.i, Deck.k, Deck.busy]"); seen.append(tuple(st[:2]))
-            if st[0] == 8 and st[1] == 1:
+            if st[0] == 9 and st[1] == 0:
                 await pg.wait_for_timeout(1500); await pg.screenshot(path="/tmp/deckshots/walk-founder-1.png")
         print("steps in notes:", total, "| states reached:", len(set(seen)), "| last:", seen[-1])
         # founder slide: jump there, click levers
-        await pg.evaluate("Deck.go(8, 1, false)"); await pg.wait_for_timeout(800)
+        await pg.evaluate("Deck.go(9, 0, false)"); await pg.wait_for_timeout(800)
         pct = lambda: pg.evaluate("document.querySelector('#fpct').textContent")
         await pg.click("button.lever[data-lv=pl]"); await pg.wait_for_timeout(1200); a = await pct()
         await pg.click("button.lever[data-lv=goal]"); await pg.wait_for_timeout(1200); c = await pct()

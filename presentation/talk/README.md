@@ -1,10 +1,10 @@
 # Crowdfund Compass · the talk (8 minutes)
 
 Group 11 · Business Analytics & Data Science Applications, HSG · December 2026.
-Alex, Fedor and Nico. 10 slides plus 5 backup slides for the Q&A. Planned at 7:21, limit 8:00.
+Alex, Fedor and Nico. 11 slides plus 5 backup slides for the Q&A. Planned at 7:18, limit 8:00.
 
 The slides are a web page. Each press of → plays the next step: numbers count up, bars grow, and the
-compass needle moves. On slide 9 the switches can be clicked live. Each click scores the plan with the
+compass needle moves. On slide 10 the switches can be clicked live. Each click scores the plan with the
 model's results for Alpine Trails, so the slide works without internet. The live demo (slide 8) needs
 internet: the app runs at <https://crowdfund-compass.streamlit.app>.
 
@@ -44,9 +44,9 @@ served from the same place, which `present.py` does.
 | Slides | Who | Planned |
 |---|---|---|
 | 1–4: title, the problem, our plan of 7 November, what changed | Alex | 0:00–2:18 |
-| 5–7: how we tested, does it help a coach, back to the hypothesis | Fedor | 2:18–4:51 |
-| 8: live demo | Alex | 4:51–5:59 |
-| 9–10: what a founder should do, limits and close | Nico | 5:59–7:21 |
+| 5–7: how we tested, does it help a coach, back to the hypothesis | Fedor | 2:18–4:47 |
+| 8: live demo | Alex | 4:47–5:55 |
+| 9–11: where you launch, the best version of Alpine Trails, limits and close | Nico | 5:55–7:18 |
 | Backup B1–B5 (leak test, all models, calibration, deployment, methods) | Fedor leads the Q&A | — |
 
 The talking points are in `slides/js/notes.js` (letters A, F, N). To swap a part, change the letter.

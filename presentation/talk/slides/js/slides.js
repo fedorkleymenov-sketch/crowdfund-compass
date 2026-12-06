@@ -55,10 +55,9 @@
     html: () => `
       ${box(110, 70, 0, `<div class="brand" style="font-size:20px">${Deck.mark(34)}<span>Crowdfund Compass</span></div>`, f(0, 'fade'))}
       ${box(110, 230, 860, `
-        <div class="kick" ${f(0, 'fade')}>Group project · Business Analytics &amp; Data Science Applications</div>
-        <h1 class="h1" style="font-size:128px;margin-top:26px;line-height:.98" ${f(0, 'blur', 'data-ms="1100"')}>Crowdfund<br>Compass</h1>
+        <h1 class="h1" style="font-size:136px;margin-top:0;line-height:.98" ${f(0, 'blur', 'data-ms="1100"')}>Crowdfund<br>Compass</h1>
         <p class="h2" style="font-style:italic;font-weight:440;color:var(--teal);font-size:46px;margin-top:22px" ${f(0, 'rise')}>Know before you launch.</p>
-        <p class="lead" style="margin-top:30px;max-width:640px" ${f(0, 'rise')}>A pre-launch check for Kickstarter campaigns, for the founder with one plan and the coach with many.</p>`)}
+        <p class="lead" style="margin-top:30px;max-width:640px" ${f(0, 'rise')}>A Kickstarter check for founders, and for the coaches who help them.</p>`)}
       ${box(110, 742, 900, `<div style="font-size:21px;font-weight:600">Alexandre Arcauz · Fedor Kleymenov · Nico Braun</div><div class="small mono" style="font-size:14px;letter-spacing:.12em;margin-top:8px;color:var(--mute)">GROUP 11 · UNIVERSITY OF ST.GALLEN · DECEMBER 2026</div>`, f(0, 'fade'))}
       ${box(930, 250, 620, `<div ${f(0, 'fade', 'data-ms="900"')}>${compass(620, { lo: 23.4, hi: 86.1 })}</div>`, 'id="tcomp"')}`,
     init: (sec) => ({
@@ -79,16 +78,11 @@
   })();
   const allornothing = {
     html: () => `
-      ${box(110, 150, 700, `${head('The problem', 'Kickstarter is<br><em>all or nothing.</em>', 0, 84)}
-        <p class="lead" style="margin-top:28px;max-width:600px" ${f(0)}>Ask for 10,000, collect 9,000, and you get <b>zero</b>.</p>`)}
-      ${box(110, 418, 650, `
-        <div style="display:flex;align-items:baseline;gap:18px"><span class="h1 num" style="font-size:120px;margin:0;color:var(--red)" ${f(1, 'count', 'data-to="57"')}>57</span><span class="h2" style="font-size:34px">of 100 campaigns<br>get nothing.</span></div>
-        <div class="small" style="margin-top:6px" ${f(1, 'fade')}>Kickstarter's own statistics, all campaigns ever launched: ${fmt(D.official.overall, 1)}% reached their goal.</div>`)}
-      ${box(110, 680, 1380, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;width:690px">
-        <div class="card" style="padding:20px 22px;display:flex;gap:16px;align-items:center" ${f(2, 'rise')}>${badge('founder')}<div><b style="font-size:20px">The founder</b><div class="small">"Is my plan good enough?"</div></div></div>
-        <div class="card" style="padding:20px 22px;display:flex;gap:16px;align-items:center" ${f(2, 'rise')}>${badge('coach')}<div><b style="font-size:20px">The coach</b><div class="small">"20 teams, time for 6. Who first?"</div></div></div></div>`)}
-      ${box(900, 175, 590, `<svg id="dots" viewBox="0 0 470 470" width="560" height="560">${Array.from({ length: 100 }, (_, i) => `<circle cx="${(i % 10) * 47 + 23.5}" cy="${Math.floor(i / 10) * 47 + 23.5}" r="17" fill="var(--teal)" ${f(0, 'pop', 'data-gap="9" data-ms="380"')}/>`).join('')}</svg>
-        <div style="display:flex;gap:26px;margin-top:14px;justify-content:center" class="small" ${f(1, 'fade')}><span><svg width="14" height="14"><circle cx="7" cy="7" r="7" fill="var(--teal)"/></svg> reached the goal</span><span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="none" stroke="var(--red)" stroke-width="1.6"/></svg> missed it: $0</span></div>`)}`,
+      ${box(110, 170, 700, `${head('The problem', 'Kickstarter is<br><em>all or nothing.</em>', 0, 92)}`)}
+      ${box(110, 470, 700, `
+        <div style="display:flex;align-items:baseline;gap:22px"><span class="h1 num" style="font-size:150px;margin:0;color:var(--red);line-height:1" ${f(1, 'count', 'data-to="57"')}>57</span><span class="h2" style="font-size:40px;line-height:1.2">of 100 campaigns<br>get <b style="color:var(--red)">nothing</b>.</span></div>
+        <div class="small" style="margin-top:14px;font-size:16px" ${f(1, 'fade')}>Kickstarter's own statistics, all campaigns</div>`)}
+      ${box(900, 160, 590, `<svg id="dots" viewBox="0 0 470 470" width="590" height="590">${Array.from({ length: 100 }, (_, i) => `<circle cx="${(i % 10) * 47 + 23.5}" cy="${Math.floor(i / 10) * 47 + 23.5}" r="17" fill="var(--teal)" ${f(0, 'pop', 'data-gap="9" data-ms="380"')}/>`).join('')}</svg>`)}`,
     init: (sec) => ({
       async step(k) {
         if (k !== 1) return;
@@ -106,102 +100,86 @@
   // ================================================================ 3 · the plan of 7 November
   const plan = {
     html: () => {
-      const bars = D.proposal_bands.map(([l, v], i) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:330px;width:84px">
-          <span class="num" style="font-weight:700;font-size:21px;margin-bottom:8px" ${f(0, 'fade', 'data-gap="0"')}>${v}%</span>
-          <span style="width:62px;height:${v * 5.4}px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,var(--teal),var(--teal2));transform-origin:bottom;opacity:${1 - i * .07}" ${f(0, 'growy', 'data-gap="90"')}></span>
-          <span class="small" style="font-size:15px;margin-top:10px;white-space:nowrap">${l}</span></div>`).join('');
+      const bars = D.proposal_bands.map(([l, v], i) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:400px;width:100px">
+          <span class="num" style="font-weight:700;font-size:26px;margin-bottom:10px" ${f(0, 'fade', 'data-gap="0"')}>${v}%</span>
+          <span style="width:74px;height:${v * 6.4}px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--teal),var(--teal2));transform-origin:bottom;opacity:${1 - i * .07}" ${f(0, 'growy', 'data-gap="90"')}></span>
+          <span class="small" style="font-size:17px;margin-top:12px;white-space:nowrap">${l}</span></div>`).join('');
       return `
-      ${box(110, 140, 1380, head('Where we started · proposal, 7 November', 'Our hypothesis: <em>the higher the goal,<br>the lower the chance.</em>', 0, 62))}
-      ${box(110, 378, 700, `<div class="card" style="padding:26px 28px 20px"><div style="display:flex;gap:10px;align-items:flex-end">${bars}</div>
-        <div class="small" style="margin-top:14px;font-size:15px">Share funded by goal size · Kaggle file, 331,675 funded or failed campaigns, 2009–2017 · our proposal</div></div>`)}
-      ${box(900, 378, 590, `<div class="card" style="position:relative;padding:30px 34px;height:448px" ${f(1, 'rise')}>
+      ${box(110, 150, 1380, head('Our plan · 7 November', 'Hypothesis: <em>the higher the goal,<br>the lower the chance.</em>', 0, 64))}
+      ${box(110, 400, 820, `<div style="display:flex;gap:12px;align-items:flex-end">${bars}</div>
+        <div class="small" style="margin-top:16px;font-size:15px">Share funded by goal · Kaggle, 2009–2017</div>`)}
+      ${box(1010, 430, 480, `<div class="card" style="position:relative;padding:34px 34px 20px" ${f(1, 'rise')}>
         <div class="mono" style="position:absolute;right:24px;top:-18px;background:var(--bg);border:2px solid var(--amber);color:var(--amber);padding:4px 12px;border-radius:8px;transform:rotate(4deg);font-size:15px;letter-spacing:.14em;font-weight:700">THE PLAN</div>
-        ${[['data', 'Data', 'Kaggle file: 378,661 campaigns, 2009–2017'], ['flag', 'Inputs', '5: category, country, goal, length, launch month'], ['model', 'Model', 'Decision tree + random forest, vs. guessing "fail"'], ['click', 'App', 'A goal slider: "what if I ask for less?"']]
-          .map(([ic, a, b]) => `<div style="display:flex;gap:18px;align-items:center;margin:16px 0"><span class="teal" style="font-size:30px">${I(ic)}</span><div><div class="mono" style="font-size:13px;letter-spacing:.14em;color:var(--mute);text-transform:uppercase">${a}</div><div style="font-size:21px">${b}</div></div></div>`).join('')}</div>`)}`;
+        ${[['data', 'Old Kaggle data, 5 inputs'], ['model', 'Tree + random forest'], ['click', 'A goal slider']]
+          .map(([ic, a]) => `<div style="display:flex;gap:20px;align-items:center;margin:0 0 24px"><span class="teal" style="font-size:34px">${I(ic)}</span><div style="font-size:25px">${a}</div></div>`).join('')}</div>`)}`;
     },
   };
 
   // ================================================================ 4 · what changed
-  const card3 = (k, n, ic, title, body) => `<div class="card" style="height:450px;position:relative" ${f(k, 'rise')}>
-      <div style="display:flex;align-items:center;gap:16px">${badge(ic)}<span class="mono teal" style="font-size:15px;letter-spacing:.16em">0${n}</span></div>
-      <h2 class="h2" style="margin-top:20px;font-size:32px">${title}</h2>${body}</div>`;
+  const card3 = (k, n, ic, title, body) => `<div class="card" style="height:420px;position:relative;padding:32px 34px" ${f(k, 'rise')}>
+      <div style="display:flex;align-items:center;gap:16px">${badge(ic)}<span class="mono teal" style="font-size:16px;letter-spacing:.16em">0${n}</span></div>
+      <h2 class="h2" style="margin-top:22px;font-size:34px">${title}</h2>${body}</div>`;
   const changed = {
     html: () => `
-      ${box(110, 140, 1380, head('The way', 'Three things <em>changed</em> the plan.'))}
-      ${box(110, 315, 1380, `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
-        ${card3(1, 1, 'data', 'Fresher, richer data', `
-          <div style="margin-top:18px"><span class="h1 num teal" style="font-size:66px;margin:0" ${f(1, 'count', 'data-to="489000" data-ms="1500"')}>489,000</span></div>
-          <div class="small" style="margin-top:2px">campaigns from 24 public snapshots, 2016–2026</div>
-          <div class="pill" style="margin-top:20px">32 inputs known before launch</div>
-          <div class="small mono" style="font-size:13.5px;margin-top:20px;line-height:1.7;color:var(--mute)">recent years only: 43,904 to train (2023–24),<br>39,523 to test (2025 – Jun 2026)</div>`)}
-        ${card3(2, 2, 'hidden', 'Failed campaigns hide', `
-          <div class="small" style="margin:14px 0 18px">Share we hold, against Kickstarter's official totals:</div>
-          <div style="--lab:150px;--val:66px">${hbar('Funded', 85, 100, 2, { cls: 'hi', txt: '85%' })}${hbar('Unsuccessful', 47, 100, 2, { txt: '47%', colour: 'var(--red)' })}</div>
-          <div style="margin-top:20px;font-size:19px;line-height:1.5" ${f(2, 'fade')}>So we compare inside each category, and show a <b>range</b>, not one number.</div>`)}
-        ${card3(3, 3, 'coach', 'Two users, not one slider', `
-          <div style="margin-top:22px;display:flex;flex-direction:column;gap:16px">
-            <div style="display:flex;gap:14px;align-items:flex-start"><span class="teal" style="font-size:28px">${I('founder')}</span><div><b>Founder</b><div class="small">one plan → a verdict and the best change</div></div></div>
-            <div style="display:flex;gap:14px;align-items:flex-start"><span class="teal" style="font-size:28px">${I('coach')}</span><div><b>Coach</b><div class="small">a whole cohort → ranked by risk</div></div></div></div>`)}
+      ${box(110, 150, 1380, head('The way', 'Three things <em>changed</em> the plan.'))}
+      ${box(110, 330, 1380, `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+        ${card3(1, 1, 'data', 'Much more data', `
+          <div style="margin-top:26px"><span class="h1 num teal" style="font-size:80px;margin:0" ${f(1, 'count', 'data-to="489000" data-ms="1500"')}>489,000</span></div>
+          <div style="font-size:22px;margin-top:6px">campaigns, up to 2026</div>
+          <div class="pill" style="margin-top:26px;font-size:20px">32 inputs, not 5</div>`)}
+        ${card3(2, 2, 'hidden', 'Failures hide', `
+          <div style="margin-top:34px;--lab:150px;--val:66px">${hbar('Funded', 85, 100, 2, { cls: 'hi', txt: '85%' })}${hbar('Failed', 47, 100, 2, { txt: '47%', colour: 'var(--red)' })}</div>
+          <div style="margin-top:22px;font-size:21px" ${f(2, 'fade')}>→ the app shows a <b>range</b></div>`)}
+        ${card3(3, 3, 'coach', 'Two users', `
+          <div style="margin-top:34px;display:flex;flex-direction:column;gap:26px;font-size:26px">
+            <div style="display:flex;gap:18px;align-items:center"><span class="teal" style="font-size:40px">${I('founder')}</span><b>Founder</b></div>
+            <div style="display:flex;gap:18px;align-items:center"><span class="teal" style="font-size:40px">${I('coach')}</span><b>Coach</b></div></div>`)}
       </div>`)}`,
   };
 
   // ================================================================ 5 · how we tested
-  const RACE = [
-    ['Coin flip / always "funded"', .5, 'dim'], ['XGBoost, 6 classic inputs', .753, ''], ['Decision tree', .823, ''],
-    ['Logistic regression', .857, 'same'], ['Random forest', .858, 'same'], ['XGBoost + goal rule (ours)', .859, 'same'], ['LightGBM + Optuna <span class="tag beyond">beyond class</span>', .866, 'dim'],
-  ];
-  const seg = (w, lab, n, sub, cls) => `<div style="flex:${w};padding:14px 18px;border-radius:12px;${cls}"><div class="mono" style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85">${sub}</div><div style="font-size:22px;font-weight:700;margin-top:4px">${lab} <span class="num" style="font-weight:500;opacity:.8;font-size:18px">· ${n}</span></div></div>`;
+  const RACE = [['Coin flip', .5, 'dim'], ['6 classic inputs', .753, ''], ['Decision tree', .823, ''], ['Logistic regression', .857, 'same'], ['Random forest', .858, 'same'], ['XGBoost (ours)', .859, 'same']];
   const tested = {
     init: (sec) => ({ step(k) { if (k === 3) sec.querySelectorAll('#race .hb.same').forEach((r) => r.classList.add('hi')); } }),
     html: () => `
-      ${box(110, 140, 1380, head('How we tested', 'Test on the future, <em>not on the past.</em>'))}
-      ${box(110, 300, 1380, `<div style="display:flex;gap:10px" ${f(0, 'rise')}>
-        ${seg(2, 'Train', '43,904', '2023 – 2024', 'background:var(--teal2);color:#fff')}
-        ${seg(1.3, 'Test', '26,533', '2025', 'background:var(--card2);border:2px solid var(--teal)')}
-        ${seg(1, 'Re-test', '12,990', 'Jan – Jun 2026', 'background:var(--card2);border:2px dashed var(--teal)')}</div>`)}
-      ${box(110, 430, 400, `<div class="card" style="padding:26px 28px" ${f(1, 'rise')}>
-        <div class="mono teal" style="font-size:14px;letter-spacing:.14em">AUC WITHIN CATEGORY</div>
-        <p style="font-size:20px;line-height:1.5;margin:12px 0 0">Take a <b class="green">funded</b> and a <b class="red">failed</b> campaign of the same kind. How often does the model rank the funded one higher?</p>
-        <div class="small" style="margin-top:12px">0.5 = coin flip · 1.0 = always right</div></div>`)}
-      ${box(560, 430, 930, `<div style="--lab:340px;--val:70px;position:relative" id="race">
-        ${RACE.map(([l, v, c]) => hbar(l, v, 1, 2, { cls: c, txt: v.toFixed(2), gap: 160 })).join('')}
-        <div class="mono" style="display:grid;grid-template-columns:340px 1fr 70px;gap:18px;font-size:12px;color:var(--mute)" ${f(2, 'fade')}><span></span><span style="display:flex;justify-content:space-between"><span>0</span><span>0.25</span><span>0.50</span><span>0.75</span><span>1</span></span><span></span></div>
-</div>`)}
-      ${box(110, 668, 400, `<div class="card" style="padding:20px 26px;border-color:var(--teal)" ${f(3, 'pop')}><b class="teal" style="font-size:22px">Same score, three algorithms.</b><div class="small" style="margin-top:6px">The inputs made the difference: 0.75 with 6, 0.86 with 32.</div></div>`)}`,
+      ${box(110, 150, 1380, head('How we tested', 'Trained on the past, <em>tested on the future.</em>'))}
+      ${box(110, 320, 1380, `<div style="display:flex;gap:10px;font-size:22px" ${f(0, 'rise')}>
+        <div style="flex:2;padding:16px 22px;border-radius:12px;background:var(--teal2);color:#fff"><b>Train</b> · 2023–24</div>
+        <div style="flex:1.3;padding:16px 22px;border-radius:12px;border:2px solid var(--teal)"><b>Test</b> · 2025</div>
+        <div style="flex:1;padding:16px 22px;border-radius:12px;border:2px dashed var(--teal)"><b>Re-test</b> · 2026</div></div>`)}
+      ${box(110, 440, 1380, `<div style="font-size:23px;color:var(--soft)" ${f(1, 'fade')}>Score = how often a <b class="green">funded</b> campaign ranks above a <b class="red">failed</b> one of the same kind &nbsp;·&nbsp; 0.5 = coin flip</div>`)}
+      ${box(110, 510, 940, `<div style="--lab:260px;--val:70px;font-size:22px" id="race">
+        ${RACE.map(([l, v, c]) => hbar(l, v, 1, 2, { cls: c, txt: v.toFixed(2), gap: 160 })).join('')}</div>`)}
+      ${box(1110, 620, 380, `<div class="card" style="padding:20px 24px;border-color:var(--teal)" ${f(3, 'pop')}><b class="teal" style="font-size:26px">Same score.</b><div style="font-size:20px;margin-top:6px">The data made the difference, not the algorithm.</div></div>`)}`,
   };
 
   // ================================================================ 6 · does it help a coach?
-  const PICK = [['Pick at random', 17, ''], ['Weakest categories first', 25, ''], ['One-page scorecard', 27, 'category rate + 3 questions: first campaign? pre-launch page? goal over $10k?'], ['Crowdfund Compass', 29, 'hi']];
+  const PICK = [['At random', 17, ''], ['Weakest categories', 25, ''], ['Paper scorecard', 27, ''], ['Crowdfund Compass', 29, 'hi']];
   const coach = {
     html: () => `
-      ${box(110, 140, 1380, head('Does it help a coach?', '100 teams, time for 30. <em>Who do you pick?</em>'))}
-      ${box(110, 305, 1380, `<div class="small" style="margin-bottom:22px" ${f(0, 'fade')}>Each square is one of the 30 coaching slots. <span style="color:var(--teal);font-weight:650">■</span> = the slot reaches a team that will fail without help · <span style="color:var(--mute)">■</span> = spent on a team that would be fine anyway.</div>
-        ${PICK.map(([l, n, x]) => `<div style="display:grid;grid-template-columns:330px 1fr 110px;align-items:center;gap:20px;margin-bottom:22px;${x === 'hi' ? '' : ''}">
-          <div ${f(1, 'fade', 'data-gap="60"')}><div style="font-size:22px;font-weight:${x === 'hi' ? 750 : 550};${x === 'hi' ? 'color:var(--teal)' : ''}">${l}</div>${x && x !== 'hi' ? `<div class="small" style="font-size:14px">${x}</div>` : ''}</div>
-          <div style="display:flex;gap:6px">${Array.from({ length: 30 }, (_, j) => `<span style="width:26px;height:40px;border-radius:5px;border:1.5px solid var(--line);position:relative;display:inline-block"><span style="position:absolute;inset:-1.5px;border-radius:5px;background:${j < n ? (x === 'hi' ? 'var(--teal)' : 'color-mix(in srgb, var(--teal) 55%, var(--grey))') : 'var(--grey)'};opacity:${j < n ? 1 : .5}" ${f(1, 'pop', `data-gap="${j === 29 ? 160 : 14}" data-ms="300"`)}></span></span>`).join('')}</div>
-          <div class="num" style="font-size:40px;font-weight:750;${x === 'hi' ? 'color:var(--teal)' : ''}" ${f(1, 'fade', 'data-gap="300"')}>${n}<span class="small" style="font-size:18px"> / 30</span></div></div>`).join('')}`)}
-      ${box(110, 736, 960, `<div class="small" style="font-size:16.5px" ${f(2, 'fade')}>Tested on 2025 launches, re-weighted to Kickstarter's official mix (56% fail) · held on Jan–Jun 2026 · accuracy 85%, against 71% for always saying "funded".</div>`)}
-      ${box(1130, 706, 360, `<div class="card" style="padding:16px 22px;border-color:var(--teal)" ${f(2, 'pop')}><b class="teal" style="font-size:22px">+2 struggling teams</b><div class="small" style="font-size:16px;margin-top:4px">reached with the same hours as the best paper rule</div></div>`)}`,
+      ${box(110, 150, 1380, head('Does it help a coach?', '100 teams, time for 30. <em>Who do you pick?</em>'))}
+      ${box(110, 340, 1380, `
+        ${PICK.map(([l, n, x]) => `<div style="display:grid;grid-template-columns:300px 1fr 130px;align-items:center;gap:22px;margin-bottom:30px">
+          <div style="font-size:25px;font-weight:${x === 'hi' ? 750 : 550};${x === 'hi' ? 'color:var(--teal)' : ''}" ${f(1, 'fade', 'data-gap="60"')}>${l}</div>
+          <div style="display:flex;gap:6px">${Array.from({ length: 30 }, (_, j) => `<span style="width:26px;height:44px;border-radius:5px;border:1.5px solid var(--line);position:relative;display:inline-block"><span style="position:absolute;inset:-1.5px;border-radius:5px;background:${j < n ? (x === 'hi' ? 'var(--teal)' : 'color-mix(in srgb, var(--teal) 55%, var(--grey))') : 'var(--grey)'};opacity:${j < n ? 1 : .5}" ${f(1, 'pop', `data-gap="${j === 29 ? 160 : 14}" data-ms="300"`)}></span></span>`).join('')}</div>
+          <div class="num" style="font-size:44px;font-weight:750;${x === 'hi' ? 'color:var(--teal)' : ''}" ${f(1, 'fade', 'data-gap="300"')}>${n}</div></div>`).join('')}`)}
+      ${box(110, 770, 1380, `<div class="small" style="font-size:17px" ${f(0, 'fade')}><span style="color:var(--teal)">■</span> = a slot that reaches a team that will fail without help · tested on 2025, held on 2026</div>`)}`,
   };
 
   // ================================================================ 7 · back to the hypothesis
   const goal = {
     html: () => {
-      const bars = D.sample_bands.map(([l, v]) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:300px;width:70px">
-          <span class="num" style="font-weight:700;font-size:18px;margin-bottom:6px" ${f(0, 'fade', 'data-gap="0"')}>${Math.round(v)}%</span>
-          <span style="width:48px;height:${v * 2.6}px;border-radius:8px 8px 3px 3px;background:var(--grey);transform-origin:bottom" ${f(0, 'growy', 'data-gap="80"')}></span>
-          <span class="small" style="font-size:13px;margin-top:8px;white-space:nowrap">${l}</span></div>`).join('');
+      const bars = D.sample_bands.map(([l, v]) => `<div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:330px;width:76px">
+          <span class="num" style="font-weight:700;font-size:21px;margin-bottom:8px" ${f(0, 'fade', 'data-gap="0"')}>${Math.round(v)}%</span>
+          <span style="width:54px;height:${v * 2.9}px;border-radius:8px 8px 3px 3px;background:var(--grey);transform-origin:bottom" ${f(0, 'growy', 'data-gap="80"')}></span>
+          <span class="small" style="font-size:14px;margin-top:8px;white-space:nowrap">${l}</span></div>`).join('');
       return `
-      ${box(110, 140, 1380, head('Back to our hypothesis', 'The goal matters. <em>But it is not the main story.</em>', 0, 62))}
-      ${box(110, 318, 600, `<div class="card" style="padding:24px 26px 18px"><div class="mono" style="font-size:14px;letter-spacing:.14em;color:var(--mute)">IN RAW NUMBERS: TRUE</div>
-        <div style="display:flex;gap:10px;align-items:flex-end;margin-top:6px">${bars}</div>
-        <div class="small" style="font-size:14.5px;margin-top:12px">Share funded by goal size · our data, 83,427 campaigns 2023–26 (over-represents funded ones)</div></div>`)}
-      ${box(770, 318, 720, `<div class="card" id="shap" style="padding:24px 28px 18px" ${f(1, 'rise')}><div class="mono" style="font-size:14px;letter-spacing:.14em;color:var(--mute)">INSIDE THE MODEL: WHAT EXPLAINS THE RESULT</div>
-        <div style="--lab:270px;--val:60px;margin-top:18px">${D.shap.map(([l, v], i) => hbar(l, v, 36, 1, { cls: i === 2 ? 'goalrow' : '', txt: v + '%', attr: `data-row="${i}"` })).join('')}</div>
-        <div class="small" style="font-size:14.5px;margin-top:6px">Share of the model's explanation (mean |SHAP|) <span class="tag beyond">beyond class</span></div></div>`)}
-      ${box(770, 708, 720, `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-        <div class="card" style="padding:14px 20px;border-color:var(--line)" ${f(2, 'rise')}><span class="num" style="font-size:34px;font-weight:750;color:var(--soft)">57%</span> <span class="small">fixed before you start: what you make, who you are</span></div>
-        <div class="card" style="padding:14px 20px;border-color:var(--teal)" ${f(2, 'rise')}><span class="num teal" style="font-size:34px;font-weight:750">43%</span> <span class="small">still yours to change: goal, timing, presentation, pitch</span></div></div>`)}`;
+      ${box(110, 150, 1380, head('Back to our hypothesis', 'True, <em>but not the main story.</em>'))}
+      ${box(110, 340, 620, `<div class="mono" style="font-size:15px;letter-spacing:.14em;color:var(--mute);margin-bottom:10px">FUNDED SHARE BY GOAL</div>
+        <div style="display:flex;gap:10px;align-items:flex-end">${bars}</div>`)}
+      ${box(800, 340, 690, `<div id="shap" ${f(1, 'rise')}><div class="mono" style="font-size:15px;letter-spacing:.14em;color:var(--mute);margin-bottom:18px">WHAT THE MODEL USES</div>
+        <div style="--lab:260px;--val:66px;font-size:21px">${[['What you make', 34], ['Your track record', 23], ['Goal and length', 19], ['Video, pre-launch page', 12], ['Timing', 9], ['Title and blurb', 4]].map(([l, v], i) => hbar(l, v, 36, 1, { txt: v + '%', attr: `data-row="${i}"` })).join('')}</div></div>`)}
+      ${box(800, 720, 690, `<div style="font-size:26px" ${f(2, 'rise')}><b class="teal num" style="font-size:40px">43%</b> &nbsp;is still yours to change</div>`)}`;
     },
     init: (sec) => ({
       step(k) {
@@ -214,47 +192,41 @@
   // ================================================================ 8 · live demo
   const demo = {
     html: () => `
-      ${box(110, 140, 820, head('Live demo', 'Not a mockup. <em>It runs live.</em>', 0, 64))}
-      ${box(110, 318, 800, `<div style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)" ${f(0, 'rise')}>
+      ${box(110, 150, 900, head('Live demo', 'Not a mockup. <em>It runs live.</em>'))}
+      ${box(110, 330, 860, `<div style="border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)" ${f(0, 'rise')}>
         <div style="height:34px;background:var(--card2);display:flex;align-items:center;gap:8px;padding:0 14px"><i style="width:11px;height:11px;border-radius:50%;background:#ff5f57"></i><i style="width:11px;height:11px;border-radius:50%;background:#febc2e"></i><i style="width:11px;height:11px;border-radius:50%;background:#28c840"></i>
           <span class="mono" style="margin-left:14px;font-size:13px;color:var(--mute)">crowdfund-compass.streamlit.app</span></div>
-        <img src="img/app_checkup.jpg" style="display:block;width:800px;height:420px;object-fit:cover;object-position:top"></div>`)}
-      ${box(990, 150, 500, `<div style="display:flex;gap:26px;align-items:center" ${f(0, 'rise')}>${qr(170)}<div><div class="kick" style="font-size:14px">Try it on your phone</div><div style="font-size:22px;font-weight:650;margin-top:8px;line-height:1.3">crowdfund-compass<br>.streamlit.app</div></div></div>`)}
-      ${box(990, 395, 500, `<div class="card" style="padding:22px 26px" ${f(0, 'rise')}><div class="mono teal" style="font-size:14px;letter-spacing:.14em">THE DEMO, IN 90 SECONDS</div>
-        ${['Home: founder or coach', 'Check-up: Alpine Trails → <b class="amber">Adjust</b>, 40%', 'Try it yourself: pre-launch page → 63%', 'Coach view: six teams, ranked by risk'].map((s, i) => `<div style="display:flex;gap:14px;margin-top:14px;font-size:19px"><span class="mono teal">${i + 1}</span><span>${s}</span></div>`).join('')}</div>`)}
-      ${box(990, 668, 500, `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">
-        ${[['code', 'GitHub', 'code + 4 model files'], ['cloud', 'Streamlit Cloud', 'pinned versions'], ['model', 'Model', 'loaded once, cached'], ['click', 'Every click', 'scored live']].map(([ic, a, b], i) =>
-          `<div ${f(1, 'rise', 'data-gap="220"')}><span class="ic-badge" style="width:52px;height:52px;font-size:27px">${I(ic)}</span><div style="font-weight:700;font-size:16px;margin-top:8px">${a}</div><div class="small" style="font-size:13.5px;line-height:1.3">${b}</div></div>`).join('')}</div>
-        <svg width="500" height="20" style="position:absolute;left:0;top:16px;pointer-events:none;z-index:-1"><path d="M70 10 H430" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 6" fill="none" ${f(1, 'draw', 'data-ms="1200"')}/></svg>`)}`,
+        <img src="img/app_checkup.jpg" style="display:block;width:860px;height:430px;object-fit:cover;object-position:top"></div>`)}
+      ${box(1050, 330, 440, `<div style="text-align:center" ${f(0, 'rise')}><div style="display:inline-block">${qr(230)}</div><div style="font-size:23px;font-weight:650;margin-top:18px">Try it on your phone</div></div>`)}
+      ${box(1050, 650, 440, `<div style="display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:650;text-align:center">
+        ${[['code', 'GitHub'], ['cloud', 'Streamlit Cloud'], ['model', 'Model live']].map(([ic, a], i) => `${i ? '<span class="teal" style="font-size:22px">→</span>' : ''}<div ${f(1, 'rise', 'data-gap="220"')}><span class="ic-badge" style="width:58px;height:58px;font-size:30px">${I(ic)}</span><div style="margin-top:8px">${a}</div></div>`).join('')}</div>`)}`,
   };
 
-  // ================================================================ 9 · what a founder should do (live: click the levers)
+  // ================================================================ 9 · where you launch
+  const where = {
+    html: () => `
+      ${box(110, 150, 1380, head('What a founder should do', 'First: <em>where you launch.</em>'))}
+      ${box(110, 330, 1380, `<div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,auto);grid-auto-flow:column;gap:16px 80px;--lab:170px;--val:64px">${D.official.cats.map(([c, v], i) => `<div class="hb ${c === 'Comics' || c === 'Technology' ? 'hi' : ''}" style="font-size:22px;margin:0">
+          <span class="lab">${c}</span><span class="track" style="height:30px"><span class="fill" ${f(0, 'grow', 'data-gap="45" data-ms="700"')} style="width:${v / 70 * 100}%;${c === 'Technology' ? 'background:var(--red)' : c === 'Comics' ? '' : 'background:var(--grey)'}"></span></span><span class="val">${Math.round(v)}%</span></div>`).join('')}</div>
+        <div class="small" style="margin-top:24px;font-size:16px">Funded share by category · Kickstarter's own statistics, all years</div>`)}`,
+  };
+
+  // ================================================================ 10 · the best version of Alpine Trails (live: click the levers)
   const AL = D.alpine;
   const LEVERS = [
-    ['pl', 'Pre-launch page', 0, 1, (v) => v ? 'on' : 'off'],
-    ['goal', 'Goal $9,000, not $15,000', 15000, 9000, (v) => '$' + fmt(v)],
-    ['dur', '21 days long, not 30', 30, 21, (v) => v + ' days'],
-    ['prep', '90 days to prepare, not 30', 30, 90, (v) => v + ' days'],
+    ['pl', 'Pre-launch page', 0, 1],
+    ['goal', 'Goal $9,000, not $15,000', 15000, 9000],
+    ['dur', '21 days, not 30', 30, 21],
+    ['prep', '90 days to prepare, not 30', 30, 90],
   ];
   const founder = {
-    html: () => {
-      const cats = AL && D.official.cats;
-      return `
-      ${box(110, 140, 1380, head('What a founder should do', 'The best version of <em>Alpine Trails.</em>', 0, 64))}
-      ${box(110, 300, 400, `<div class="card" style="padding:22px 24px 14px;height:500px" ${f(0, 'rise')}><div class="mono teal" style="font-size:14px;letter-spacing:.14em">1 · WHERE YOU LAUNCH</div>
-        <div class="small" style="font-size:15px;margin:6px 0 12px">Kickstarter's official funding rate, all years</div>
-        <div style="--lab:112px;--val:44px">${cats.map(([c, v]) => `<div class="hb ${c === 'Games' ? 'hi' : ''}" style="font-size:14.5px;margin-bottom:5px;gap:10px"><span class="lab">${c}</span><span class="track" style="height:17px"><span class="fill" ${f(0, 'grow', 'data-gap="40" data-ms="700"')} style="width:${v / 70 * 100}%;${c === 'Games' ? '' : 'background:var(--grey)'}"></span></span><span class="val">${Math.round(v)}%</span></div>`).join('')}</div></div>`)}
-      ${box(540, 300, 950, `<div class="card" style="padding:22px 28px;height:500px" ${f(1, 'rise')}>
-        <div class="mono teal" style="font-size:14px;letter-spacing:.14em">2 · YOUR PLAN · <span style="color:var(--soft)">ALPINE TRAILS, A BOARD GAME FROM ZÜRICH</span></div>
-        <div style="display:grid;grid-template-columns:430px 1fr;gap:30px;margin-top:14px">
-          <div><div id="fcomp">${compass(430, { ghost: true })}</div>
-            <div style="display:flex;align-items:baseline;justify-content:center;gap:14px;margin-top:-6px"><span class="h1 num" id="fpct" style="font-size:86px;margin:0" data-from="0" data-suf="%">40%</span>
-            <span class="small" id="frange" style="font-size:16px">range 23–60%</span></div>
-            <div class="small" id="fvet" style="text-align:center;font-size:16px;margin-top:4px;opacity:0">grey needle: <b>same plan, a founder with 2 funded campaigns: ${Math.round(AL.veteran[1])}%</b></div></div>
-          <div class="live" style="padding-top:10px">${LEVERS.map(([id, lab]) => `<button class="lever" data-lv="${id}"><span class="sw"></span><span style="flex:1">${lab}</span><span class="gain"></span></button>`).join('')}
-            <div class="small" style="font-size:14.5px;margin-top:14px;line-height:1.45">Click any switch. Each number is our model's middle estimate. Patterns, not promises: the pre-launch page stands for building an audience early.</div></div>
-        </div></div>`)}`;
-    },
+    html: () => `
+      ${box(110, 150, 1380, head('Then: your plan', 'The best version of <em>Alpine Trails.</em>'))}
+      ${box(110, 330, 760, `<div id="fcomp">${compass(720, { ghost: true })}</div>
+        <div style="display:flex;align-items:baseline;justify-content:center;gap:16px;margin-top:-10px"><span class="h1 num" id="fpct" style="font-size:110px;margin:0" data-from="0" data-suf="%">40%</span>
+          <span class="small" id="frange" style="font-size:19px">range 23–60%</span></div>`)}
+      ${box(930, 360, 560, `<div class="live">${LEVERS.map(([id, lab]) => `<button class="lever" style="font-size:23px;padding:18px 22px;margin-bottom:14px" data-lv="${id}"><span class="sw"></span><span style="flex:1">${lab}</span><span class="gain"></span></button>`).join('')}</div>
+        <div id="fvet" style="font-size:21px;margin-top:22px;opacity:0"><span style="color:var(--mute)">Grey needle:</span> same plan, founder with 2 funded campaigns · <b>${Math.round(AL.veteran[1])}%</b></div>`)}`,
     init: (sec) => {
       const st = { pl: 0, goal: 15000, dur: 30, prep: 30, vid: 1 };
       const key = (s) => `${s.goal}|${s.dur}|${s.prep}|${s.vid}|${s.pl}`;
@@ -283,12 +255,11 @@
       const ghostOff = () => { const g = svg().querySelector('.needle.ghost'); g.style.transition = 'none'; g.style.transform = 'rotate(-90deg)'; g.style.opacity = 0; };
       return {
         async step(k) {
-          if (k === 0) return;
-          if (k === 1) { ghostOff(); draw(false); setNeedle(svg(), 0); await A().sleep(60); draw(true); }
-          if (k === 2) { st.pl = 1; draw(true); }
-          if (k === 3) { st.goal = 9000; draw(true); }
-          if (k === 4) { st.dur = 21; st.prep = 90; draw(true); }
-          if (k === 5) {
+          if (k === 0) { ghostOff(); draw(false); setNeedle(svg(), 0); await A().sleep(60); draw(true); }
+          if (k === 1) { st.pl = 1; draw(true); }
+          if (k === 2) { st.goal = 9000; draw(true); }
+          if (k === 3) { st.dur = 21; st.prep = 90; draw(true); }
+          if (k === 4) {
             const g = svg().querySelector('.needle.ghost'); g.style.opacity = .85; g.style.transition = ''; setNeedle(svg(), AL.veteran[1], 'ghost');
             Deck.A.anim(sec.querySelector('#fvet'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
           }
@@ -298,16 +269,16 @@
     },
   };
 
-  // ================================================================ 10 · limits and close
+  // ================================================================ 11 · limits and close
   const close = {
     html: () => `
-      ${box(110, 140, 1380, head('Limits', 'What we <em>can’t</em> tell you.'))}
-      ${box(110, 310, 1380, `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
-        ${[['pattern', 'Patterns, not causes', 'It shows what funded campaigns did, not what makes them succeed.'], ['range', 'The ranking is solid, the % is rough', 'That is why every chance comes as a range.'], ['hidden', 'Many failures are hidden', 'We hold 47% of unsuccessful campaigns, so some bias stays.']]
-          .map(([ic, a, b]) => `<div class="card" style="padding:26px 28px" ${f(0, 'rise')}>${badge(ic)}<h2 class="h2" style="font-size:27px;margin-top:18px">${a}</h2><p class="small" style="margin:10px 0 0">${b}</p></div>`).join('')}</div>`)}
-      ${box(110, 590, 1380, `<div class="card" style="display:flex;align-items:center;gap:40px;padding:28px 36px;background:linear-gradient(120deg,var(--teal2),#0B3A4A);border:none;color:#fff" ${f(1, 'blur', 'data-ms="1000"')}>
-        <div style="flex:1"><div class="h2" style="font-size:38px;color:#fff;line-height:1.25">Crowdfund Compass won't promise you success.<br><span style="font-style:italic;font-weight:440;opacity:.92">It tells a founder what to fix, and a coach where to spend the next hour.</span></div>
-          <div class="mono" style="margin-top:18px;font-size:15px;letter-spacing:.12em;opacity:.85">THANK YOU · QUESTIONS WELCOME · CROWDFUND-COMPASS.STREAMLIT.APP</div></div>${qr(130, 10)}</div>`)}`,
+      ${box(110, 150, 1380, head('Limits', 'What we <em>can’t</em> tell you.'))}
+      ${box(110, 330, 1380, `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px">
+        ${[['pattern', 'Patterns, not causes'], ['range', 'The % is a range'], ['hidden', 'Some failures are hidden']]
+          .map(([ic, a]) => `<div class="card" style="padding:28px 30px;display:flex;gap:20px;align-items:center" ${f(0, 'rise')}>${badge(ic)}<h2 class="h2" style="font-size:28px">${a}</h2></div>`).join('')}</div>`)}
+      ${box(110, 540, 1380, `<div class="card" style="display:flex;align-items:center;gap:40px;padding:34px 40px;background:linear-gradient(120deg,var(--teal2),#0B3A4A);border:none;color:#fff" ${f(1, 'blur', 'data-ms="1000"')}>
+        <div style="flex:1"><div class="h2" style="font-size:42px;color:#fff;line-height:1.25">It won't promise success.<br><span style="font-style:italic;font-weight:440;opacity:.92">It tells you what to fix, and who needs help first.</span></div>
+          <div class="mono" style="margin-top:20px;font-size:16px;letter-spacing:.12em;opacity:.85">THANK YOU · CROWDFUND-COMPASS.STREAMLIT.APP</div></div>${qr(150, 10)}</div>`)}`,
   };
 
   // ================================================================ backup slides
@@ -388,5 +359,5 @@
         ${METHODS.map(([a, b, c, d]) => `<tr style="border-top:1px solid var(--line)"><td style="padding:12px 8px;font-weight:650">${a}</td><td class="small" style="font-size:17px">${b}</td><td><span class="tag ${c === 'beyond' ? 'beyond' : 'cls'}">${c === 'beyond' ? 'beyond class' : c}</span></td><td class="small" style="font-size:17px">${d}</td></tr>`).join('')}</table>`)}`,
   };
 
-  window.SLIDES = { title, allornothing, plan, changed, tested, coach, goal, demo, founder, close, leak, models, calib, deploy, methods };
+  window.SLIDES = { title, allornothing, plan, changed, tested, coach, goal, demo, where, founder, close, leak, models, calib, deploy, methods };
 })();

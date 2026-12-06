@@ -636,7 +636,7 @@ if page == "Check-up":
             st.caption("Patterns in past campaigns, not causes. One change is tried at a time, never a goal below your minimum budget.")
     # Go deeper: the former Goal optimizer and Similar campaigns pages (Benchmarks removed 03.12: it did not help a decision)
     st.markdown("<div class='cc-h' style='margin-top:1.4rem;font-size:1.2rem'>Go deeper</div>", unsafe_allow_html=True)
-    t1, t2 = st.tabs([":material/flag: Find your goal", ":material/travel_explore: Similar past campaigns"])
+    t1, t2 = st.tabs(["Find your goal", "Similar past campaigns"])
     with t1:
         goal_tab(c)
     with t2:
@@ -753,7 +753,7 @@ if page == "How it works":
                 f"<div>{ui.icon('hidden', 18)} <b>Many failed campaigns are hidden.</b> Our data misses about half of them.</div></div>", unsafe_allow_html=True)
     # 5. Everything else, folded: for profs and the curious
     st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
-    with st.expander(":material/science: For the curious: test results, calibration, limits and methods"):
+    with st.expander("For the curious: test results, calibration, limits and methods", icon=":material/science:"):
         st.markdown(f"""<div class='cc-proof'>
 <div><div class='n'>{T['auc_within_category_2025']:.2f}</div><div class='t'><b>AUC within category</b>, 2025 test ({T['auc_within_category_2026h1']:.2f} on Jan–Jun 2026). Above 0.85 = high on the course's scale.</div></div>
 <div><div class='n'>{T['accuracy_2025'] * 100:.0f}%</div><div class='t'><b>Accuracy</b> on 2025, against 71% for always saying "funded".</div></div>

@@ -136,7 +136,7 @@
     ];
     put(svg, [
       F(0, [
-        kick("LEA'S STORY"),
+        kick('PART 1 · THE FOUNDER'),
         head('Meet Lea', 76, 250),
         TI(112, 320, 't-serif', '23, student at HSG, St. Gallen', 'font-size="34"'),
         TI(112, 372, 't-it t-soft', 'and an idea for a board game', 'font-size="34"'),
@@ -162,7 +162,7 @@
     const x0 = 160, x1 = 1400, y = 430, h = 92, fx = x0 + (x1 - x0) * 14 / 15;
     put(svg, [
       F(0, [
-        kick('THE ONE RULE'),
+        kick('PART 1 · THE ONE RULE'),
         head('All or nothing.', 88, 270),
         `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="${h}" rx="10" class="fill-card"/>`,
         P(roughRect(x0, y, x1 - x0, h, 41, 1.6), 'ln ln-3', 'filter="url(#pen)"'),
@@ -190,7 +190,7 @@
       if (r >= 43) cover.push(meeple(x, y, 1.0, 'fill-bg', 'data-gap="10" data-op=".82"'));
     }
     put(svg, F(0, [
-      kick("KICKSTARTER'S OWN NUMBERS"),
+      kick("PART 1 · KICKSTARTER'S OWN NUMBERS"),
       head('100 campaigns', 60),
       G([...ok, ...bad], 'data-a="stagger"'),
       G(cover, 'data-a="stagger" data-gap="300"'),
@@ -206,7 +206,7 @@
     const b = D.proposal_bands, cx = 990, cw = 66, base = 780, hmax = 190;
     put(svg, [
       F(0, [
-        kick('LEA ASKS AROUND'),
+        kick('PART 1 · LEA ASKS AROUND'),
         G([bubble(110, 190, 420, 120, 51, 'M190 310 L170 352 L240 310'), T(140, 262, 't-title', '«Ask for less money!»', 'font-size="38"'), note(150, 386, 'her friend', 32, 't-hand')], 'data-a="rise" data-dy="30" data-gap="300"'),
         G([bubble(590, 170, 400, 120, 52, 'M670 290 L650 332 L720 290'), T(620, 242, 't-title', '«Make a video.»', 'font-size="38"'), note(630, 366, 'her uncle', 32, 't-hand')], 'data-a="rise" data-dy="30" data-gap="300"'),
         G([bubble(1050, 196, 440, 120, 53, 'M1130 316 L1110 358 L1180 316'), T(1080, 268, 't-title', '«Post it on Reddit.»', 'font-size="38"'), note(1090, 392, 'the internet', 32, 't-hand')], 'data-a="rise" data-dy="30" data-gap="300"'),
@@ -274,7 +274,7 @@
   const why = { build(svg) {
     const w = 840, h = 34 + w * 700 / 1089;
     put(svg, F(0, [
-      kick('THE APP · WHY THIS RESULT?'),
+      kick('PART 1 · WHY THIS RESULT?'),
       head('It tells her why', 56),
       screen(110, 250, w, h, 'img/app/why.jpg', 71),
       G([T(1020, 330, 't-kicker', 'STRONG', 'font-size="20" style="fill:var(--jade)"'), T(1020, 384, 't-title', 'her pitch', 'font-size="44"'), T(1020, 434, 't-title', 'her timing', 'font-size="44"')], 'data-a="ink"'),
@@ -420,7 +420,7 @@
       if (i < 30) slot.push(`<rect x="${x - 24}" y="${y - 24}" width="48" height="48" rx="8" class="slot" data-gap="20"/>`);
     }
     put(svg, F(0, [
-      kick("LEA'S COACH"),
+      kick('PART 2 · THE COACH'),
       G(all, 'data-a="stagger"'),
       G(slot, 'data-a="stagger"'),
       G([COUNT(820, 380, 100, 130, 't-huge'), T(1040, 360, 't-serif', 'teams in the programme', 'font-size="36"')], 'data-a="ink"'),
@@ -457,14 +457,14 @@
     };
     put(svg, [
       F(0, [
-        kick('TESTED ON 2025 · 100 TEAMS, 30 SLOTS'),
+        kick('PART 2 · DOES IT HELP? TESTED ON 2025 · 100 TEAMS, 30 SLOTS'),
         TI(110, 200, 't-it t-soft', 'of the 30 teams you pick, how many really miss their goal?', 'font-size="34"'),
         ...rows.slice(0, 3).map(([l, n, o], i) => row(l, n, o, i)),
       ]),
       F(1, [
         P(penStroke(110, 610, 1490, 608, 161, 0.002), 'ln ln-1 ln-soft'),
         row(...rows[3], 3),
-        note(1490, 820, 'same hours · two more teams reached', 40, 't-hand t-pen', 'text-anchor="end"'),
+        note(1490, 790, 'same hours · two more teams reached', 40, 't-hand t-pen', 'text-anchor="end"'),
       ]),
     ]);
   } };
@@ -476,15 +476,14 @@
     const groups = ['ambition', 'timing', 'pitch', 'founder', 'presentation', 'product'];
     put(svg, [
       F(0, [
-        kick('HOW WE BUILT IT · THE DATA'),
+        kick('PART 3 · HOW WE BUILT IT · THE DATA'),
         G([T(1490, 160, 't-hand t-soft', 'first plan: Kaggle file · 5 inputs · to 2017 · a goal slider', 'font-size="30" text-anchor="end"'), P('M1000 150 L1490 150', 'ln ln-3 ln-pen', 'opacity=".8"')], 'data-a="ink"'),
         G(sheets, 'data-a="stagger"'),
         T(140, 572, 't-serif', '24 public snapshots', 'font-size="28" data-a="ink"'),
         arrow('M450 360 L560 360', 'ln ln-3'),
         COUNT(590, 400, 489000, 110, 't-huge', { sep: true, ms: 1500 }),
         TI(600, 450, 't-serif', 'campaigns, up to 2026', 'font-size="32"'),
-        G([COUNT(1150, 400, 32, 110, 't-huge t-pen'), T(1270, 368, 't-serif', 'inputs a founder', 'font-size="30"'), T(1270, 404, 't-serif', 'knows before launch', 'font-size="30"')], 'data-a="ink"'),
-        G(groups.map((g, i) => T(600 + i * 150, 500, 't-type t-mute', g, 'font-size="17"')), 'data-a="stagger"'),
+
       ]),
       F(1, [
         P(penStroke(110, 610, 1490, 608, 171, 0.002), 'ln ln-1 ln-soft'),
@@ -527,7 +526,7 @@
     const t = D.test, X = (a) => 160 + (a - 0.5) * 2560;
     put(svg, [
       F(0, [
-        kick('HOW WE BUILT IT · TESTED ON THE FUTURE'),
+        kick('PART 3 · HOW WE BUILT IT · TESTED ON THE FUTURE'),
         G([`<rect x="160" y="240" width="560" height="70" rx="8" class="fill-jade" opacity=".75"/>`, T(440, 286, 't-title t-bg', `train · 2023 + 2024 · ${D.test.n_train.toLocaleString('en-US')}`, 'font-size="32" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="740" y="240" width="320" height="70" rx="8" class="fill-pen" opacity=".85"/>`, T(900, 286, 't-title t-bg', 'test · 2025', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="1080" y="240" width="330" height="70" rx="8" class="fill-pen" opacity=".5"/>`, T(1245, 286, 't-title t-bg', 'again · 2026', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
@@ -555,7 +554,7 @@
     const segs = sh.map(([l, v], i) => { const x = x0 + acc / 100 * W; acc += v; return G([`<rect x="${x}" y="420" width="${v / 100 * W - 3}" height="90" class="${i === 2 ? 'fill-pen' : i < 2 ? 'fill-ink' : 'fill-jade'}" opacity="${i === 2 ? 0.9 : i < 2 ? 0.55 - i * 0.12 : 0.75 - (i - 3) * 0.15}"/>`, v >= 9 ? T(x + v / 100 * W / 2, 478, 't-title t-bg', `${v}`, 'font-size="32" text-anchor="middle"') : ''], 'data-gap="120"'); });
     put(svg, [
       F(0, [
-        kick('BACK TO OUR HYPOTHESIS'),
+        kick('PART 3 · BACK TO OUR HYPOTHESIS'),
         TI(110, 220, 't-title', 'In raw numbers: true.', 'font-size="50"'),
         G(b.map(([lab, v], i) => G([`<rect x="${cx + i * cw}" y="${base - v / 100 * hmax}" width="${cw - 20}" height="${v / 100 * hmax}" class="fill-indigo" opacity="${0.3 + 0.08 * (6 - i)}"/>`,
           T(cx + i * cw + (cw - 20) / 2, base - v / 100 * hmax - 10, 't-sans-b', `${Math.round(v)}%`, 'font-size="20" text-anchor="middle"'),
@@ -591,7 +590,7 @@
     const X = (i) => 200 + i * 285;
     put(svg, [
       F(0, [
-        kick('TECHNICAL FEASIBILITY'),
+        kick('PART 3 · TECHNICAL FEASIBILITY'),
         head('It already runs.', 64),
         ...st.map(([a, b, ic], i) => G([ic(X(i), 420), T(X(i), 540, 't-title', a, 'font-size="34" text-anchor="middle"'), T(X(i), 578, 't-mute', b, 'font-size="21" text-anchor="middle"')], 'data-a="rise" data-dy="30" data-gap="220"')),
         ...[0, 1, 2, 3].map((i) => arrow(`M${X(i) + 95} 420 L${X(i + 1) - 95} 420`, 'ln ln-3')),
@@ -614,7 +613,7 @@
     const limits = [['patterns,', 'not causes'], ['the exact %', 'is rough → a range'], ['hidden failures', 'leave some bias']];
     put(svg, [
       F(0, [
-        kick('WHERE IT WORKS, WHERE IT FAILS'),
+        kick('PART 3 · WHERE IT WORKS, WHERE IT FAILS'),
         T(110, 226, 't-serif', 'ranking quality by category', 'font-size="26" data-a="ink"'),
         T(110, 258, 't-mute', '(AUC within category, 2025)', 'font-size="19" data-a="ink"'),
         P(`M${X(0.745)} 240 L${X(0.905)} 240`, 'ln ln-2'),
@@ -681,6 +680,277 @@
     ]));
   } };
 
-  window.PAGES = { title, lea, allornothing, odds, advice, compass: compassPage, plan, why, try: tryit, trail, question, podium, twist,
-    coach, coachview, coachresult, data, model, test, hypothesis, feasible, close, b_best, b_models, b_calib };
+
+  // =================================================================== v3 pages (three parts: founder · coach · how we built it)
+  const gameBox = (bx, by, bw, s = 1, id = 'lid2') => {
+    const bh = bw * 0.68, dp = 46 * s;
+    return G([`<defs><clipPath id="${id}"><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6"/></clipPath></defs>`,
+      `<path d="M${bx + bw} ${by} L${bx + bw + dp} ${by - dp * 0.6} L${bx + bw + dp} ${by + bh - dp * 0.6} L${bx + bw} ${by + bh} Z" class="fill-ink" opacity=".14"/>`,
+      `<path d="M${bx} ${by} L${bx + dp} ${by - dp * 0.6} L${bx + bw + dp} ${by - dp * 0.6} L${bx + bw} ${by} Z" class="fill-ink" opacity=".07"/>`,
+      `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="6" class="lid-bg"/>`,
+      G([`<path d="M${bx} ${by + bh} L${bx} ${by + bh * 0.66} L${bx + bw * 0.21} ${by + bh * 0.4} L${bx + bw * 0.34} ${by + bh * 0.54} L${bx + bw * 0.59} ${by + bh * 0.18} L${bx + bw * 0.75} ${by + bh * 0.42} L${bx + bw * 0.86} ${by + bh * 0.32} L${bx + bw} ${by + bh * 0.53} L${bx + bw} ${by + bh} Z" class="lid-mtn"/>`,
+        `<path d="M${bx + bw * 0.07} ${by + bh * 0.95} C ${bx + bw * 0.28} ${by + bh * 0.8} ${bx + bw * 0.22} ${by + bh * 0.66} ${bx + bw * 0.41} ${by + bh * 0.6} S ${bx + bw * 0.54} ${by + bh * 0.42} ${bx + bw * 0.59} ${by + bh * 0.29}" class="lid-trail"/>`], `clip-path="url(#${id})"`),
+      T(bx + 22 * s, by + 46 * s, 't-title', 'Alpine Trails', `font-size="${40 * s}" font-weight="700"`),
+      P(roughRect(bx, by, bw, bh, 31, 1.4), 'ln ln-3', 'data-a="none" filter="url(#pen)"')]);
+  };
+
+  // ------------------------------------------------------------------ 2 two users
+  const twousers = { build(svg) {
+    const door = (x, title, q1, q2, where, icon) => G([card(x, 200, 650, 420, x), icon, T(x + 40, 420, 't-title', title, 'font-size="56"'),
+      T(x + 40, 482, 't-it', q1, 'font-size="34"'), T(x + 40, 526, 't-it', q2, 'font-size="34"'), T(x + 40, 592, 't-hand t-pen', where, 'font-size="34"')], 'data-a="rise" data-dy="40" data-gap="300"');
+    const crowd = []; for (let i = 0; i < 12; i++) crowd.push(meeple(900 + (i % 6) * 40, 270 + Math.floor(i / 6) * 52, 0.8, i < 4 ? 'fill-pen' : 'fill-ink', 'opacity=".8"'));
+    put(svg, [
+      F(0, [
+        kick('ONE APP, TWO USERS'),
+        door(110, 'For founders', 'Is my plan good enough,', 'and what should I change?', '→ the Check-up', G([meeple(170, 300, 1.6, 'fill-pen'), gameBox(240, 270, 150, 0.45, 'lidd')])),
+        door(840, 'For coaches', 'Which of my teams', 'needs help first?', '→ the Coach view', G(crowd)),
+        note(800, 672, 'both: weeks before launch', 40, 't-hand t-pen', 'text-anchor="middle"'),
+      ]),
+      F(1, [
+        sign(110, 706, 340, '1 · the founder', 'Alex', 'data-a="ink"'),
+        sign(600, 706, 340, '2 · the coach', 'Nico', 'data-a="ink"'),
+        sign(1090, 706, 340, '3 · how we built it', 'Fedor', 'data-a="ink"'),
+      ]),
+    ]);
+  } };
+
+  // ------------------------------------------------------------------ 4 Lea's first plan
+  const leaplan = { build(svg) {
+    const rows = [['Goal', '$15,000', '$9,000 to print + a buffer', 0], ['Length', '30 days', 'like 4 in 10 campaigns', 0], ['Launch', '15 January 2027', 'after the holidays', 0],
+      ['Preparation', '30 days', 'one month', 0], ['Video', 'yes', 'her uncle said so', 0], ['Pre-launch page', 'no', 'never heard of it', 1]];
+    put(svg, F(0, [
+      kick("LEA'S FIRST PLAN · AND WHY"),
+      G([card(110, 190, 1000, 610, 41), P('M150 250 L1070 250', 'ln ln-1 ln-soft', 'data-a="none"'),
+        T(150, 236, 't-kicker', 'WHAT SHE CHOSE', 'font-size="17"'), T(470, 236, 't-kicker', '', 'font-size="17"'), T(740, 236, 't-kicker', 'WHY', 'font-size="17"')], 'data-a="ink"'),
+      G(rows.map(([l, v, w, bad], i) => G([T(150, 316 + i * 84, 't-serif t-soft', l, 'font-size="30"'), T(420, 316 + i * 84, bad ? 't-title t-pen' : 't-title', v, 'font-size="38" font-weight="700"'),
+        T(740, 316 + i * 84, bad ? 't-hand t-pen' : 't-hand', w, 'font-size="34"')], 'data-gap="260"')), 'data-a="stagger"'),
+      G([gameBox(1190, 300, 260, 0.75, 'lidp'), meeple(1260, 560, 1.4, 'fill-pen'), meeple(1310, 566, 1.2, 'fill-jade'), meeple(1355, 566, 1.2, 'fill-ochre')], 'data-a="ink"'),
+      note(1320, 680, 'Tabletop Games · Switzerland', 28, 't-hand t-soft', 'text-anchor="middle"'),
+      note(1320, 720, 'first campaign', 28, 't-hand t-soft', 'text-anchor="middle"'),
+    ]));
+  } };
+
+  // ------------------------------------------------------------------ 8 check-up form
+  const checkup = { build(svg) {
+    const fx = 1190, fy = 120, fw = 270;
+    const blocks = [['1 · what she makes', 'category, title, two-line blurb', 278], ['2 · money and timing', 'goal, minimum budget, length, launch date, country', 514],
+      ['3 · preparation', 'days of preparation, video, pre-launch page', 675], ['4 · track record', 'is it her first campaign?', 771]];
+    put(svg, F(0, [
+      kick('PART 1 · THE CHECK-UP'),
+      head('Lea opens the app', 60),
+      screen(fx, fy, fw, 34 + fw * 1680 / 700, 'img/app/form.jpg', 81, 'data-a="rise" data-dy="40"', ''),
+      ...blocks.map(([a, b, y], i) => G([T(112, 330 + i * 118, 't-title', a, 'font-size="40"'), T(114, 368 + i * 118, 't-mute', b, 'font-size="23"'),
+        P(`M${760} ${322 + i * 118} C 900 ${322 + i * 118} 1050 ${y} ${fx - 12} ${y}`, 'ln ln-2 ln-pen', 'marker-end="url(#arrow-red)" opacity=".8"')], 'data-a="ink" data-gap="260"')),
+      note(112, 812, 'two minutes · weeks before launch', 36, 't-hand t-pen'),
+    ]));
+  } };
+
+  // ------------------------------------------------------------------ 9 verdict
+  const verdictPage = { build(svg) {
+    const w = 660, h = 34 + w * 624 / 1089;
+    const vd = [['Launch', 'fill-jade', 'go ahead as planned'], ['Adjust', 'fill-ochre', 'one change adds 5+ points'], ['Rethink', 'fill-pen', 'even the cautious end is very low']];
+    put(svg, [
+      F(0, [
+        kick("PART 1 · LEA'S VERDICT"),
+        screen(110, 190, w, h, 'img/app/verdict.jpg', 91),
+        G([ring(110 + 412, 190 + 254, 108, 92, 4, 'ln ln-pen', '', 60)], 'data-a="draw" data-ms="700"'),
+        note(110, 680, 'about 40% · somewhere between 23 and 60', 40, 't-hand t-pen'),
+        TI(112, 730, 't-mute', 'why a range: Fedor, slide 21', 'font-size="22"'),
+      ]),
+      F(1, [
+        TI(860, 200, 't-kicker', 'THREE POSSIBLE VERDICTS', 'font-size="18"'),
+        ...vd.map(([l, c, d], i) => G([`<rect x="860" y="${240 + i * 160}" width="200" height="64" rx="32" class="${c}" opacity=".9"/>`, T(960, 284 + i * 160, 't-title t-bg', l, 'font-size="36" text-anchor="middle" font-weight="700"'),
+          T(1090, 282 + i * 160, 't-serif', d, 'font-size="30"')], 'data-a="rise" data-dy="30" data-gap="250"')),
+        note(1490, 760, 'Lea: Adjust, change one thing first', 36, 't-hand t-pen', 'text-anchor="end"'),
+      ]),
+    ]);
+  } };
+
+  // ------------------------------------------------------------------ 11 best move
+  const bestmove = { build(svg) {
+    const w1 = 620, h1 = 34 + w1 * 636 / 1048, w2 = 640, h2 = 34 + w2 * 862 / 1089;
+    put(svg, [
+      F(0, [
+        kick('PART 1 · HER BEST MOVE'),
+        head('A pre-launch page', 56),
+        screen(110, 250, w1, h1, 'img/app/bestmove.jpg', 111),
+        note(120, 712, 'a page where fans sign up before day one', 36, 't-hand'),
+        G([T(120, 780, 't-serif', '3 in 4 board-game campaigns had one.', 'font-size="32"'), T(640, 780, 't-title t-pen', 'Lea: no.', 'font-size="34" font-weight="700"')], 'data-a="ink"'),
+      ]),
+      F(1, [
+        screen(850, 150, w2, h2, 'img/app/whatif_on.jpg', 112),
+        G([ring(1272, 456, 122, 113, 4, 'ln ln-pen', '', 26)], 'data-a="draw" data-ms="600"'),
+        G([ring(1318, 578, 84, 114, 4, 'ln ln-pen', '', 40)], 'data-a="draw" data-ms="600"'),
+        G([T(900, 790, 't-huge', '40', 'font-size="84"'), arrowPen('M1000 762 L1100 762'), T(1120, 790, 't-huge t-pen', '63', 'font-size="84"'), note(1230, 782, 'she tries it', 38)], 'data-a="ink"'),
+      ]),
+    ]);
+  } };
+
+  // ------------------------------------------------------------------ 12 trail: her four choices
+  const trail2 = { build(svg) {
+    const g = D.alpine.grid, keys = ['15000|30|30|1|0', ...D.alpine.stack.map(([, k]) => k)];
+    const v = keys.map((k) => Math.round(g[k][1]));
+    const pts = [[190, 730], [500, 620], [800, 505], [1070, 390], [1300, 270]];
+    const labels = [["Lea's first plan", 'as she planned it'], ['1 · pre-launch page', 'build fans first'], ['2 · goal $9,000', 'her real printing cost'], ['3 · 21 days', 'instead of 30'], ['4 · prepare 90 days', 'time to fill the page']];
+    const signAt = [[110, 590], [230, 494], [530, 380], [800, 264], [1010, 166]];
+    const seg = (i) => { const [p, q] = [pts[i], pts[i + 1]]; return `M${p[0]} ${p[1]} C ${p[0] + 110} ${p[1] + 6} ${q[0] - 130} ${q[1] + 60} ${q[0]} ${q[1]}`; };
+    const way = (i) => G([dot(pts[i][0], pts[i][1], 11, i ? 'fill-pen' : 'fill-ink'), sign(signAt[i][0], signAt[i][1], 250, labels[i][0], labels[i][1]),
+      T(pts[i][0] + 22, pts[i][1] + (i === 4 ? 96 : 62), `t-huge${i ? ' t-pen' : ''}`, `${v[i]}%`, `font-size="${i === 4 ? 96 : 60}"`)], 'data-a="ink"');
+    const mtn = 'M60 840 L60 790 C 260 770 400 700 560 640 C 700 590 800 520 940 450 C 1060 390 1180 320 1270 250 C 1300 228 1330 222 1360 246 C 1420 300 1490 380 1560 430 L1560 840 Z';
+    put(svg, [
+      F(0, [
+        kick('PART 1 · LEA DECIDES, STEP BY STEP'),
+        G(`<path d="${mtn}" class="fill-indigo"/>`, 'data-a="ink" data-op=".1" data-blur="20"'),
+        G(`<path d="M1240 274 L1270 250 C 1300 228 1330 222 1360 246 L1392 274 L1360 266 L1330 282 L1300 262 L1268 280 Z" class="lid-snow"/>`, 'data-a="ink"'),
+        way(0), P(seg(0), 'ln ln-5 trail-path'), way(1),
+      ]),
+      F(1, [P(seg(1), 'ln ln-5 trail-path'), way(2), note(560, 772, 'her friend was half right', 38), TI(562, 810, 't-it t-soft', 'and the app never suggests a goal below her minimum budget', 'font-size="24"')]),
+      F(2, [
+        P(seg(2), 'ln ln-5 trail-path'), way(3), P(seg(3), 'ln ln-5 trail-path'), way(4),
+        G([P('M1330 268 L1330 180', 'ln ln-3'), `<path d="M1330 180 L1392 196 L1330 212 Z" class="fill-pen"/>`], 'data-a="pop"'),
+        note(1490, 790, 'same game · almost double', 40, 't-hand t-pen', 'text-anchor="end"'),
+      ]),
+    ]);
+  } };
+
+  // ------------------------------------------------------------------ 13 is a board game a good idea?
+  const podium2 = { build(svg) {
+    const Y = (p) => 820 - p * 6, by = Object.fromEntries(B.podium.map((p) => [p.sub, p]));
+    const folk = by['Country & Folk'], film = by.Shorts, app = by.Apps, web = by.Web, hw = by.Hardware, bg = by['Tabletop Games'];
+    const sx = 800, sy = Y(89);
+    const mtn = `M110 840 L110 770 C 200 735 260 ${Y(22) + 6} 330 ${Y(22)} C 440 ${Y(22) - 30} 600 470 740 ${Y(85)} C 770 ${sy + 8} 790 ${sy} ${sx} ${sy} C 816 ${sy} 836 ${sy + 8} 860 ${Y(85.5)} C 1000 470 1150 ${Y(20) - 40} 1270 ${Y(20)} C 1380 ${Y(20) + 30} 1480 770 1560 780 L1560 840 Z`;
+    const axis = [20, 40, 60, 80, 100].map((p) => G([P(`M98 ${Y(p)} L116 ${Y(p)}`, 'ln ln-2'), T(90, Y(p) + 7, 't-mute', `${p}%`, 'font-size="19" text-anchor="end"')])).join('');
+    const lab = (p, x, y, side) => G([T(x, y, 't-kicker', `#${p.rank} OF ${B.n}`, `font-size="18" text-anchor="${side}"`), T(x, y + 50, 't-title', p.label, `font-size="48" text-anchor="${side}"`),
+      T(x, y + 112, 't-huge t-jade', pct(p.mid), `font-size="64" text-anchor="${side}"`)], 'data-a="rise" data-dy="30" data-gap="350"');
+    const side = (p, kickTxt, x, y, dx, dy, cls) => G([dot(dx, dy, 9, cls), P(`M${dx + 14} ${dy + 6} L${x - 16} ${y - 12}`, 'ln ln-1'), T(x, y - 20, 't-kicker', kickTxt, 'font-size="17"'), T(x, y + 20, 't-title', `${p.label} · ${pct(p.mid)}`, 'font-size="40"')], 'data-a="rise" data-dy="30" data-gap="300"');
+    const low = (p, x, y, s) => G([dot(x, y, 10, 'fill-pen'), T(x + (s === 'end' ? -24 : 24), y - 40, 't-kicker', `#${p.rank} OF ${B.n}`, `font-size="18" text-anchor="${s}"`),
+      T(x + (s === 'end' ? -24 : 24), y + 2, 't-title', `${p.label} · ${pct(p.mid)}`, `font-size="40" text-anchor="${s}"`)], 'data-a="rise" data-dy="30" data-gap="400"');
+    put(svg, [
+      F(0, [
+        kick("LEA'S LAST DOUBT · THE SAME GOOD PLAN FOR 75 KINDS OF PROJECTS · ALTITUDE = CHANCE"),
+        G(`<path d="${mtn}" class="fill-indigo"/>`, 'data-a="ink" data-op=".11" data-blur="20"'),
+        G(`<path d="M${sx - 52} ${sy + 40} C ${sx - 30} ${sy + 12} ${sx - 12} ${sy} ${sx} ${sy} C ${sx + 14} ${sy} ${sx + 32} ${sy + 12} ${sx + 54} ${sy + 40} L${sx + 30} ${sy + 32} L${sx + 10} ${sy + 46} L${sx - 12} ${sy + 30} L${sx - 32} ${sy + 44} Z" class="lid-snow"/>`, 'data-a="ink"'),
+        G(axis, 'data-a="fade"'),
+        G([dot(sx - 16, Y(folk.mid), 10, 'fill-pen'), ripples(sx - 16, Y(folk.mid), 30), dot(sx + 30, Y(film.mid) + 4, 9, 'fill-pen')], 'data-a="pop"'),
+        P(`M${sx - 40} ${Y(folk.mid)} L${sx - 150} ${Y(folk.mid)}`, 'ln ln-2', 'data-a="draw"'), lab(folk, sx - 170, Y(folk.mid) - 28, 'end'),
+        P(`M${sx + 50} ${Y(film.mid) + 4} L${sx + 150} ${Y(film.mid) + 4}`, 'ln ln-2', 'data-a="draw"'), lab(film, sx + 170, Y(film.mid) - 24, 'start'),
+        note(sx - 170, Y(folk.mid) + 150, 'projects with fans', 36, 't-hand t-pen', 'text-anchor="end"'),
+      ]),
+      F(1, [
+        side(hw, `#${hw.rank} OF ${B.n} · THE BEST PRODUCT`, 1010, 470, 874, Y(hw.mid), 'fill-jade'),
+        side(bg, `#${bg.rank} OF ${B.n} · LEA'S CHOICE ✓`, 1010, 560, 884, Y(bg.mid) + 6, 'fill-ochre'),
+        G([meeple(1440, 572, 1.1, 'fill-ochre')], 'data-a="pop"'),
+      ]),
+      F(2, [
+        low(app, 330, Y(app.mid), 'start'), low(web, 1270, Y(web.mid), 'end'),
+        note(800, 800, 'build something people can hold', 38, 't-hand t-pen', 'text-anchor="middle"'),
+      ]),
+    ]);
+  } };
+
+  // ------------------------------------------------------------------ 15 coach view: input
+  const coachupload = { build(svg) {
+    const w = 980, h = 34 + w * 439 / 1400;
+    put(svg, F(0, [
+      kick('PART 2 · THE COACH VIEW · STEP 1: THE TEAMS'),
+      head('Upload the teams, set the slots', 54),
+      screen(110, 270, w, h, 'img/app/coach_upload.jpg', 151),
+      G([T(1130, 330, 't-title', '1 · one row per team', 'font-size="36"'), T(1132, 368, 't-mute', 'a CSV, template in the app', 'font-size="22"'), arrowPen('M1120 342 C 1000 360 820 420 680 440')], 'data-a="ink" data-gap="300"'),
+      G([T(1130, 470, 't-title', '2 · how many can', 'font-size="36"'), T(1130, 510, 't-title', '     she coach?', 'font-size="36"'), arrowPen('M1120 482 C 1060 500 1000 528 940 534')], 'data-a="ink" data-gap="300"'),
+      TI(112, 700, 't-serif', 'Each row holds the same information Lea typed into her check-up:', 'font-size="30"'),
+      TI(112, 744, 't-it t-soft', 'what the team makes, money and timing, preparation, track record.', 'font-size="30"'),
+      note(112, 806, 'an example cohort of 6 teams is built in', 30, 't-hand t-soft'),
+    ]));
+  } };
+
+  // ------------------------------------------------------------------ 16 coach view: map
+  const coachmap = { build(svg) {
+    const w = 900, h = 34 + w * 686 / 1400;
+    const how = [['each dot = one team', 't-title'], ['→ right: a better chance', 't-title'], ['↑ up: one change helps more', 't-title'], ['◎ ringed: gets a slot', 't-title t-pen']];
+    put(svg, [
+      F(0, [
+        kick('PART 2 · THE COACH VIEW · STEP 2: THE MAP'),
+        screen(110, 180, w, h, 'img/app/coach_map2.jpg', 161),
+        G(how.map(([t, c], i) => T(1060, 270 + i * 80, c, t, 'font-size="36"')), 'data-a="stagger"'),
+      ]),
+      F(1, [
+        G([ring(190, 180 + 34 + 390, 70, 162, 4, 'ln ln-pen', '', 44)], 'data-a="draw" data-ms="600"'),
+        note(110, 760, 'bottom left needs her most: low chance, no quick fix', 40, 't-hand t-pen'),
+      ]),
+    ]);
+  } };
+
+  // ------------------------------------------------------------------ 17 coach view: list
+  const coachlist = { build(svg) {
+    const w = 760, h = 34 + w * 1008 / 1400, k = w / 700, top = 190 + 34;
+    put(svg, [
+      F(0, [
+        kick('PART 2 · THE COACH VIEW · STEP 3: THE LIST'),
+        screen(110, 190, w, h, 'img/app/coach_list.jpg', 171),
+        G([T(940, 290, 't-title', 'riskiest first', 'font-size="40"'), T(940, 350, 't-title', 'verdict · chance · best move', 'font-size="36"'), T(940, 410, 't-title', 'the green line = her capacity', 'font-size="36"')], 'data-a="stagger"'),
+      ]),
+      F(1, [
+        G([ring(110 + 330 * k, top + 26 * k, 370, 172, 4, 'ln ln-pen', '', 26)], 'data-a="draw" data-ms="600"'),
+        G([ring(110 + 330 * k, top + 296 * k, 370, 173, 4, 'ln ln-pen', '', 30)], 'data-a="draw" data-ms="600"'),
+        note(940, 540, '#1 BudgetBuddy, an AI app · 1%', 38),
+        note(940, 610, "#4 Lea's Alpine Trails · 40%", 38),
+        TI(942, 650, 't-it t-soft', 'best move: open a pre-launch page', 'font-size="28"'),
+      ]),
+    ]);
+  } };
+
+  // ------------------------------------------------------------------ 20 the 32 inputs
+  const features = { build(svg) {
+    const g = [['Ambition', 5, 'goal, goal vs similar campaigns, goal per day, length, round number'], ['Timing', 4, 'launch month, weekday, holidays, days of preparation'],
+      ['Pitch', 12, 'length and words of title and blurb, readability, tone, «you», «we», «new»'], ['Founder', 5, 'earlier campaigns, funded ones, success rate, first time, time since last'],
+      ['Presentation', 2, 'video, pre-launch page'], ['Product', 4, 'category, main category, country, a text score of title + blurb*']];
+    put(svg, [
+      F(0, [
+        kick('PART 3 · HOW WE BUILT IT · THE INPUTS'),
+        G([COUNT(1300, 200, 32, 96, 't-huge t-pen'), T(1420, 196, 't-serif', 'inputs', 'font-size="30"')], 'data-a="ink"'),
+        ...g.map(([n, c, e], i) => { const x = 110 + (i % 3) * 470, y = 230 + Math.floor(i / 3) * 210;
+          return G([card(x, y, 440, 180, 200 + i), T(x + 26, y + 56, 't-title', n, 'font-size="40"'), T(x + 414, y + 56, 't-huge t-pen', String(c), 'font-size="46" text-anchor="end"'),
+            ...wrap(e, 34).map((l, j) => T(x + 26, y + 100 + j * 30, 't-mute', l, 'font-size="21"'))], 'data-a="rise" data-dy="30" data-gap="140"'); }),
+        TI(110, 688, 't-mute', '* TF-IDF + logistic regression on title and blurb: it captures what is being made (beyond class)', 'font-size="18"'),
+      ]),
+      F(1, [
+        P(penStroke(110, 712, 1490, 710, 205, 0.002), 'ln ln-1 ln-soft'),
+        ...[['only what is known before launch', 110], ['history = campaigns that had ended', 590], ['split by date: train past, test future', 1060]].map(([t, x]) => G([tick(x + 10, 790, 0.8), T(x + 60, 784, 't-serif', t, 'font-size="27"')], 'data-a="ink" data-gap="200"')),
+      ]),
+    ]);
+  } };
+  function wrap(s, n) { const out = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > n) { out.push(line.trim()); line = w; } else line += ' ' + w; } if (line.trim()) out.push(line.trim()); return out; }
+
+  // ------------------------------------------------------------------ 21 the model + the app's numbers
+  const model2 = { build(svg) {
+    const tree = (x, y, s, seed) => {
+      const n = [[0, 0], [-60, 70], [60, 70], [-90, 140], [-30, 140], [30, 140], [90, 140]].map(([a, b]) => [x + a * s, y + b * s]);
+      const e = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]].map(([a, b]) => `M${n[a][0]} ${n[a][1]} L${n[b][0]} ${n[b][1]}`).join(' ');
+      return G([P(e, 'ln ln-2', 'filter="url(#pen)"'), ...n.map(([a, b], i) => dot(a, b, (i < 3 ? 9 : 7) * s, i < 3 ? 'fill-ink' : (i + seed) % 2 ? 'fill-jade' : 'fill-pen'))], 'data-a="ink"');
+    };
+    const bars = [['logistic regression', 0.857], ['random forest', 0.858], ['XGBoost', 0.859]];
+    const t = D.alpine.grid['15000|30|30|1|0'];
+    const flow = [['the model', 'a score', ''], ['Platt scaling', 'chance in our data', `high end · ${Math.round(t[2])}%`], ['official rates', 'shifted to Kickstarter', `cautious end · ${Math.round(t[0])}%`],
+      ['the middle', 'what the app shows', `Lea · ${Math.round(t[1])}%`], ['best move', 're-score, one change', 'at a time']];
+    put(svg, [
+      F(0, [
+        kick('PART 3 · HOW WE BUILT IT · THE MODEL (FROM CLASS)'),
+        tree(190, 200, 0.75, 0), T(300, 260, 't-title', '+', 'font-size="50" data-a="ink"'), tree(410, 200, 0.75, 1), T(520, 260, 't-title', '+', 'font-size="50" data-a="ink"'), tree(630, 200, 0.75, 2),
+        TI(730, 266, 't-title', '… × 400 =', 'font-size="48"'), TI(950, 266, 't-title t-pen', 'XGBoost', 'font-size="56" font-weight="700"'),
+        ...bars.map(([l, v], i) => G([T(110, 400 + i * 50, 't-serif', l, 'font-size="27"'), `<rect x="380" y="${378 + i * 50}" width="${(v - 0.5) * 900}" height="28" rx="4" class="${i === 2 ? 'fill-pen' : 'fill-ink'}" opacity="${i === 2 ? 0.85 : 0.5}"/>`, T(380 + (v - 0.5) * 900 + 12, 401 + i * 50, 't-title', v.toFixed(3), 'font-size="28"')], 'data-a="grow" data-gap="140"')),
+        note(110, 560, 'the data made the difference, not the algorithm', 32, 't-hand t-pen'),
+        G([card(1080, 370, 410, 160, 211), T(1104, 410, 't-kicker', 'ONE RULE · BEYOND CLASS', 'font-size="16"'), T(1104, 452, 't-title', 'a higher goal can', 'font-size="32"'), T(1104, 490, 't-title', 'never raise the chance', 'font-size="32"')], 'data-a="rise" data-dy="30"'),
+      ]),
+      F(1, [
+        P(penStroke(110, 600, 1490, 598, 212, 0.002), 'ln ln-1 ln-soft'),
+        TI(110, 640, 't-kicker', "FROM THE SCORE TO THE APP'S NUMBERS (LEA'S PLAN)", 'font-size="18"'),
+        ...flow.map(([a, b, c], i) => G([card(110 + i * 280, 662, 250, 140, 220 + i), T(130 + i * 280, 702, 't-title', a, 'font-size="30"'), T(130 + i * 280, 738, 't-mute', b, 'font-size="20"'),
+          T(130 + i * 280, 776, i === 3 ? 't-title t-pen' : 't-title t-soft', c, 'font-size="24"')], 'data-a="rise" data-dy="20" data-gap="200"')),
+        ...[0, 1, 2, 3].map((i) => arrow(`M${110 + i * 280 + 252} 732 L${110 + (i + 1) * 280 - 4} 732`, 'ln ln-2')),
+      ]),
+    ]);
+  } };
+
+  window.PAGES = { title, twousers, lea, leaplan, allornothing, odds, advice, checkup, verdict: verdictPage, why, bestmove, trail: trail2, podium: podium2,
+    coach, coachupload, coachmap, coachlist, coachresult, data, features, model: model2, test, hypothesis, feasible, close, b_best, b_models, b_calib };
 })();

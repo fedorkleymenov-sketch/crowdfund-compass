@@ -107,9 +107,12 @@
   // ------------------------------------------------------------------- 1 title
   const title = { build(svg) {
     put(svg, F(0, [
-      wash(1210, 450, 270, 300, 0.08, 'class="i-ochre sun"'),
+      wash(1230, 380, 240, 260, 0.08, 'class="i-ochre sun"'),
       ridges(),
-      compass(1210, 440, 250, 3),
+      compass(1230, 375, 205, 3),
+      G([`<rect x="1163" y="613" width="${window.QR.n * 5.4 + 22}" height="${window.QR.n * 5.4 + 22}" rx="8" fill="#fff" style="stroke:var(--ink);stroke-width:1.5px"/>`,
+        `<path d="${window.QR.d}" transform="translate(1174 624) scale(5.4)" fill="#111"/>`,
+        T(1174 + window.QR.n * 2.7, 820, 't-hand t-pen', 'try it live: scan me', 'font-size="28" text-anchor="middle"')], 'data-a="pop" data-from="1.3"'),
       TY(112, 250, 't-kicker', 'GROUP 11  ·  A PRE-LAUNCH CHECK FOR KICKSTARTER', 'font-size="20" data-cps="70"'),
       TI(100, 400, 't-huge', 'Crowdfund', 'font-size="150"'),
       TI(100, 535, 't-huge', 'Compass', 'font-size="150"'),

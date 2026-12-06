@@ -1,0 +1,35 @@
+"""Every number the talk says, checked against the files it comes from. Run: python3 tools/check_numbers.py"""
+import json, re, subprocess
+from pathlib import Path
+HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]
+js = lambda f, v: json.loads(subprocess.check_output(["node", "-e", f"global.window={{}};require('{HERE / 'slides/js' / f}');console.log(JSON.stringify(window.{v}))"]))
+D, B, T = js("data.js", "DATA"), js("best.js", "BEST"), js("notes.js", "TALK")
+res = (ROOT / "docs/results.md").read_text()
+say = " ".join(st["say"] for s in T["slides"] for st in s["steps"])
+g = D["alpine"]["grid"]; stack = [D["alpine"]["base"]] + [k for _, k in D["alpine"]["stack"]]
+pod = {p["sub"]: p for p in B["podium"]}
+checks = [
+    ("official overall 43 of 100", round(D["official"]["overall"]) == 43, "43 out of 100"),
+    ("Lea's path 40-63-69-72-74", [round(g[k][1]) for k in stack] == [40, 63, 69, 72, 74], "63"),
+    ("verdict range 23-60", [round(g[stack[0]][0]), round(g[stack[0]][2])] == [23, 60], "between 23 and 60"),
+    ("proposal 55 / 10", D["proposal_bands"][0][1] == 55 and D["proposal_bands"][-1][1] == 10, "55 percent"),
+    ("raw bands 89 / 20", round(D["sample_bands"][0][1]) == 89 and round(D["sample_bands"][-1][1]) == 20, "89 percent"),
+    ("SHAP 34 / 23 / 19, 43 yours", [x[1] for x in D["shap"][:3]] == [34, 23, 19] and 100 - 34 - 23 == 43, "19 percent"),
+    ("AUC 0.86 / 0.87", round(D["test"]["auc_within_category_2025"], 2) == 0.86 and round(D["test"]["auc_within_category_2026h1"], 2) == 0.87, "86 times out of 100"),
+    ("six classic inputs 0.75", "| 0.753 |" in res, "six classic inputs: 75"),
+    ("LR 0.857, RF 0.858", "| Logistic regression | class | 0.857" in res and "| Random forest (grid search) | class | 0.858" in res, "Logistic regression"),
+    ("489,000 campaigns (488,967)", "489,000 campaigns collected (488,967)" in (ROOT / "README.md").read_text(), "489,000"),
+    ("85% of funded, 47% of unsuccessful", "about 85% of all funded projects but about 47% of the unsuccessful" in (ROOT / "docs/semantic_layer.md").read_text(), "47 percent of the unsuccessful"),
+    ("coach 29 / 27 / 25 per 100, random 30 x 56% = 17", "about 29 failing teams with the model, 27 with the scorecard, 25 with the best category rule" in res and round(30 * 0.56) == 17, "29 out of 30"),
+    ("podium ranks 1 / 3 / 7 / 74 / 75 of 75", [pod[k]["rank"] for k in ("Country & Folk", "Shorts", "Hardware", "Apps", "Web")] == [1, 3, 7, 74, 75] and B["n"] == 75, "75th out of 75"),
+    ("podium 86 / 83 / 22", [round(pod[k]["mid"]) for k in ("Country & Folk", "Hardware", "Apps")] == [86, 83, 22], "83 percent"),
+    ("best idea robust: music/film top 3, apps/web last", pod["Country & Folk"]["rob"][3] <= 3 and pod["Shorts"]["rob"][3] <= 3 and pod["Apps"]["rob"][2:] == [74, 74] and pod["Web"]["rob"][2:] == [75, 75], "folk album"),
+]
+bad = 0
+for name, ok, phrase in checks:
+    said = phrase in say
+    print(f"{'OK ' if ok and said else 'BAD'}  {name}" + ("" if said else f"   (phrase not in the talk: {phrase!r})"))
+    bad += not (ok and said)
+nums = sorted(set(re.findall(r"\d[\d,.]*", say)), key=lambda x: float(x.replace(',', '').rstrip('.')))
+print("\nall numbers said:", " ".join(nums))
+print("\nRESULT:", "ALL CHECKS PASS" if not bad else f"{bad} PROBLEM(S)")

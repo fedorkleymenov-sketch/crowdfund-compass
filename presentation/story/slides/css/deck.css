@@ -1,0 +1,98 @@
+html, body { margin: 0; height: 100%; background: var(--bg); overflow: hidden; color: var(--ink); font-family: var(--sans); transition: background-color 1s var(--ease); }
+body.hide-cursor { cursor: none; }
+body { display: flex; align-items: center; justify-content: center; }
+#stage { position: relative; flex: none; width: 1600px; height: 900px; }
+.slide { position: absolute; inset: 0; display: none; }
+.slide.on { display: block; animation: page-in 560ms var(--ease); }
+@keyframes page-in { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }
+.slide > svg { display: block; width: 1600px; height: 900px; overflow: visible; }
+#bgfx rect.base { fill: var(--bg); transition: fill 1s var(--ease); }
+#bgfx .fibre { transition: opacity 1s var(--ease); }
+body[data-theme="night"] #bgfx .fibre { opacity: .25; }
+
+/* type */
+svg text { fill: var(--ink); font-family: var(--sans); transition: fill 1s var(--ease); }
+.t-title { font-family: var(--title); font-weight: 600; letter-spacing: -.5px; }
+svg text { font-variant-numeric: lining-nums; }
+.t-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 7px; stroke-linejoin: round; }
+.t-serif { font-family: var(--title); font-weight: 500; }
+.t-it { font-family: var(--title); font-style: italic; font-weight: 500; }
+.t-brush { font-family: var(--brush); }
+.t-huge { font-family: var(--title); font-weight: 700; letter-spacing: -3px; }
+.t-kicker { font-family: var(--type); font-weight: 700; letter-spacing: 4px; fill: var(--pen); }
+.t-soft { fill: var(--ink-2); }
+.t-mute { fill: var(--ink-3); }
+.t-hand { font-family: var(--hand); fill: var(--pen); font-weight: 700; }
+.t-type { font-family: var(--type); font-weight: 700; }
+.t-pen { fill: var(--pen); }
+.t-bg { fill: var(--bg); }
+.t-caps { font-weight: 700; letter-spacing: 3px; }
+.hdr { font-family: var(--type); font-weight: 700; letter-spacing: 2.5px; fill: var(--ink-3); }
+
+/* lines */
+.ln { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; transition: stroke 1s var(--ease); }
+.ln-1 { stroke-width: 1.4; } .ln-2 { stroke-width: 2.4; } .ln-3 { stroke-width: 3.4; } .ln-5 { stroke-width: 5; } .ln-8 { stroke-width: 8; } .ln-12 { stroke-width: 12; }
+.ln-pen { stroke: var(--pen); }
+.ln-soft { stroke: var(--ink-3); }
+.ln-bg { stroke: var(--bg); }
+.fill-ink { fill: var(--ink); } .fill-pen { fill: var(--pen); } .fill-bg { fill: var(--bg); } .fill-card { fill: var(--card); }
+.fill-wash { fill: var(--wash); } .fill-soft { fill: var(--ink-3); }
+.seal-in { stroke: var(--bg); stroke-width: 1.2; opacity: .55; }
+.logo { opacity: .85; }
+
+/* maps */
+.land { fill: var(--wash); stroke: var(--ink-3); stroke-width: .5; stroke-opacity: .5; }
+.land-hi { fill: var(--pen); fill-opacity: .9; stroke: none; }
+
+/* motion that keeps going */
+@keyframes ripple { 0% { transform: scale(.2); opacity: .55; } 100% { transform: scale(1); opacity: 0; } }
+.ripple { transform-box: fill-box; transform-origin: center; animation: ripple 4.2s cubic-bezier(.2,.6,.3,1) infinite; }
+.ripple.d1 { animation-delay: 1.4s; } .ripple.d2 { animation-delay: 2.8s; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+.breathe { transform-box: fill-box; transform-origin: center; animation: breathe 6s ease-in-out infinite; }
+@keyframes drift { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-14px); } }
+.drift { animation: drift 18s ease-in-out infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { transform-box: fill-box; transform-origin: center; animation: spin 120s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -40; } }
+.flow { stroke-dasharray: 2 12; animation: flow 1.4s linear infinite; }
+
+/* overlays */
+.overlay { position: fixed; z-index: 20; font-family: var(--sans); background: #fffaf0; color: #1b1915; border: 1.5px solid #1b1915; box-shadow: 0 8px 30px rgba(0,0,0,.18); }
+#pollbox { display: none; }
+#notebox { right: 24px; bottom: 24px; max-width: 560px; padding: 14px 18px; font-size: 16px; line-height: 1.4; }
+#toast { left: 50%; top: 18px; transform: translateX(-50%); padding: 8px 14px; font: 600 15px var(--sans); }
+[hidden] { display: none !important; }
+
+/* ------------------------------------------------------------ backdrop per look */
+#bgfx .farbe { opacity: 0; transition: opacity 1s var(--ease); }
+body[data-look="farbe"] #bgfx .farbe { opacity: 1; }
+body[data-look="farbe"] #bgfx .fibre, body[data-look="farbe"] #bgfx .grain { opacity: 0; }
+body[data-look="farbe"][data-theme="night"] #bgfx .farbe.day { opacity: 0; }
+body[data-look="farbe"] #bgfx .farbe.nightglow { opacity: 0; }
+body[data-look="farbe"][data-theme="night"] #bgfx .farbe.nightglow { opacity: 1; }
+body[data-look="farbe"] .land { fill: rgba(43, 122, 102, .13); stroke: var(--jade); stroke-opacity: .35; }
+body[data-look="farbe"] .land-hi { fill: var(--pen); fill-opacity: .82; }
+body[data-look="farbe"] .t-kicker { letter-spacing: 3.6px; }
+
+
+/* ------------------------------------------------------------ Crowdfund Compass: the alpine kit */
+.t-jade { fill: var(--jade, var(--ink)); } .fill-jade { fill: var(--jade, var(--ink)); } .ln-jade { stroke: var(--jade, var(--ink)); }
+.fill-ochre { fill: var(--ochre, var(--ink-2)); } .fill-indigo { fill: var(--indigo, var(--ink)); }
+.t-sans-b { font-family: var(--sans); font-weight: 700; fill: var(--ink-2); }
+.t-pen-k text { fill: var(--pen); }
+/* the yellow Swiss trail sign and the white-red-white blaze */
+.sign { fill: #f2c418; stroke: #1d2230; stroke-width: 2px; }
+.t-sign { font-family: var(--sans); font-weight: 700; fill: #1d2230; }
+.blz-w { fill: #fbf8f1; }
+body[data-look="klassisch"] .sign { fill: var(--card); stroke: var(--ink); }
+/* the game box lid */
+.lid-bg { fill: #eef1ea; } .lid-mtn { fill: #3f5f7f; opacity: .88; } .lid-snow { fill: #fbf8f1; } .lid-trail { fill: none; stroke: var(--pen); stroke-width: 4px; stroke-dasharray: 2 10; stroke-linecap: round; }
+body[data-look="klassisch"] .lid-mtn { fill: var(--ink); opacity: .35; }
+.trail-path { stroke: var(--pen); stroke-dasharray: 2 13; stroke-linecap: round; }
+/* app screens in hand-drawn browser windows */
+.scr-bg { fill: #fdfcf8; }
+body[data-theme="night"] .scr-bg { fill: #f4f1ea; }
+/* coach slots and empty cells */
+.slot { fill: none; stroke: var(--pen); stroke-width: 3px; }
+.cell-empty { fill: none; stroke: var(--ink-3); stroke-width: 1.5px; opacity: .6; }

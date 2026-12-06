@@ -1,0 +1,63 @@
+/* notebook/notebook.css: the faces and the two themes of the Tianxia talk.
+   Rice paper, brush ink, one vermilion seal red. "night" inverts it for the critique. */
+@font-face { font-family: "Libre Franklin"; src: url(../fonts/LibreFranklin.ttf) format("truetype"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: Caveat; src: url(../fonts/Caveat.ttf) format("truetype"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Courier Prime"; src: url(../fonts/CourierPrime-Regular.ttf) format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Courier Prime"; src: url(../fonts/CourierPrime-Bold.ttf) format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2"); font-weight: 600; font-style: italic; font-display: block; }
+@font-face { font-family: "Cormorant Garamond"; src: url(../fonts/cormorant-garamond-latin-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: block; }
+/* Ma Shan Zheng (brush calligraphy), only the subsets that hold the characters of the talk */
+@font-face { font-family: "Ma Shan Zheng"; src: url(../fonts/ma-shan-zheng-118-400-normal.woff2) format("woff2"); unicode-range: U+5929, U+4E0B, U+5BB6, U+548C, U+56FD, U+5FC3, U+5173, U+7CFB, U+4EBA, U+7269, U+540C; font-display: block; }
+@font-face { font-family: "Ma Shan Zheng"; src: url(../fonts/ma-shan-zheng-119-400-normal.woff2) format("woff2"); unicode-range: U+4E2D, U+4E00; font-display: block; }
+@font-face { font-family: "Ma Shan Zheng"; src: url(../fonts/ma-shan-zheng-116-400-normal.woff2) format("woff2"); unicode-range: U+5E26, U+4E16, U+754C; font-display: block; }
+@font-face { font-family: "Ma Shan Zheng"; src: url(../fonts/ma-shan-zheng-117-400-normal.woff2) format("woff2"); unicode-range: U+8DEF, U+4E07; font-display: block; }
+@font-face { font-family: "Ma Shan Zheng"; src: url(../fonts/ma-shan-zheng-110-400-normal.woff2) format("woff2"); unicode-range: U+4EC1; font-display: block; }
+@font-face { font-family: "Ma Shan Zheng"; src: url(../fonts/ma-shan-zheng-115-400-normal.woff2) format("woff2"); unicode-range: U+793C; font-display: block; }
+
+:root, body[data-theme="paper"] {
+  --bg: #f1eadb;            /* rice paper */
+  --ink: #1b1915;           /* brush ink */
+  --ink-2: #4e473d;
+  --ink-3: #8d8374;
+  --wash: rgba(27, 25, 21, .075);
+  --pen: #b3311f;           /* the vermilion seal */
+  --card: rgba(255, 252, 244, .62);
+  --vignette: rgba(96, 72, 38, .26);
+  --title: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --hand: Caveat, "Segoe Print", cursive;
+  --type: "Courier Prime", "Courier New", monospace;
+  --brush: "Ma Shan Zheng", "Kaiti SC", STKaiti, KaiTi, "Songti SC", serif;
+  --ease: cubic-bezier(0.42, 0.06, 0.2, 1);
+}
+body[data-theme="night"] {
+  --bg: #141310; --ink: #f0e8d7; --ink-2: #c4baa6; --ink-3: #7f7767;
+  --wash: rgba(240, 232, 215, .07); --pen: #d9472f; --card: rgba(255, 255, 255, .05); --vignette: rgba(0, 0, 0, .6);
+}
+
+/* ---------------------------------------------------------------- look «Farbe» (v2)
+   Same pages, a little colour: jade for relations and the living world, indigo for the
+   Western/structural side, ochre for warmth, vermilion stays the seal. body[data-look="farbe"]. */
+body[data-look="farbe"] {
+  --jade: #2b7a66; --jade-2: #5f9f7c; --indigo: #2e4a7a; --indigo-2: #5d7fae; --ochre: #b98428; --sea: #4a88a6;
+}
+body[data-look="farbe"][data-theme="paper"] {
+  --bg: #f8f3ea; --ink: #1d2230; --ink-2: #474d5c; --ink-3: #8b8e97;
+  --wash: rgba(46, 74, 122, .085); --pen: #b8342a; --card: rgba(255, 254, 250, .86); --vignette: rgba(46, 60, 88, .08);
+}
+body[data-look="farbe"][data-theme="night"] {
+  --bg: #111a2b; --ink: #eef1f6; --ink-2: #bcc5d6; --ink-3: #7c879c;
+  --wash: rgba(220, 230, 250, .07); --pen: #e0553c; --card: rgba(255, 255, 255, .06); --vignette: rgba(3, 8, 20, .55);
+  --jade: #59b394; --indigo: #8aa6d6; --ochre: #d9a44a;
+}
+/* scoping: a group with one of these classes re-tints its ink or its red; in «Klassisch» they do nothing */
+body[data-look="farbe"] .k-jade { --pen: var(--jade); }
+body[data-look="farbe"] .k-indigo { --pen: var(--indigo); }
+body[data-look="farbe"] .k-ochre { --pen: var(--ochre); }
+body[data-look="farbe"] .i-indigo { --ink: var(--indigo); }
+body[data-look="farbe"] .i-jade { --ink: var(--jade); }
+body[data-look="farbe"] .i-ochre { --ink: var(--ochre); }

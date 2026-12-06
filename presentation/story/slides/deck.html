@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowdfund Compass · Group 11</title>
+<link rel="stylesheet" href="notebook/notebook.css">
+<link rel="stylesheet" href="css/deck.css">
+</head>
+<body data-theme="paper">
+<!-- the backdrop, once, under every page: rice paper, its fibres, grain, a warm vignette -->
+<svg id="bgfx" viewBox="0 0 1600 900" preserveAspectRatio="none" style="position:fixed;inset:0;width:100%;height:100%">
+  <defs>
+    <filter id="fibres" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0035 0.09" numOctaves="3" seed="11"/>
+      <feColorMatrix values="0 0 0 0 .42  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .16 -.03"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <radialGradient id="glowJade" cx="4%" cy="0%" r="62%"><stop offset="0" stop-color="#2b7a66" stop-opacity=".13"/><stop offset=".55" stop-color="#2b7a66" stop-opacity=".04"/><stop offset="1" stop-color="#2b7a66" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowIndigo" cx="100%" cy="0%" r="55%"><stop offset="0" stop-color="#2e4a7a" stop-opacity=".09"/><stop offset="1" stop-color="#2e4a7a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowOchre" cx="96%" cy="100%" r="62%"><stop offset="0" stop-color="#c9932f" stop-opacity=".15"/><stop offset=".6" stop-color="#c9932f" stop-opacity=".04"/><stop offset="1" stop-color="#c9932f" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowNight" cx="78%" cy="30%" r="80%"><stop offset="0" stop-color="#2b4a7a" stop-opacity=".45"/><stop offset="1" stop-color="#2b4a7a" stop-opacity="0"/></radialGradient>
+    <filter id="tooth" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="21"/>
+      <feColorMatrix values="0 0 0 0 .25  0 0 0 0 .24  0 0 0 0 .3  0 0 0 .055 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <radialGradient id="vig" cx="50%" cy="46%" r="78%">
+      <stop offset=".5" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" style="stop-color: var(--vignette)" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect class="base" width="1600" height="900"/>
+  <rect class="fibre" width="1600" height="900" filter="url(#fibres)"/>
+  <rect class="grain" width="1600" height="900" filter="url(#grain)"/>
+  <!-- «Farbe»: clean warm paper, a breath of jade, indigo and ochre light, a fine even tooth -->
+  <g class="farbe day">
+    <rect width="1600" height="900" fill="url(#glowJade)"/>
+    <rect width="1600" height="900" fill="url(#glowIndigo)"/>
+    <rect width="1600" height="900" fill="url(#glowOchre)"/>
+  </g>
+  <g class="farbe nightglow">
+    <rect width="1600" height="900" fill="url(#glowNight)"/>
+  </g>
+  <rect class="farbe" width="1600" height="900" filter="url(#tooth)"/>
+  <rect width="1600" height="900" fill="url(#vig)"/>
+</svg>
+<div id="stage"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="pen" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="4"/>
+      <feColorMatrix values="0 0 0 0 .2  0 0 0 0 .16  0 0 0 0 .1  0 0 0 .07 0"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="inkwash" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="10"/>
+    </filter>
+    <filter id="brush" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9 0.06" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="9" result="m"/>
+      <feColorMatrix in="m" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.25" result="holes"/>
+      <feComposite in="d" in2="holes" operator="in"/>
+    </filter>
+    <filter id="bleed" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.1" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow-s" x="-5%" y="-5%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1d2230" flood-opacity=".16"/>
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <linearGradient id="ukWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ece7d6"/><stop offset=".3" stop-color="#d7e1de"/><stop offset="1" stop-color="#9fb7c8"/></linearGradient>
+    <linearGradient id="aqWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4f0f2"/><stop offset=".55" stop-color="#d2e5e9"/><stop offset="1" stop-color="#bcd6d9"/></linearGradient>
+    <linearGradient id="fgBig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22385f"/><stop offset=".45" stop-color="#3d5f92"/><stop offset="1" stop-color="#8fa9c7"/></linearGradient>
+    <linearGradient id="fgKoi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8361f"/><stop offset=".6" stop-color="#d9622f"/><stop offset="1" stop-color="#eea064"/></linearGradient>
+    <linearGradient id="fgCat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4b20"/><stop offset=".5" stop-color="#a5762f"/><stop offset="1" stop-color="#d7b36a"/></linearGradient>
+    <pattern id="koiScales" patternUnits="userSpaceOnUse" width="12" height="10"><path class="scl-l" d="M0 10 A6 6 0 0 1 12 10 M-6 5 A6 6 0 0 1 6 5 M6 5 A6 6 0 0 1 18 5 M0 0 A6 6 0 0 1 12 0"/></pattern>
+    <linearGradient id="gKoiRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7361f"/><stop offset="1" stop-color="#e2603a"/></linearGradient>
+    <linearGradient id="gKoiOrange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9662a"/><stop offset=".6" stop-color="#ec9548"/><stop offset="1" stop-color="#f6c98c"/></linearGradient>
+    <linearGradient id="gKoiGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9922a"/><stop offset=".6" stop-color="#e3b85a"/><stop offset="1" stop-color="#f4dea6"/></linearGradient>
+    <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" style="stroke: var(--pen)" stroke-width="2"/></pattern>
+    <marker id="arrow-pen" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1.5 L10.5 6 L1 10.5 L3.6 6 Z" style="fill: var(--pen)"/></marker>
+    <marker id="arrow-ink" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1.5 L10.5 6 L1 10.5 L3.6 6 Z" style="fill: var(--ink)"/></marker>
+    <marker id="arrow-red" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1 1.5 L10.5 6 L1 10.5 L3.6 6 Z" style="fill: var(--pen)"/></marker>
+  </defs>
+</svg>
+
+<div id="pollbox" class="overlay" hidden>
+  <form id="pollform"><input id="p-leave"><input id="p-total"></form>
+</div>
+<div id="notebox" class="overlay" hidden></div>
+<div id="toast" class="overlay" hidden></div>
+
+<script src="js/notes.js"></script>
+<script src="js/pen.js"></script>
+<script src="js/deck.js"></script>
+<script src="js/data.js"></script>
+<script src="js/best.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/slides.js"></script>
+<script>
+  const P = window.PAGES;
+  const order = TALK.slides.map((s) => P[s.id] && { ...P[s.id], id: s.id });
+  if (order.some((x) => !x)) console.error('A page in notes.js has no builder:', TALK.slides.filter((s) => !P[s.id]).map((s) => s.id));
+  Deck.start(order);
+</script>
+</body>
+</html>

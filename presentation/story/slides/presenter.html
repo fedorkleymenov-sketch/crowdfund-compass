@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter · Crowdfund Compass</title>
+<link rel="stylesheet" href="notebook/notebook.css">
+<style>
+  :root { --ink: #1b1915; --ink-2: #4e473d; --ink-3: #8d8374; --red: #b3311f; --pen: #b3311f; }
+  body { margin: 0; background: #efe8da; color: var(--ink); font: 16px/1.45 var(--sans); }
+  header { display: flex; align-items: center; gap: 28px; padding: 14px 24px; background: var(--ink); color: #f6f5f1; }
+  #clock { font: 800 52px/1 var(--sans); letter-spacing: -1px; min-width: 150px; }
+  #delta { font: 700 22px var(--sans); }
+  .ahead { color: #9fd49a; } .behind { color: #ff9c8c; }
+  #who { font: 700 20px var(--sans); padding: 6px 14px; border: 2px solid #f6f5f1; }
+  #who.A { background: #2b7a66; border-color: #2b7a66; } #who.N { background: #b98428; border-color: #b98428; } #who.F { background: #2e4a7a; border-color: #2e4a7a; }
+  #handover { font: 700 20px var(--sans); color: #ffd36e; }
+  header small { opacity: .7; }
+  #line { position: relative; height: 34px; margin: 30px 24px 0; background: #fff; border: 1.5px solid var(--ink); }
+  #line .seg { position: absolute; top: 0; bottom: 0; border-right: 1px solid #fff; }
+  #line .A { background: #b4d1c6; } #line .N { background: #ead7aa; } #line .F { background: #b8c6da; } #line .ALL { background: #ddd; }
+  #line .mark { position: absolute; top: -8px; bottom: -8px; width: 3px; background: var(--ink); }
+  #line .now { background: var(--red); width: 4px; }
+  #line .hand { background: #c48a00; }
+  #line .lbl { position: absolute; top: 38px; font-size: 12px; transform: translateX(-50%); white-space: nowrap; }
+  #line .lbl.up { top: -26px; font-weight: 700; }
+  main { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; padding: 34px 24px 24px; }
+  h2 { font: 400 30px var(--title); margin: 0 0 6px; }
+  .keys { font: 700 32px/1.35 var(--sans); background: #fffefb; border-left: 8px solid var(--ink); padding: 16px 20px; margin: 10px 0 10px; }
+  .keys.A { border-color: #2b7a66; } .keys.N { border-color: #b98428; } .keys.F { border-color: #2e4a7a; }
+  .say { font-size: 18px; color: var(--ink-2); line-height: 1.45; background: #fffefb; border-left: 6px solid var(--ink); padding: 14px 18px; margin: 10px 0 14px; }
+  .say.A { border-color: #2b7a66; } .say.N { border-color: #b98428; } .say.F { border-color: #2e4a7a; }
+  .en { font-size: 17px; color: var(--ink-2); font-style: italic; margin: -6px 0 14px; padding-left: 24px; }
+  .say b { font-size: 15px; letter-spacing: .06em; text-transform: uppercase; display: block; color: var(--ink-2); }
+  .meta { font-size: 14px; color: var(--ink-2); margin: 8px 0; }
+  .meta b { color: var(--ink); }
+  .card { background: #fffefb; border: 1.5px solid var(--ink); padding: 14px 16px; margin-bottom: 16px; }
+  .card h3 { margin: 0 0 6px; font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+  #next { font-size: 18px; }
+  input { width: 58px; font: 600 20px var(--sans); text-align: center; }
+  button { font: 600 15px var(--sans); padding: 8px 12px; margin: 4px 4px 0 0; background: #fffefb; border: 1.5px solid var(--ink); cursor: pointer; }
+  button.big { font-size: 34px; padding: 26px 0; width: calc(50% - 6px); margin: 4px 0 6px; }
+  button.big + button.big { margin-left: 8px; }
+  button.big.go { background: var(--ink); color: #fffefb; }
+  .preview { margin-top: 16px; width: 440px; }
+  .preview h3 { margin: 0 0 6px; font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--red); }
+  .preview iframe { display: block; width: 440px; height: 248px; border: 1.5px solid var(--ink); pointer-events: none; background: #f4efe4; }
+  kbd { font: 12px var(--type); border: 1px solid #999; padding: 0 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div id="clock">0:00</div>
+  <div><div id="delta">not started</div><small>target <b id='tgt'></b> · <span id='per'></span></small></div>
+  <div id="who">–</div>
+  <div id="handover"></div>
+  <div style="margin-left:auto;text-align:right"><div id="pos">–</div><small id="mode"></small></div>
+</header>
+<div id="line"></div>
+<main>
+  <section>
+    <h2 id="title">Waiting for the deck…</h2>
+    <div class="meta" id="cue"></div>
+    <div class="keys" id="keys"></div>
+    <div class="say" id="say"></div>
+    <div class="en" id="en"></div>
+    <div class="preview"><h3>On the projector now</h3><iframe src="deck.html?mirror&amp;mode=practice" title="Live copy of the slide on the projector" tabindex="-1"></iframe></div>
+    <div class="meta" style="margin-top:16px"><b>Source.</b> <span id="source"></span></div>
+    <div class="meta"><b>Caveat.</b> <span id="caveat"></span></div>
+  </section>
+  <section>
+    <div class="card"><h3>Next press of →</h3><div id="next"></div></div>
+    <div class="card"><h3>Controls</h3>
+      <button class="big" data-cmd="prev">◀ Back</button><button class="big go" data-cmd="next">Next ▶</button><br>
+      <button data-cmd="timer">Restart timer</button><button data-cmd="fallback">Finish animation (L)</button>
+      <div class="meta">In the deck: <kbd>→</kbd> next (finishes an animation first) · <kbd>←</kbd> back · <kbd>L</kbd> finish animation · <kbd>N</kbd> note on screen · <kbd>F</kbd> full screen · <kbd>T</kbd> timer</div>
+    </div>
+  </section>
+</main>
+<script src="js/notes.js"></script>
+<script>
+  'use strict';
+  const chan = new BroadcastChannel('compass-story');
+  const $ = (id) => document.getElementById(id);
+  const words = (s) => (s.match(/[\p{L}\p{N}’'-]+/gu) || []).length;
+  // the plan: when each step should start, at TALK.wpm plus the planned beats (as tools/timing.py)
+  const plan = [];
+  let t = 0, last = null; const handovers = [];
+  TALK.slides.forEach((s, i) => s.backup || s.steps.forEach((st, k) => {
+    if (last !== null && st.sp !== last && st.sp !== 'ALL' && (!handovers.length || t - handovers[handovers.length - 1] > 60)) handovers.push(t);
+    if (st.sp !== 'ALL') last = st.sp;
+    const d = words(st.say) / ((TALK.wpmBy || {})[st.sp] || TALK.wpm) * 60 + (st.beat || 0);
+    plan.push({ i, k, t, d, sp: st.sp }); t += d;
+  }));
+  const total = t;
+  const at = (i, k) => plan.find((p) => p.i === i && p.k === k);
+  const mmss = (s) => { const a = Math.round(Math.abs(s)); return `${s < 0 ? '−' : ''}${Math.floor(a / 60)}:${String(a % 60).padStart(2, '0')}`; };
+  const scale = Math.max(total, TALK.limit || 1200);
+  const line = $('line');
+  plan.forEach((p) => { const d = document.createElement('div'); d.className = `seg ${p.sp}`; d.style.left = `${100 * p.t / scale}%`; d.style.width = `${100 * p.d / scale}%`; line.appendChild(d); });
+  const mark = (s, cls, lbl) => { const m = document.createElement('div'); m.className = `mark ${cls}`; m.style.left = `${100 * s / scale}%`; line.appendChild(m); if (lbl) { const l = document.createElement('div'); l.className = 'lbl'; l.style.left = m.style.left; l.textContent = lbl; line.appendChild(l); } return m; };
+  handovers.forEach((h) => mark(h, 'hand', `handover ${mmss(h)}`));
+  mark(TALK.target, '', `target ${mmss(TALK.target)}`);
+  line.lastChild.classList.add('up');
+  const per = {}; plan.forEach((p) => { if (p.sp !== 'ALL') per[p.sp] = (per[p.sp] || 0) + p.d; });
+  $('per').textContent = Object.entries(per).map(([k, v]) => `${TALK.speakers[k]} ${mmss(v)}`).join(' · ');
+  $('tgt').textContent = mmss(TALK.target);
+  const now = mark(0, 'now');
+  let S = null;
+  chan.onmessage = ({ data }) => { if (data.type === 'state') { S = data; show(); } };
+  chan.postMessage({ type: 'hello' });
+  function show() {
+    const s = TALK.slides[S.i], st = s.steps[S.k], p = at(S.i, S.k) || { t: total };
+    $('title').textContent = `${S.i + 1} · ${s.title}`;
+    $('pos').textContent = `slide ${S.i + 1}/${TALK.slides.length} · step ${S.k + 1}/${s.steps.length}`;
+    $('mode').textContent = `${S.mode} mode${S.busy ? ' · animating' : ''}`;
+    $('cue').textContent = `On screen: ${st.cue} · planned at ${mmss(p.t)}`;
+    $('say').className = `say ${st.sp}`;
+    $('keys').className = `keys ${st.sp}`; $('keys').textContent = st.keys || '';
+    $('say').innerHTML = `<b>${TALK.speakers[st.sp]} · full text</b>${st.say || ''}`;
+    $('en').textContent = st.en ? `EN: ${st.en}` : '';
+    $('source').textContent = s.source; $('caveat').textContent = s.caveat;
+    $('who').textContent = TALK.speakers[st.sp].split(' ')[0]; $('who').className = st.sp;
+    const n = s.steps[S.k + 1] ? { st: s.steps[S.k + 1], s } : TALK.slides[S.i + 1] ? { st: TALK.slides[S.i + 1].steps[0], s: TALK.slides[S.i + 1] } : null;
+    $('next').innerHTML = n ? `<b>${n.s.title}</b> · ${n.st.cue}<br><span class="meta">${TALK.speakers[n.st.sp].split(' ')[0]}: ${n.st.say.split('. ')[0]}…</span>` : 'End of the talk.';
+    $('handover').textContent = n && n.st.sp !== st.sp ? `⇄ HANDOVER to ${TALK.speakers[n.st.sp].split(' ')[0]} after this` : '';
+    tickClock();
+  }
+  function tickClock() {
+    if (!S) return;
+    const p = at(S.i, S.k) || { t: total };
+    if (!S.t0) { $('clock').textContent = '0:00'; $('delta').textContent = 'starts on the first →'; now.style.left = `${100 * p.t / scale}%`; return; }
+    const e = (Date.now() - S.t0) / 1000, d = e - p.t;
+    $('clock').textContent = mmss(e);
+    $('delta').textContent = Math.abs(d) < 5 ? 'on plan' : d > 0 ? `${mmss(d)} behind plan` : `${mmss(-d)} ahead of plan`;
+    $('delta').className = d > 5 ? 'behind' : 'ahead';
+    now.style.left = `${Math.min(100, 100 * e / scale)}%`;
+  }
+  setInterval(tickClock, 500);
+  document.querySelectorAll('[data-cmd]').forEach((b) => b.addEventListener('click', () => chan.postMessage({ type: 'cmd', cmd: b.dataset.cmd })));
+  addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); chan.postMessage({ type: 'cmd', cmd: 'next' }); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); chan.postMessage({ type: 'cmd', cmd: 'prev' }); }
+    if (e.key === 'l' || e.key === 'L') chan.postMessage({ type: 'cmd', cmd: 'fallback' });
+  });
+</script>
+</body>
+</html>

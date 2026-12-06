@@ -230,18 +230,22 @@
 
   // ----------------------------------------------------------------- 6 compass
   const compassPage = { build(svg) {
-    put(svg, F(0, [
+    put(svg, [F(0, [
       kick('SO WE BUILT LEA SOMETHING BETTER'),
       head('Crowdfund Compass', 72, 250),
       TI(112, 312, 't-it t-soft', 'a check before you launch', 'font-size="38"'),
       COUNT(108, 520, 489000, 120, 't-huge', { sep: true, ms: 1600 }),
-      TI(112, 572, 't-serif', 'real Kickstarter campaigns, up to 2026', 'font-size="32"'),
-      TI(112, 660, 't-it', 'What did the funded ones do differently,', 'font-size="38"'),
-      TI(112, 708, 't-it', 'before they launched?', 'font-size="38"'),
+      TI(112, 572, 't-serif', 'real Kickstarter campaigns collected, up to 2026', 'font-size="32"'),
+      TI(112, 640, 't-it', 'What did the funded ones do differently,', 'font-size="38"'),
+      TI(112, 686, 't-it', 'before they launched?', 'font-size="38"'),
       wash(1180, 470, 250, 250, 0.06, 'class="i-ochre"'),
       compass(1180, 470, 230, 9),
-      seal(1395, 690, 58, 6),
-    ]));
+      seal(1440, 196, 58, 6),
+    ]), F(1, [
+      note(112, 800, 'weeks before launch:', 38, 't-hand t-pen'),
+      ...[['Launch', 'fill-jade', 520], ['Adjust', 'fill-ochre', 720], ['Rethink', 'fill-pen', 920]].map(([l, c, x]) => G([`<rect x="${x}" y="760" width="170" height="56" rx="28" class="${c}" opacity=".9"/>`, T(x + 85, 798, 't-title t-bg', l + '?', 'font-size="32" text-anchor="middle" font-weight="700"')], 'data-a="pop" data-from="1.6" data-gap="220"')),
+      note(1120, 800, '+ the one change that helps most', 34, 't-hand'),
+    ])]);
   } };
 
   // ------------------------------------------------------------------- 7 plan
@@ -319,7 +323,7 @@
         G(`<path d="M1240 274 L1270 250 C 1300 228 1330 222 1360 246 L1392 274 L1360 266 L1330 282 L1300 262 L1268 280 Z" class="lid-snow"/>`, 'data-a="ink"'),
         way(0), P(seg(0), 'ln ln-5 trail-path'), way(1),
       ]),
-      F(1, [P(seg(1), 'ln ln-5 trail-path'), way(2), note(560, 800, 'her friend was half right', 38)]),
+      F(1, [P(seg(1), 'ln ln-5 trail-path'), way(2), note(560, 772, 'her friend was half right', 38), TI(562, 810, 't-it t-soft', 'and the app never suggests a goal below her minimum budget', 'font-size="24"')]),
       F(2, [
         P(seg(2), 'ln ln-5 trail-path'), way(3), P(seg(3), 'ln ln-5 trail-path'), way(4),
         G([P('M1330 268 L1330 180', 'ln ln-3'), `<path d="M1330 180 L1392 196 L1330 212 Z" class="fill-pen"/>`], 'data-a="pop"'),
@@ -337,7 +341,7 @@
       TI(108, 430, 't-title', 'what should a first-timer launch?', 'font-size="72"'),
       stroke(112, 470, 1010, 464, 115, 7, 'ln ln-pen', 'data-ms="900"'),
       G([COUNT(108, 640, B.n, 120, 't-huge t-pen'), T(290, 600, 't-serif', 'kinds of projects', 'font-size="36"'), T(290, 644, 't-it t-soft', 'the same good plan, scored by our model', 'font-size="32"')], 'data-a="ink"'),
-      TY(112, 740, 't-type t-mute', B.plan, 'font-size="19" data-cps="90"'),
+      TY(112, 740, 't-type t-soft', B.plan, 'font-size="19" data-cps="90"'),
     ]));
   } };
 
@@ -473,7 +477,7 @@
     put(svg, [
       F(0, [
         kick('HOW WE BUILT IT · THE DATA'),
-        G([T(1490, 160, 't-hand t-soft', 'first plan: Kaggle file · 5 inputs · stops in 2017', 'font-size="30" text-anchor="end"'), P('M1000 150 L1490 150', 'ln ln-3 ln-pen', 'opacity=".8"')], 'data-a="ink"'),
+        G([T(1490, 160, 't-hand t-soft', 'first plan: Kaggle file · 5 inputs · to 2017 · a goal slider', 'font-size="30" text-anchor="end"'), P('M1000 150 L1490 150', 'ln ln-3 ln-pen', 'opacity=".8"')], 'data-a="ink"'),
         G(sheets, 'data-a="stagger"'),
         T(140, 572, 't-serif', '24 public snapshots', 'font-size="28" data-a="ink"'),
         arrow('M450 360 L560 360', 'ln ln-3'),
@@ -524,7 +528,7 @@
     put(svg, [
       F(0, [
         kick('HOW WE BUILT IT · TESTED ON THE FUTURE'),
-        G([`<rect x="160" y="240" width="560" height="70" rx="8" class="fill-jade" opacity=".75"/>`, T(440, 286, 't-title t-bg', 'train · 2023 + 2024', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
+        G([`<rect x="160" y="240" width="560" height="70" rx="8" class="fill-jade" opacity=".75"/>`, T(440, 286, 't-title t-bg', `train · 2023 + 2024 · ${D.test.n_train.toLocaleString('en-US')}`, 'font-size="32" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="740" y="240" width="320" height="70" rx="8" class="fill-pen" opacity=".85"/>`, T(900, 286, 't-title t-bg', 'test · 2025', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="1080" y="240" width="330" height="70" rx="8" class="fill-pen" opacity=".5"/>`, T(1245, 286, 't-title t-bg', 'again · 2026', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
         note(160, 370, 'the model never saw these campaigns', 34, 't-hand t-soft'),
@@ -595,29 +599,38 @@
       ]),
       F(1, [
         P(penStroke(110, 650, 1490, 648, 211, 0.002), 'ln ln-1 ln-soft'),
-        G([tick(120, 740, 0.9), T(180, 734, 't-serif', 'before every update: tests check that every number', 'font-size="32"'), T(180, 774, 't-serif', 'matches the original app', 'font-size="32"')], 'data-a="ink"'),
+        G([tick(120, 740, 0.9), T(180, 734, 't-serif', 'before every update: automatic tests check that', 'font-size="32"'), T(180, 774, 't-serif', 'every number in the app stays the same', 'font-size="32"')], 'data-a="ink"'),
         note(1490, 760, 'Python 3.13 · 0 CHF', 40, 't-hand t-pen', 'text-anchor="end"'),
       ]),
     ]);
   } };
 
-  // ------------------------------------------------------------------ 22 close
+  // ------------------------------------------------------------------ 22 close: where it fails, limits, the line
   const close = { build(svg) {
-    const q = window.QR, s = 7.2, qx = 1250, qy = 470;
+    const q = window.QR, s = 7.2, qx = 1236, qy = 520;
+    // AUC within category by main category, 2025 (docs/results.md)
+    const auc = [['Comics', 0.901], ['Fashion', 0.887], ['Technology', 0.884], ['Design', 0.881], ['Games', 0.877], ['Art', 0.870], ['Publishing', 0.863], ['Crafts', 0.854], ['Photography', 0.850], ['Music', 0.810], ['Food', 0.804], ['Journalism', 0.788], ['Film & Video', 0.757], ['Dance', 0.756], ['Theater', 0.752]];
+    const X = (a) => 420 + (a - 0.74) / 0.17 * 1000;
     const limits = [['patterns,', 'not causes'], ['the exact %', 'is rough → a range'], ['hidden failures', 'leave some bias']];
     put(svg, [
       F(0, [
-        kick('THREE HONEST LIMITS'),
-        ...limits.map(([a, b], i) => G([card(110 + i * 470, 190, 440, 150, 221 + i), T(140 + i * 470, 252, 't-title', a, 'font-size="40"'), T(140 + i * 470, 300, 't-it t-soft', b, 'font-size="32"')], 'data-a="rise" data-dy="30" data-gap="200"')),
+        kick('WHERE IT WORKS, WHERE IT FAILS'),
+        T(110, 226, 't-serif', 'ranking quality by category', 'font-size="26" data-a="ink"'),
+        T(110, 258, 't-mute', '(AUC within category, 2025)', 'font-size="19" data-a="ink"'),
+        P(`M${X(0.745)} 240 L${X(0.905)} 240`, 'ln ln-2'),
+        G(auc.map(([n, a]) => dot(X(a), 240, 9, a < 0.8 ? 'fill-pen' : a > 0.875 ? 'fill-jade' : 'fill-ink', 'opacity=".85" data-gap="30"')), 'data-a="stagger"'),
+        G([T(X(0.901), 206, 't-title t-jade', 'sharpest: comics 0.90', 'font-size="30" text-anchor="end"'), T(X(0.752), 290, 't-title t-pen', 'weakest: film, theatre 0.75', 'font-size="30"')], 'data-a="ink"'),
+        note(1490, 300, '→ top ideas: a direction, not a promise', 32, 't-hand t-pen', 'text-anchor="end"'),
+        ...limits.map(([a, b], i) => G([card(110 + i * 470, 340, 440, 120, 221 + i), T(140 + i * 470, 392, 't-title', a, 'font-size="38"'), T(140 + i * 470, 436, 't-it t-soft', b, 'font-size="30"')], 'data-a="rise" data-dy="30" data-gap="200"')),
       ]),
       F(1, [
-        TI(108, 520, 't-it', "Lea doesn't need luck.", 'font-size="80"'),
-        TI(108, 620, 't-title t-pen', 'She needs a compass.', 'font-size="80" font-weight="700"'),
-        TI(112, 720, 't-serif t-soft', 'founders: what to fix  ·  coaches: who first', 'font-size="32"'),
+        TI(108, 580, 't-it', "Lea doesn't need luck.", 'font-size="74"'),
+        TI(108, 668, 't-title t-pen', 'She needs a compass.', 'font-size="74" font-weight="700"'),
+        TI(112, 734, 't-serif t-soft', 'founders: what to fix  ·  coaches: who first', 'font-size="30"'),
         G([`<rect x="${qx - 14}" y="${qy - 14}" width="${q.n * s + 28}" height="${q.n * s + 28}" rx="8" fill="#fff"/>`, `<path d="${q.d}" transform="translate(${qx} ${qy}) scale(${s})" fill="#111"/>`,
-          T(qx + q.n * s / 2, qy + q.n * s + 50, 't-type', 'crowdfund-compass.streamlit.app', 'font-size="17" text-anchor="middle"')], 'data-a="pop" data-from="1.3"'),
-        seal(1110, 760, 60, -6),
-        note(112, 800, 'Thank you!', 46, 't-hand t-pen'),
+          T(qx + q.n * s / 2, qy + q.n * s + 46, 't-type', 'crowdfund-compass.streamlit.app', 'font-size="15" text-anchor="middle"')], 'data-a="pop" data-from="1.3"'),
+        seal(1120, 640, 60, -6),
+        note(112, 806, 'Thank you!', 44, 't-hand t-pen'),
       ]),
     ]);
   } };
@@ -632,6 +645,7 @@
       ...rows.map((p, i) => G([T(110, 340 + i * 66, 't-title', `${p.label} (${p.sub})`, 'font-size="32"'), T(560, 340 + i * 66, 't-serif', `#${p.rank} of ${B.n}`, 'font-size="30"'),
         T(770, 340 + i * 66, 't-serif', `${pct(p.mid)} (${pct(p.low)}–${pct(p.high)})`, 'font-size="30"'), T(1010, 340 + i * 66, 't-serif', p.rob[2] === p.rob[3] ? `#${p.rob[2]} always` : `#${p.rob[2]} to #${p.rob[3]}`, 'font-size="30"'),
         T(1240, 340 + i * 66, 't-serif', `${pct(p.emp)} (n=${p.emp_n})`, 'font-size="30"')], 'data-a="fade" data-gap="80"')),
+      TI(110, 712, 't-serif', `Kickstarter's official all-time rates point the same way: Music ${D.official.cats.find((c) => c[0] === 'Music')[1]}%, Technology ${D.official.cats.find((c) => c[0] === 'Technology')[1]}%. Careful: the model ranks least sharply in Film (0.76) and Music (0.81).`, 'font-size="22"'),
       TI(110, 760, 't-mute', '* our data 2023–25, first campaign, goal $5,000–25,000; failures are under-covered, so read the order, not the level.', 'font-size="18"'),
       TI(110, 790, 't-mute', 'Model: the same plan everywhere, only the kind of project changes. Rank in 12 variants uses the cautious low end.', 'font-size="18"'),
     ]));

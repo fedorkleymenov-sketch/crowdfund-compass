@@ -23,6 +23,8 @@ checks = [
     ("coach 29 / 27 / 25 per 100, random 30 x 56% = 17", "about 29 failing teams with the model, 27 with the scorecard, 25 with the best category rule" in res and round(30 * 0.56) == 17, "29 out of 30"),
     ("podium ranks 1 / 3 / 7 / 74 / 75 of 75", [pod[k]["rank"] for k in ("Country & Folk", "Shorts", "Hardware", "Apps", "Web")] == [1, 3, 7, 74, 75] and B["n"] == 75, "75th out of 75"),
     ("podium 86 / 83 / 22", [round(pod[k]["mid"]) for k in ("Country & Folk", "Hardware", "Apps")] == [86, 83, 22], "83 percent"),
+    ("train about 44,000 (43,904)", "train 2023–2024 (43,904 campaigns" in res, "about 44,000"),
+    ("sharpest comics 0.90, weakest film/theatre 0.75", "Comics 0.901" in res and "Film & Video 0.757" in res and "Theater 0.752" in res, "comics, 0.90"),
     ("best idea robust: music/film top 3, apps/web last", pod["Country & Folk"]["rob"][3] <= 3 and pod["Shorts"]["rob"][3] <= 3 and pod["Apps"]["rob"][2:] == [74, 74] and pod["Web"]["rob"][2:] == [75, 75], "folk album"),
 ]
 bad = 0

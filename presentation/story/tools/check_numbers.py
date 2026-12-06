@@ -1,7 +1,7 @@
 """Every number the talk says, checked against the files it comes from. Run: python3 tools/check_numbers.py"""
 import json, re, subprocess
 from pathlib import Path
-HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parents[1]
+HERE = Path(__file__).resolve().parents[1]; ROOT = next(q for q in HERE.parents if (q / 'docs' / 'results.md').exists())   # repo or Canvas package
 js = lambda f, v: json.loads(subprocess.check_output(["node", "-e", f"global.window={{}};require('{HERE / 'slides/js' / f}');console.log(JSON.stringify(window.{v}))"]))
 D, B, T = js("data.js", "DATA"), js("best.js", "BEST"), js("notes.js", "TALK")
 res = (ROOT / "docs/results.md").read_text()
@@ -18,9 +18,8 @@ checks = [
     ("AUC 0.86 / 0.87", round(D["test"]["auc_within_category_2025"], 2) == 0.86 and round(D["test"]["auc_within_category_2026h1"], 2) == 0.87, "86 times out of 100"),
     ("six classic inputs 0.75", "| 0.753 |" in res, "classic inputs: 75"),
     ("LR 0.857, RF 0.858", "| Logistic regression | class | 0.857" in res and "| Random forest (grid search) | class | 0.858" in res, "Logistic regression"),
-    ("489,000 campaigns (488,967)", "489,000 campaigns collected (488,967)" in (ROOT / "README.md").read_text(), "489,000"),
+    ("489,000 campaigns (488,967)", "488,967" in (ROOT / "docs/semantic_layer.md").read_text(), "489,000"),
     ("85% of funded, 47% of unsuccessful", "about 85% of all funded projects but about 47% of the unsuccessful" in (ROOT / "docs/semantic_layer.md").read_text(), "47 percent of the unsuccessful"),
-    ("coach 29 / 27 / 25 per 100, random 30 x 56% = 17", "about 29 failing teams with the model, 27 with the scorecard, 25 with the best category rule" in res and round(30 * 0.56) == 17, "29 of 30"),
     ("podium ranks 1 / 3 / 7 / 74 / 75 of 75", [pod[k]["rank"] for k in ("Country & Folk", "Shorts", "Hardware", "Apps", "Web")] == [1, 3, 7, 74, 75] and B["n"] == 75, "and a website"),
     ("podium 86 / 83 / 22", [round(pod[k]["mid"]) for k in ("Country & Folk", "Hardware", "Apps")] == [86, 83, 22], "hardware, 83"),
     ("train about 44,000 (43,904)", "train 2023–2024 (43,904 campaigns" in res, "about 44,000"),

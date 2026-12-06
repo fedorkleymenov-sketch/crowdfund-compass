@@ -386,37 +386,13 @@ window.TALK = {
     {
      "sp": "N",
      "cue": "#1 BudgetBuddy · #4 Lea",
-     "beat": 0.7,
-     "keys": "#1 BudgetBuddy, an AI app: 1% · #4 Alpine Trails: 40%, open a pre-launch page",
-     "say": "Number one: BudgetBuddy, an AI app, 1 percent. Number four: Lea's game."
+     "beat": 0.5,
+     "keys": "#1 BudgetBuddy, an AI app: 1% · #4 Lea's Alpine Trails: same best move · coach knows who first + what to work on · «Fedor?»",
+     "say": "Number one: BudgetBuddy, an AI app, 1 percent. Number four: Lea's game, with the same best move she got. So the coach knows who comes first, and what to work on with each team. Fedor?"
     }
    ],
    "source": "App screenshot, ranked list (example cohort).",
    "caveat": "—"
-  },
-  {
-   "id": "coachresult",
-   "title": "Does it help?",
-   "section": "Part 2 · The coach",
-   "theme": "paper",
-   "steps": [
-    {
-     "sp": "N",
-     "cue": "Random 17 · categories 25 · scorecard 27",
-     "beat": 0.7,
-     "keys": "2025 backtest (official outcome mix) · of 30 picked, really missed: random 17 · weakest categories 25 · scorecard 27",
-     "say": "In a backtest on 2025: of 30 teams picked at random, 17 miss their goal. Weakest categories first: 25. A paper scorecard: 27."
-    },
-    {
-     "sp": "N",
-     "cue": "Compass 29 · handover",
-     "beat": 0.5,
-     "keys": "ours: 29 of 30 · same 30 slots: 2 more teams that really missed their goal · «Fedor?»",
-     "say": "Ours: 29 of 30. With the same 30 slots, two more teams that really missed their goal. Fedor?"
-    }
-   ],
-   "source": "docs/results.md (stage8_simple_rules.py): per 100, 30 slots: random 16.8, category rule 25, scorecard 27, model 29; held on Jan–Jun 2026.",
-   "caveat": "Scorecard = subcategory rate + 3 yes/no questions."
   },
   {
    "id": "data",
@@ -587,24 +563,6 @@ window.TALK = {
    "caveat": "Stay on this slide for the discussion."
   },
   {
-   "id": "b_best",
-   "title": "Backup · is the ranking robust?",
-   "section": "Backup",
-   "theme": "paper",
-   "backup": true,
-   "steps": [
-    {
-     "sp": "F",
-     "cue": "12 variants",
-     "beat": 0,
-     "keys": "12 variants · top 3 always music / film · apps, web always last",
-     "say": "We changed the goal, the length and the pitch text: 12 variants. The top three are always music or film; apps and websites are always 74th and 75th. Our own data agrees: first-timers with an app and a 5 to 25 thousand dollar goal were funded 9 percent of the time. Careful: the model ranks least sharply in film and music, so it is a direction, not a promise."
-    }
-   ],
-   "source": "tools/best_idea.py (best.js, rob and emp).",
-   "caveat": "Patterns, not causes: fans and physical rewards, not software."
-  },
-  {
    "id": "b_models",
    "title": "Backup · models and the leak",
    "section": "Backup",
@@ -621,24 +579,6 @@ window.TALK = {
    ],
    "source": "docs/results.md.",
    "caveat": "—"
-  },
-  {
-   "id": "b_calib",
-   "title": "Backup · can the % be trusted?",
-   "section": "Backup",
-   "theme": "paper",
-   "backup": true,
-   "steps": [
-    {
-     "sp": "F",
-     "cue": "Calibration before / after",
-     "beat": 0,
-     "keys": "Platt scaling · says 70 → about 70 funded · range down to official rates",
-     "say": "After Platt scaling, when the model says 70 percent, about 70 in 100 were funded in our data. Because failures are missing, the app shows a range down to Kickstarter's official rate."
-    }
-   ],
-   "source": "data.js calibration (2025 test, ten bins).",
-   "caveat": "Beyond class."
   }
  ]
 };

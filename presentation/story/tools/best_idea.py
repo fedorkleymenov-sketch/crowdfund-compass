@@ -1,6 +1,6 @@
 """The 'best idea for a first-timer' (slides 11-13 and backup): one good first-timer plan, scored in every
 Kickstarter subcategory with the app's own model. Run from the repository root:
-    python3 presentation/story/tools/best_idea.py
+    python3 tools/best_idea.py   (from the talk's folder)
 Writes presentation/story/slides/js/best.js (window.BEST) and prints the ranking.
 
 The plan (reference): first campaign, Switzerland, goal $10,000, 21 days, 60 days of preparation, video and
@@ -11,7 +11,7 @@ Robustness: 12 variants (goal 5k/10k/20k x 21/30 days x two pitch texts), ranked
 import sys, json, datetime as dt
 from pathlib import Path
 import numpy as np, pandas as pd
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = next(q for q in Path(__file__).resolve().parents if (q / 'app' / 'preprocess.py').exists())   # repo or Canvas package
 sys.path.insert(0, str(ROOT / "app"))
 import os; os.chdir(ROOT / "app")
 import preprocess as P, advice as A
@@ -62,6 +62,6 @@ BEST = dict(n=len(ids), plan="first campaign · Switzerland · goal $10,000 · 2
             podium=[pick("Country & Folk", "a folk album"), pick("Shorts", "a short film"), pick("Hardware", "a hardware product"),
                     pick("Tabletop Games", "a board game"), pick("Apps", "an app"), pick("Web", "a website")],
             top=[[n, round(float(m), 1)] for n, m in zip(ref.name[:8], ref.mid[:8])])
-out = ROOT / "presentation/story/slides/js/best.js"
+out = Path(__file__).resolve().parents[1] / "slides/js/best.js"
 out.write_text("window.BEST = " + json.dumps(BEST, ensure_ascii=False) + ";\n", encoding="utf-8")
 print("wrote", out); print(json.dumps(BEST["podium"], indent=0)[:1500])

@@ -760,7 +760,7 @@
         screen(110, 190, w, h, 'img/app/verdict.jpg', 91),
         G([ring(110 + 412, 190 + 254, 108, 92, 4, 'ln ln-pen', '', 60)], 'data-a="draw" data-ms="700"'),
         note(110, 680, 'about 40% · somewhere between 23 and 60', 40, 't-hand t-pen'),
-        TI(112, 730, 't-mute', 'why a range: Fedor, slide 21', 'font-size="22"'),
+        TI(112, 730, 't-mute', 'why a range: Fedor, slide 20', 'font-size="22"'),
       ]),
       F(1, [
         TI(860, 200, 't-kicker', 'THREE POSSIBLE VERDICTS', 'font-size="18"'),

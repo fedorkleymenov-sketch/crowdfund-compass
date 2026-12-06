@@ -122,7 +122,7 @@
   };
 
   // ================================================================ 4 · what changed
-  const card3 = (k, n, ic, title, body) => `<div class="card" style="height:430px;position:relative" ${f(k, 'rise')}>
+  const card3 = (k, n, ic, title, body) => `<div class="card" style="height:450px;position:relative" ${f(k, 'rise')}>
       <div style="display:flex;align-items:center;gap:16px">${badge(ic)}<span class="mono teal" style="font-size:15px;letter-spacing:.16em">0${n}</span></div>
       <h2 class="h2" style="margin-top:20px;font-size:32px">${title}</h2>${body}</div>`;
   const changed = {
@@ -133,7 +133,7 @@
           <div style="margin-top:18px"><span class="h1 num teal" style="font-size:66px;margin:0" ${f(1, 'count', 'data-to="489000" data-ms="1500"')}>489,000</span></div>
           <div class="small" style="margin-top:2px">campaigns from 24 public snapshots, 2016–2026</div>
           <div class="pill" style="margin-top:20px">32 inputs known before launch</div>
-          <div class="small mono" style="font-size:13.5px;margin-top:20px;line-height:1.7;color:var(--mute)">430,000 with a result → 43,904 to train<br>(2023–24) → 39,523 to test (2025–26)</div>`)}
+          <div class="small mono" style="font-size:13.5px;margin-top:20px;line-height:1.7;color:var(--mute)">recent years only: 43,904 to train (2023–24),<br>39,523 to test (2025 – Jun 2026)</div>`)}
         ${card3(2, 2, 'hidden', 'Failed campaigns hide', `
           <div class="small" style="margin:14px 0 18px">Share we hold, against Kickstarter's official totals:</div>
           <div style="--lab:150px;--val:66px">${hbar('Funded', 85, 100, 2, { cls: 'hi', txt: '85%' })}${hbar('Unsuccessful', 47, 100, 2, { txt: '47%', colour: 'var(--red)' })}</div>
@@ -171,7 +171,7 @@
   };
 
   // ================================================================ 6 · does it help a coach?
-  const PICK = [['Pick at random', 17, ''], ['Weakest categories first', 25, ''], ['One-page scorecard', 27, '3 questions: first campaign? pre-launch page? goal over $10k?'], ['Crowdfund Compass', 29, 'hi']];
+  const PICK = [['Pick at random', 17, ''], ['Weakest categories first', 25, ''], ['One-page scorecard', 27, 'category rate + 3 questions: first campaign? pre-launch page? goal over $10k?'], ['Crowdfund Compass', 29, 'hi']];
   const coach = {
     html: () => `
       ${box(110, 140, 1380, head('Does it help a coach?', '100 teams, time for 30. <em>Who do you pick?</em>'))}
@@ -361,7 +361,7 @@
       return `
       ${box(110, 140, 1380, head('Backup · deployment', 'From notebooks to <em>a live app.</em>', 0, 60))}
       ${node(110, 330, 'data', 'Notebooks 01–04', 'audit → features → models → explain')}
-      ${node(463, 330, 'model', 'export_app.py', 'writes 4 files: model.json, text_model, meta.json, similar.parquet')}
+      ${node(463, 330, 'model', 'Notebook 05', 'writes the 4 app files (model, text model, meta, similar) and checks them against the live app')}
       ${node(816, 330, 'code', 'GitHub', 'app/ + models/, requirements pinned')}
       ${node(1170, 330, 'cloud', 'Streamlit Cloud', 'Python 3.13, deploys on every push')}
       ${box(110, 470, 1380, `<svg width="1380" height="40"><path d="M160 0 V20 H1220 V0" stroke="var(--teal)" stroke-width="2" fill="none" stroke-dasharray="5 6"/></svg>`)}

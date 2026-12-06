@@ -33,7 +33,7 @@ window.TALK = {
     ] },
     { id: 'coach', section: 'Does it help?', steps: [
       { sp: 'F', cue: '100 teams, 30 slots', say: "Now the business question. A coach has 100 teams in Kickstarter's real mix, and time for 30." },
-      { sp: 'F', cue: 'Four ways to pick the 30', say: "Pick 30 at random, and 17 of them are teams that will fail. Start with the weakest categories: 25. A one-page scorecard with three questions: 27. Our ranking: 29, out of a possible 30." },
+      { sp: 'F', cue: 'Four ways to pick the 30', say: "Pick 30 at random, and 17 of them are teams that will fail. Start with the weakest categories: 25. A one-page scorecard, the category's rate plus three yes-or-no questions: 27. Our ranking: 29, out of a possible 30." },
       { sp: 'F', cue: 'Tested on 2025, held on 2026', say: "So with the same hours, a coach reaches two more struggling teams than with the best paper rule. We tested this on 2025, and it held on 2026." },
     ] },
     { id: 'goal', section: 'Back to our hypothesis', steps: [
@@ -61,7 +61,7 @@ window.TALK = {
     { id: 'leak', backup: true, section: 'Backup · leak test', steps: [{ sp: 'F', cue: 'If asked about leaks', say: "We found one leak ourselves: the video field is filled mostly for campaigns Kickstarter showed recently, and that depends on success. On old data the score rose from 0.90 to 0.92 with it, on new data it got worse. So video and pre-launch page are used only from 2023, where they are known for every campaign." }] },
     { id: 'models', backup: true, section: 'Backup · all models', steps: [{ sp: 'F', cue: 'If asked for the full table', say: "All models trained on 2023 and 2024 and tested on 2025 and the first half of 2026. LightGBM with Optuna is slightly better but beyond class, so we kept XGBoost." }] },
     { id: 'calib', backup: true, section: 'Backup · calibration', steps: [{ sp: 'F', cue: 'If asked whether the % can be trusted', say: "After Platt scaling, when the model says 70 percent, about 70 in 100 were funded in our data. Because failures are missing, the app shows a range down to Kickstarter's official rate." }] },
-    { id: 'deploy', backup: true, section: 'Backup · deployment', steps: [{ sp: 'F', cue: 'If asked how it runs', say: "Notebooks 01 to 04 build the model; export_app writes four files; GitHub holds the code; Streamlit Community Cloud runs it with pinned versions and caching." }] },
+    { id: 'deploy', backup: true, section: 'Backup · deployment', steps: [{ sp: 'F', cue: 'If asked how it runs', say: "Notebooks 01 to 04 build the model; notebook 05 writes the four app files and checks them against the live app; GitHub holds the code; Streamlit Community Cloud runs it with pinned versions and caching." }] },
     { id: 'methods', backup: true, section: 'Backup · methods', steps: [{ sp: 'F', cue: 'If asked what is from class', say: "The core is from class: trees, random forest, XGBoost, grid search with time-series cross-validation, AUC and accuracy, Streamlit. Everything beyond class is labelled, with one line on why." }] },
   ],
 };

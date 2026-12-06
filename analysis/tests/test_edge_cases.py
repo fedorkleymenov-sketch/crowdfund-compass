@@ -38,7 +38,7 @@ import sys; sys.path.insert(0,"/home/claude/crowdfund-compass/app")
 for p in ["Goal optimizer","Similar campaigns","Benchmarks","nonsense"]:
     at=new(p); print(f"deeplink {p:20} exc={len(at.exception)} disabled={[b.label for b in at.button if b.disabled]}")
 at=new("Home")
-for lab in ["🚀 Check-up","🧭 Coach view","🔍 How it works","🏠 Home"]:
+for lab in ["Check-up","Coach view","How it works","Home"]:
     b=[x for x in at.button if x.label==lab]
     if b and not b[0].disabled: b[0].click().run()
     print(f"nav -> {lab:22} page={at.query_params.get('page')} exc={len(at.exception)}")

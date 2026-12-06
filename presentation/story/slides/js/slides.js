@@ -457,8 +457,9 @@
     };
     put(svg, [
       F(0, [
-        kick('PART 2 · DOES IT HELP? TESTED ON 2025 · 100 TEAMS, 30 SLOTS'),
+        kick('PART 2 · DOES IT HELP? · 100 TEAMS, 30 SLOTS'),
         TI(110, 200, 't-it t-soft', 'of the 30 teams you pick, how many really miss their goal?', 'font-size="34"'),
+        TI(112, 236, 't-mute', '2025 historical backtest, re-weighted to Kickstarter\'s real mix of outcomes (56% unsuccessful)', 'font-size="20"'),
         ...rows.slice(0, 3).map(([l, n, o], i) => row(l, n, o, i)),
       ]),
       F(1, [
@@ -529,8 +530,8 @@
         kick('PART 3 · HOW WE BUILT IT · TESTED ON THE FUTURE'),
         G([`<rect x="160" y="240" width="560" height="70" rx="8" class="fill-jade" opacity=".75"/>`, T(440, 286, 't-title t-bg', `train · 2023 + 2024 · ${D.test.n_train.toLocaleString('en-US')}`, 'font-size="32" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="740" y="240" width="320" height="70" rx="8" class="fill-pen" opacity=".85"/>`, T(900, 286, 't-title t-bg', 'test · 2025', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
-        G([`<rect x="1080" y="240" width="330" height="70" rx="8" class="fill-pen" opacity=".5"/>`, T(1245, 286, 't-title t-bg', 'again · 2026', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
-        note(160, 370, 'the model never saw these campaigns', 34, 't-hand t-soft'),
+        G([`<rect x="1080" y="240" width="330" height="70" rx="8" class="fill-pen" opacity=".5"/>`, T(1245, 286, 't-title t-bg', 're-test · 2026', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
+        note(160, 370, 'trained on 2023–24 launches only · 2026 is a retrospective re-test', 34, 't-hand t-soft'),
       ]),
       F(1, [
         TI(160, 470, 't-it', 'One funded, one failed campaign of the same kind: how often is the funded one ranked higher?', 'font-size="30"'),
@@ -572,8 +573,8 @@
         T(x0 + 34 / 100 * W, 400, 't-sans-b', 'track record', 'font-size="18" data-a="ink"'),
         T(x0 + 57 / 100 * W, 548, 't-sans-b t-pen', 'goal + length', 'font-size="20" data-a="ink"'),
         G([P(`M${x0} 600 L${x0} 620 L${x0 + 0.57 * W - 4} 620 L${x0 + 0.57 * W - 4} 600`, 'ln ln-2'), T(x0 + 0.285 * W, 670, 't-title', '57% fixed', 'font-size="38" text-anchor="middle"'),
-          P(`M${x0 + 0.57 * W + 4} 600 L${x0 + 0.57 * W + 4} 620 L${x0 + W} 620 L${x0 + W} 600`, 'ln ln-2 ln-pen'), T(x0 + 0.785 * W, 670, 't-title t-pen', '43% yours', 'font-size="38" text-anchor="middle"')], 'data-a="ink"'),
-        note(860, 760, 'that is what the app works on', 38, 't-hand t-pen'),
+          P(`M${x0 + 0.57 * W + 4} 600 L${x0 + 0.57 * W + 4} 620 L${x0 + W} 620 L${x0 + W} 600`, 'ln ln-2 ln-pen'), T(x0 + 0.785 * W, 664, 't-title t-pen', '43% founders', 'font-size="34" text-anchor="middle"'), T(x0 + 0.785 * W, 700, 't-title t-pen', 'can change', 'font-size="34" text-anchor="middle"')], 'data-a="ink"'),
+        note(860, 770, 'share of the explanation · the app works on the 43%', 30, 't-hand t-pen'),
       ]),
     ]);
   } };
@@ -799,7 +800,7 @@
     const mtn = 'M60 840 L60 790 C 260 770 400 700 560 640 C 700 590 800 520 940 450 C 1060 390 1180 320 1270 250 C 1300 228 1330 222 1360 246 C 1420 300 1490 380 1560 430 L1560 840 Z';
     put(svg, [
       F(0, [
-        kick('PART 1 · LEA DECIDES, STEP BY STEP'),
+        kick('PART 1 · LEA DECIDES, STEP BY STEP · MODEL ESTIMATE FOR EACH SCENARIO'),
         G(`<path d="${mtn}" class="fill-indigo"/>`, 'data-a="ink" data-op=".1" data-blur="20"'),
         G(`<path d="M1240 274 L1270 250 C 1300 228 1330 222 1360 246 L1392 274 L1360 266 L1330 282 L1300 262 L1268 280 Z" class="lid-snow"/>`, 'data-a="ink"'),
         way(0), P(seg(0), 'ln ln-5 trail-path'), way(1),
@@ -808,7 +809,7 @@
       F(2, [
         P(seg(2), 'ln ln-5 trail-path'), way(3), P(seg(3), 'ln ln-5 trail-path'), way(4),
         G([P('M1330 268 L1330 180', 'ln ln-3'), `<path d="M1330 180 L1392 196 L1330 212 Z" class="fill-pen"/>`], 'data-a="pop"'),
-        note(1490, 790, 'same game · almost double', 40, 't-hand t-pen', 'text-anchor="end"'),
+        note(1490, 730, 'same game · 40 → 74 in the model', 40, 't-hand t-pen', 'text-anchor="end"'),
       ]),
     ]);
   } };
@@ -822,12 +823,13 @@
     const axis = [20, 40, 60, 80, 100].map((p) => G([P(`M98 ${Y(p)} L116 ${Y(p)}`, 'ln ln-2'), T(90, Y(p) + 7, 't-mute', `${p}%`, 'font-size="19" text-anchor="end"')])).join('');
     const lab = (p, x, y, side) => G([T(x, y, 't-kicker', `#${p.rank} OF ${B.n}`, `font-size="18" text-anchor="${side}"`), T(x, y + 50, 't-title', p.label, `font-size="48" text-anchor="${side}"`),
       T(x, y + 112, 't-huge t-jade', pct(p.mid), `font-size="64" text-anchor="${side}"`)], 'data-a="rise" data-dy="30" data-gap="350"');
-    const side = (p, kickTxt, x, y, dx, dy, cls) => G([dot(dx, dy, 9, cls), P(`M${dx + 14} ${dy + 6} L${x - 16} ${y - 12}`, 'ln ln-1'), T(x, y - 20, 't-kicker', kickTxt, 'font-size="17"'), T(x, y + 20, 't-title', `${p.label} · ${pct(p.mid)}`, 'font-size="40"')], 'data-a="rise" data-dy="30" data-gap="300"');
+    const side = (p, kickTxt, x, y, dx, dy, cls, showPct = true) => G([dot(dx, dy, 9, cls), P(`M${dx + 14} ${dy + 6} L${x - 16} ${y - 12}`, 'ln ln-1'), T(x, y - 20, 't-kicker', kickTxt, 'font-size="17"'), T(x, y + 20, 't-title', showPct ? `${p.label} · ${pct(p.mid)}` : p.label, 'font-size="40"')], 'data-a="rise" data-dy="30" data-gap="300"');
     const low = (p, x, y, s) => G([dot(x, y, 10, 'fill-pen'), T(x + (s === 'end' ? -24 : 24), y - 40, 't-kicker', `#${p.rank} OF ${B.n}`, `font-size="18" text-anchor="${s}"`),
       T(x + (s === 'end' ? -24 : 24), y + 2, 't-title', `${p.label} · ${pct(p.mid)}`, `font-size="40" text-anchor="${s}"`)], 'data-a="rise" data-dy="30" data-gap="400"');
     put(svg, [
       F(0, [
-        kick("LEA'S LAST DOUBT · THE SAME GOOD PLAN FOR 75 KINDS OF PROJECTS · ALTITUDE = CHANCE"),
+        kick("LEA'S LAST DOUBT · ONE STANDARD PLAN FOR 75 KINDS OF PROJECTS · ALTITUDE = CHANCE"),
+        TI(110, 186, 't-mute', `the standard plan: ${B.plan}`, 'font-size="17"'),
         G(`<path d="${mtn}" class="fill-indigo"/>`, 'data-a="ink" data-op=".11" data-blur="20"'),
         G(`<path d="M${sx - 52} ${sy + 40} C ${sx - 30} ${sy + 12} ${sx - 12} ${sy} ${sx} ${sy} C ${sx + 14} ${sy} ${sx + 32} ${sy + 12} ${sx + 54} ${sy + 40} L${sx + 30} ${sy + 32} L${sx + 10} ${sy + 46} L${sx - 12} ${sy + 30} L${sx - 32} ${sy + 44} Z" class="lid-snow"/>`, 'data-a="ink"'),
         G(axis, 'data-a="fade"'),
@@ -838,7 +840,7 @@
       ]),
       F(1, [
         side(hw, `#${hw.rank} OF ${B.n} · THE BEST PRODUCT`, 1010, 470, 874, Y(hw.mid), 'fill-jade'),
-        side(bg, `#${bg.rank} OF ${B.n} · LEA'S CHOICE ✓`, 1010, 560, 884, Y(bg.mid) + 6, 'fill-ochre'),
+        side(bg, `#${bg.rank} OF ${B.n} · LEA'S CHOICE ✓`, 1010, 560, 884, Y(bg.mid) + 6, 'fill-ochre', false),
         G([meeple(1440, 572, 1.1, 'fill-ochre')], 'data-a="pop"'),
       ]),
       F(2, [

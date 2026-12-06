@@ -274,8 +274,8 @@ window.TALK = {
      "sp": "A",
      "cue": "21 days 72 · 90 days 74",
      "beat": 1.5,
-     "keys": "3. 21 days: 72 · 4. prepare 90 days: 74 · same game, almost double",
-     "say": "21 days instead of 30: 72. Three months to prepare: 74. Same game, almost double."
+     "keys": "3. 21 days: 72 · 4. prepare 90 days: 74 · same game: 40 → 74 (model estimate)",
+     "say": "21 days instead of 30: 72. Three months to prepare: 74. Same game: 40 to 74 in the model's estimate."
     }
    ],
    "source": "data.js alpine.stack (middle estimates 40.4 → 62.6 → 69.0 → 72.5 → 73.7).",
@@ -404,8 +404,8 @@ window.TALK = {
      "sp": "N",
      "cue": "Random 17 · categories 25 · scorecard 27",
      "beat": 0.7,
-     "keys": "tested on 2025 · of 30 picked, really missed: random 17 · weakest categories 25 · scorecard 27",
-     "say": "Tested on 2025: of 30 teams picked at random, 17 miss their goal. Weakest categories first: 25. A paper scorecard: 27."
+     "keys": "2025 backtest (official outcome mix) · of 30 picked, really missed: random 17 · weakest categories 25 · scorecard 27",
+     "say": "In a backtest on 2025: of 30 teams picked at random, 17 miss their goal. Weakest categories first: 25. A paper scorecard: 27."
     },
     {
      "sp": "N",
@@ -500,8 +500,8 @@ window.TALK = {
      "sp": "F",
      "cue": "Train 2023–24 · test 2025 · again 2026",
      "beat": 0.7,
-     "keys": "train 2023–24 (43,904) · test 2025 · again 2026",
-     "say": "Tested on the future: trained on 2023 and 2024, about 44,000 campaigns, tested on 2025 and again on 2026."
+     "keys": "train 2023–24 (43,904) · test 2025 · re-test 2026",
+     "say": "Tested on the future: trained on 2023 and 2024, about 44,000 campaigns, tested on 2025, and re-tested on 2026."
     },
     {
      "sp": "F",
@@ -531,8 +531,8 @@ window.TALK = {
      "sp": "F",
      "cue": "In the model: 34 · 23 · 19 … 43% yours",
      "beat": 0.7,
-     "keys": "model: goal + length 19% · product ⅓ · track record ¼ · 43% founder's hands",
-     "say": "But in the model, goal and length explain only 19 percent. The product a third, the track record a quarter. 43 percent the founder can change."
+     "keys": "model: goal + length 19% · product ⅓ · track record ¼ · 43% from inputs founders can change",
+     "say": "But in the model, goal and length explain only 19 percent. The product a third, the track record a quarter. 43 percent of the explanation comes from inputs a founder can change."
     }
    ],
    "source": "data.js sample_bands, shap (mean |SHAP| shares, 2025 test).",

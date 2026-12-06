@@ -646,13 +646,26 @@ if page == "Check-up":
 #### Coach view: the coach's door
 #########################################################
 
+def read_upload(f):
+    """Read an uploaded CSV; comma or semicolon (Excel in Switzerland often saves with ';'). None if it is empty or unreadable."""
+    try:
+        f.seek(0)
+        d = pd.read_csv(f, sep=None, engine="python")
+        return d if len(d) > 0 and len(d.columns) > 1 else None
+    except Exception:
+        return None
+
+
 if page == "Coach view":
     st.markdown("<div class='cc-h' style='font-size:1.5rem'>Who needs your time first?</div><span class='cc-note'>Upload one row per team. "
                 "Teams are ranked from riskiest to safest, and the riskiest get your coaching slots.</span>", unsafe_allow_html=True)
     a, b = st.columns([3, 2], gap="large")
     uploaded = a.file_uploader("Your cohort (CSV file)", type="csv")
     b.download_button("Download the CSV template", EXAMPLE_COHORT.to_csv(index=False).encode("utf-8"), file_name="cohort_template.csv", width="stretch")
-    data = pd.read_csv(uploaded) if uploaded is not None else EXAMPLE_COHORT
+    data = read_upload(uploaded) if uploaded is not None else EXAMPLE_COHORT
+    if data is None:
+        st.error("This file could not be read as a table (empty, or not a CSV). Download the template, fill in one row per team and upload it again.")
+        st.stop()
     if uploaded is None:
         b.caption("No file yet: showing an example cohort of 6 teams.")
     scored, message = score_cohort(data, CODE_VERSION)
@@ -726,7 +739,7 @@ if page == "How it works":
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>Can you trust it?</div>", unsafe_allow_html=True)
     st.markdown(f"""<div class='cc-big3 cc-fade'>
 <div><div class='n'>{pairs} / 100</div><div class='t'>times it ranks a funded campaign above a failed one of the same kind</div></div>
-<div><div class='n'>29 vs 25</div><div class='t'>failing teams found per 100, against the best simple rule</div></div>
+<div><div class='n'>29 vs 27</div><div class='t'>teams that missed their goal, found with 30 coaching slots, against the best paper scorecard</div></div>
 <div><div class='n'>39,500</div><div class='t'>campaigns from 2025–26 it had never seen, used as the test</div></div></div>""", unsafe_allow_html=True)
     # 3. The three verdicts, one line each
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>What the verdict means</div>"

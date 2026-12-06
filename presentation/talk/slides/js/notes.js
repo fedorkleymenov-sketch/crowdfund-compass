@@ -32,15 +32,15 @@ window.TALK = {
     ] },
     { id: 'coach', section: 'Does it help?', steps: [
       { sp: 'F', cue: '100 teams, 30 slots', say: "Now the business question. A coach has 100 teams in Kickstarter's real mix, and time for 30." },
-      { sp: 'F', cue: 'Four ways to pick the 30', say: "Pick 30 at random, and 17 of them are teams that will fail. Start with the weakest categories: 25. A paper scorecard, the category's rate plus three yes-or-no questions: 27. Our ranking: 29, out of 30. So with the same hours, a coach reaches two more struggling teams. Tested on 2025, and it held on 2026." },
+      { sp: 'F', cue: 'Four ways to pick the 30', say: "Pick 30 at random, and 17 of them are teams that missed their goal. Start with the weakest categories: 25. A paper scorecard, the category's rate plus three yes-or-no questions: 27. Our ranking: 29, out of 30. So with the same hours, a coach reaches two more struggling teams. Tested on 2025, and it held on 2026." },
     ] },
     { id: 'goal', section: 'Back to our hypothesis', steps: [
       { sp: 'F', cue: 'Raw numbers: our hypothesis holds', say: "Back to our hypothesis. In raw numbers, it's true. In our data, 89 percent of campaigns under a thousand dollars get funded, 20 percent above a hundred thousand." },
       { sp: 'F', cue: 'What the model actually uses', say: "But inside the model, the goal is not the main story. What you make explains about a third. Your track record, a quarter. Goal and length: 19 percent." },
-      { sp: 'F', cue: '57% fixed, 43% yours to change', say: "So 57 percent is decided before you start. 43 percent is still in your hands, and that's what the app works on. Alex?" },
+      { sp: 'F', cue: '57% fixed, 43% yours to change', say: "So 57 percent of what the model uses is fixed before you start. 43 percent comes from things a founder can still change, and that's what the app works on. Alex?" },
     ] },
     { id: 'demo', section: 'Live demo', steps: [
-      { sp: 'A', cue: 'App and QR code', say: "Scan the code, you can follow on your phone. [Switch to the browser.] Home: two doors, founder or coach. Check-up: Alpine Trails, a board game from Zürich. Verdict: Adjust, 40 percent. Best move: a pre-launch page. Try it yourself: switch it on, the needle goes to 63. Coach view: six teams ranked, the slider sets how many get a slot." },
+      { sp: 'A', cue: 'App and QR code', say: "Scan the code, you can follow on your phone. [Switch to the browser.] Home: two doors, founder or coach. Check-up: Alpine Trails, a board game from Zürich. Verdict: Adjust, 40 percent. Best move: a pre-launch page. Try it yourself: switch it on, and the model's estimate goes to 63. Coach view: six teams ranked, the slider sets how many get a slot." },
       { sp: 'A', cue: 'How it runs: GitHub to Streamlit Cloud', say: "[Back to the slides.] It's not a mockup. The app runs on Streamlit Community Cloud straight from our GitHub repository. The model is loaded once and scores every click live." },
     ] },
     { id: 'where', section: 'What a founder should do', steps: [
@@ -48,7 +48,7 @@ window.TALK = {
     ] },
     { id: 'founder', section: 'What a founder should do', steps: [
       { sp: 'N', cue: 'Alpine Trails as planned: 40%', say: "Then the plan. Alpine Trails as planned: 40 percent." },
-      { sp: 'N', cue: '+ pre-launch page: 63%', say: "Open a pre-launch page: 63." },
+      { sp: 'N', cue: '+ pre-launch page: 63%', say: "With a pre-launch page, the model's estimate goes to 63." },
       { sp: 'N', cue: '+ goal $9,000: 69%', say: "Ask for the 9,000 it really needs, not 15,000: 69." },
       { sp: 'N', cue: '+ 21 days, 90 days of preparation: 74%', say: "Run it 21 days instead of 30, prepare longer: 74. Almost double. Patterns, not promises: the page stands for building an audience before day one." },
       { sp: 'N', cue: 'Same plan, experienced founder: 82%', say: "And what you can't change before launch: the same plan from a founder with two funded campaigns starts at 82." },

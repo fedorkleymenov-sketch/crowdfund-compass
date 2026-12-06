@@ -163,7 +163,7 @@
           <div style="font-size:25px;font-weight:${x === 'hi' ? 750 : 550};${x === 'hi' ? 'color:var(--teal)' : ''}" ${f(1, 'fade', 'data-gap="60"')}>${l}</div>
           <div style="display:flex;gap:6px">${Array.from({ length: 30 }, (_, j) => `<span style="width:26px;height:44px;border-radius:5px;border:1.5px solid var(--line);position:relative;display:inline-block"><span style="position:absolute;inset:-1.5px;border-radius:5px;background:${j < n ? (x === 'hi' ? 'var(--teal)' : 'color-mix(in srgb, var(--teal) 55%, var(--grey))') : 'var(--grey)'};opacity:${j < n ? 1 : .5}" ${f(1, 'pop', `data-gap="${j === 29 ? 160 : 14}" data-ms="300"`)}></span></span>`).join('')}</div>
           <div class="num" style="font-size:44px;font-weight:750;${x === 'hi' ? 'color:var(--teal)' : ''}" ${f(1, 'fade', 'data-gap="300"')}>${n}</div></div>`).join('')}`)}
-      ${box(110, 770, 1380, `<div class="small" style="font-size:17px" ${f(0, 'fade')}><span style="color:var(--teal)">■</span> = a slot that reaches a team that will fail without help · tested on 2025, held on 2026</div>`)}`,
+      ${box(110, 770, 1380, `<div class="small" style="font-size:17px" ${f(0, 'fade')}><span style="color:var(--teal)">■</span> = a slot that goes to a team that missed its goal · tested on 2025, held on 2026</div>`)}`,
   };
 
   // ================================================================ 7 · back to the hypothesis
@@ -179,7 +179,7 @@
         <div style="display:flex;gap:10px;align-items:flex-end">${bars}</div>`)}
       ${box(800, 340, 690, `<div id="shap" ${f(1, 'rise')}><div class="mono" style="font-size:15px;letter-spacing:.14em;color:var(--mute);margin-bottom:18px">WHAT THE MODEL USES</div>
         <div style="--lab:260px;--val:66px;font-size:21px">${[['What you make', 34], ['Your track record', 23], ['Goal and length', 19], ['Video, pre-launch page', 12], ['Timing', 9], ['Title and blurb', 4]].map(([l, v], i) => hbar(l, v, 36, 1, { txt: v + '%', attr: `data-row="${i}"` })).join('')}</div></div>`)}
-      ${box(800, 720, 690, `<div style="font-size:26px" ${f(2, 'rise')}><b class="teal num" style="font-size:40px">43%</b> &nbsp;is still yours to change</div>`)}`;
+      ${box(800, 720, 690, `<div style="font-size:25px;line-height:1.3" ${f(2, 'rise')}><b class="teal num" style="font-size:40px">43%</b> &nbsp;of what the model uses<br>can still be changed by the founder</div>`)}`;
     },
     init: (sec) => ({
       step(k) {

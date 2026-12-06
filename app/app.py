@@ -739,7 +739,7 @@ if page == "How it works":
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>Can you trust it?</div>", unsafe_allow_html=True)
     st.markdown(f"""<div class='cc-big3 cc-fade'>
 <div><div class='n'>{pairs} / 100</div><div class='t'>times it ranks a funded campaign above a failed one of the same kind</div></div>
-<div><div class='n'>29 vs 27</div><div class='t'>teams that missed their goal, found with 30 coaching slots, against the best paper scorecard</div></div>
+<div><div class='n'>29 vs 27</div><div class='t'>per 100 teams with 30 coaching slots: teams that missed their goal, found by the model vs. a paper scorecard</div></div>
 <div><div class='n'>39,500</div><div class='t'>campaigns from 2025–26 it had never seen, used as the test</div></div></div>""", unsafe_allow_html=True)
     # 3. The three verdicts, one line each
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>What the verdict means</div>"

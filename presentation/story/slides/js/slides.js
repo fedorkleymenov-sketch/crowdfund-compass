@@ -112,7 +112,7 @@
       compass(1230, 375, 205, 3),
       G([`<rect x="1163" y="613" width="${window.QR.n * 5.4 + 22}" height="${window.QR.n * 5.4 + 22}" rx="8" fill="#fff" style="stroke:var(--ink);stroke-width:1.5px"/>`,
         `<path d="${window.QR.d}" transform="translate(1174 624) scale(5.4)" fill="#111"/>`,
-        T(1174 + window.QR.n * 2.7, 820, 't-hand t-pen', 'try it live: scan me', 'font-size="28" text-anchor="middle"')], 'data-a="pop" data-from="1.3"'),
+        T(1174 + window.QR.n * 2.7, 820, 't-hand t-pen', 'scan me · follow on your phone', 'font-size="26" text-anchor="middle"')], 'data-a="pop" data-from="1.3"'),
       TY(112, 250, 't-kicker', 'GROUP 11  ·  A PRE-LAUNCH CHECK FOR KICKSTARTER', 'font-size="20" data-cps="70"'),
       TI(100, 400, 't-huge', 'Crowdfund', 'font-size="150"'),
       TI(100, 535, 't-huge', 'Compass', 'font-size="150"'),
@@ -468,7 +468,7 @@
       F(1, [
         P(penStroke(110, 610, 1490, 608, 161, 0.002), 'ln ln-1 ln-soft'),
         row(...rows[3], 3),
-        note(1490, 790, 'same hours · two more teams reached', 40, 't-hand t-pen', 'text-anchor="end"'),
+        note(1490, 790, 'same 30 slots · two more teams that really missed their goal', 40, 't-hand t-pen', 'text-anchor="end"'),
       ]),
     ]);
   } };
@@ -745,7 +745,8 @@
       screen(fx, fy, fw, 34 + fw * 1680 / 700, 'img/app/form.jpg', 81, 'data-a="rise" data-dy="40"', ''),
       ...blocks.map(([a, b, y], i) => G([T(112, 330 + i * 118, 't-title', a, 'font-size="40"'), T(114, 368 + i * 118, 't-mute', b, 'font-size="23"'),
         P(`M${760} ${322 + i * 118} C 900 ${322 + i * 118} 1050 ${y} ${fx - 12} ${y}`, 'ln ln-2 ln-pen', 'marker-end="url(#arrow-red)" opacity=".8"')], 'data-a="ink" data-gap="260"')),
-      note(112, 812, 'two minutes · weeks before launch', 36, 't-hand t-pen'),
+      note(112, 770, 'two minutes · weeks before launch', 36, 't-hand t-pen'),
+      G([`<rect x="112" y="790" width="560" height="44" rx="22" class="fill-pen" opacity=".9"/>`, T(392, 820, 't-sans-b', 'on your phone: Check my campaign → Lea\'s plan', 'font-size="20" text-anchor="middle" style="fill:#fbf8f1"')], 'data-a="pop" data-from="1.2"'),
     ]));
   } };
 
@@ -785,7 +786,7 @@
         screen(850, 150, w2, h2, 'img/app/whatif_on.jpg', 112),
         G([ring(1272, 456, 122, 113, 4, 'ln ln-pen', '', 26)], 'data-a="draw" data-ms="600"'),
         G([ring(1318, 578, 84, 114, 4, 'ln ln-pen', '', 40)], 'data-a="draw" data-ms="600"'),
-        G([T(900, 790, 't-huge', '40', 'font-size="84"'), arrowPen('M1000 762 L1100 762'), T(1120, 790, 't-huge t-pen', '63', 'font-size="84"'), note(1230, 782, 'she tries it', 38)], 'data-a="ink"'),
+        G([T(900, 790, 't-huge', '40', 'font-size="84"'), arrowPen('M1000 762 L1100 762'), T(1120, 790, 't-huge t-pen', '63', 'font-size="84"'), note(1230, 782, 'she tries it', 38), G([`<rect x="1180" y="92" width="310" height="40" rx="20" class="fill-pen" opacity=".9"/>`, T(1335, 119, 't-sans-b', 'on your phone: Try it yourself', 'font-size="18" text-anchor="middle" style="fill:#fbf8f1"')])], 'data-a="ink"'),
       ]),
     ]);
   } };
@@ -848,7 +849,7 @@
       ]),
       F(2, [
         low(app, 330, Y(app.mid), 'start'), low(web, 1270, Y(web.mid), 'end'),
-        note(800, 800, 'build something people can hold', 38, 't-hand t-pen', 'text-anchor="middle"'),
+        note(800, 800, 'for a startup: something people can hold, not an app', 36, 't-hand t-pen', 'text-anchor="middle"'),
       ]),
     ]);
   } };
@@ -865,6 +866,7 @@
       TI(112, 700, 't-serif', 'Each row holds the same information Lea typed into her check-up:', 'font-size="30"'),
       TI(112, 744, 't-it t-soft', 'what the team makes, money and timing, preparation, track record.', 'font-size="30"'),
       note(112, 806, 'an example cohort of 6 teams is built in', 30, 't-hand t-soft'),
+      G([`<rect x="1130" y="600" width="360" height="44" rx="22" class="fill-pen" opacity=".9"/>`, T(1310, 630, 't-sans-b', 'on your phone: Coach view', 'font-size="20" text-anchor="middle" style="fill:#fbf8f1"')], 'data-a="pop" data-from="1.2"'),
     ]));
   } };
 

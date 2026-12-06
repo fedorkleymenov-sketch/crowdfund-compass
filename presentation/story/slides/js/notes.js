@@ -30,9 +30,9 @@ window.TALK = {
     {
      "sp": "A",
      "cue": "Title, compass, mountains",
-     "beat": 0.7,
-     "keys": "Group 11 · Nico, Fedor, Alex",
-     "say": "Hi everyone, we're Group 11: Nico, Fedor and me, Alex. This is Crowdfund Compass."
+     "beat": 2.5,
+     "keys": "Group 11 · Nico, Fedor, Alex · «scan the code, follow on your phone» · wait 3 s",
+     "say": "Hi everyone, we're Group 11: Nico, Fedor and me, Alex. This is Crowdfund Compass. Scan the code and follow along on your phone: the app is live."
     }
    ],
    "source": "—",
@@ -178,8 +178,8 @@ window.TALK = {
      "sp": "A",
      "cue": "The form, four blocks",
      "beat": 0.7,
-     "keys": "instead of guessing: the Check-up · 4 blocks: product · money + timing · preparation · track record · 2 minutes",
-     "say": "Instead of guessing, Lea opens Crowdfund Compass and enters her plan, in two minutes."
+     "keys": "instead of guessing: the Check-up · 4 blocks · 2 minutes · «on your phone: Check my campaign → Lea's plan»",
+     "say": "Instead of guessing, Lea opens Crowdfund Compass and enters her plan. On your phone, Check my campaign shows it."
     }
    ],
    "source": "App screenshot, Check-up form with the example.",
@@ -243,7 +243,7 @@ window.TALK = {
      "sp": "A",
      "cue": "She tries it: 40 → 63",
      "beat": 1.5,
-     "keys": "she tries it: 40 → 63",
+     "keys": "she tries it: 40 → 63 · «try it on your phone»",
      "say": "She switches it on: 40 to 63."
     }
    ],
@@ -305,8 +305,8 @@ window.TALK = {
      "sp": "A",
      "cue": "The valley: app 22, website · handover",
      "beat": 0.5,
-     "keys": "bottom: app 22%, website last · build something people can hold · «Nico?»",
-     "say": "At the bottom: an app, 22, and a website. Build something people can hold. And Lea's coach? Nico."
+     "keys": "bottom: app 22%, website last · for a startup: something people can hold · «Nico»",
+     "say": "At the bottom: an app, 22, and a website. So for a startup: build something people can hold, not an app. And Lea's coach? Nico."
     }
    ],
    "source": "best.js (reference plan: first campaign, $10,000, 21 days, 60 days of preparation, video, pre-launch page); robust in 12 variants.",
@@ -339,8 +339,8 @@ window.TALK = {
      "sp": "N",
      "cue": "Upload + slider",
      "beat": 0.7,
-     "keys": "Coach view: upload one row per team (CSV template, same inputs as Lea) · slider: how many can I coach?",
-     "say": "In the Coach view, she uploads one row per team, the same inputs Lea typed in, and sets how many teams she can coach."
+     "keys": "Coach view: one row per team (CSV template) · slider: how many can I coach? · «on your phone: Coach view»",
+     "say": "In the Coach view, she uploads one row per team, the same inputs as Lea, and sets how many she can coach. On your phone: Coach view."
     }
    ],
    "source": "App screenshot, Coach view (example cohort of six teams built in).",
@@ -411,8 +411,8 @@ window.TALK = {
      "sp": "N",
      "cue": "Compass 29 · handover",
      "beat": 0.5,
-     "keys": "ours: 29 of 30 · 2 more teams, same hours · «Fedor, how did we build it?»",
-     "say": "Ours: 29 of 30. Two more teams, same hours. Fedor?"
+     "keys": "ours: 29 of 30 · same 30 slots: 2 more teams that really missed their goal · «Fedor?»",
+     "say": "Ours: 29 of 30. With the same 30 slots, two more teams that really missed their goal. Fedor?"
     }
    ],
    "source": "docs/results.md (stage8_simple_rules.py): per 100, 30 slots: random 16.8, category rule 25, scorecard 27, model 29; held on Jan–Jun 2026.",

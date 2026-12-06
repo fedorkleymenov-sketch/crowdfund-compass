@@ -1,7 +1,7 @@
 # Crowdfund Compass · Lea's story (the talk, 9 December 2026)
 
-Group 11 · Alex (slides 1–13, the story) · Nico (14–16, the coach) · Fedor (17–22, how we built it, feasibility, Q&A).
-22 slides + 3 backups, planned 7:11 (limit 8:00). Same engine and look as our Tianxia talk (paper, ink, seal), with Swiss-alpine marks.
+Group 11 · Alex (slides 1–13, the founder) · Nico (14–17, the Coach view) · Fedor (18–24, how we built the app, Q&A).
+24 slides + 1 backup, planned about 7:05 (limit 8:00). Same engine and look as our Tianxia talk (paper, ink, seal), with Swiss-alpine marks.
 
 ## Start
 ```

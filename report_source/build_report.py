@@ -63,7 +63,7 @@ tb([['Phase','What was done','Output'],
 ['3. Models','Time-based split; baselines; decision tree, logistic regression, random forest, XGBoost with grid search; comparison with a more advanced method; leak and robustness checks','modeling.py, notebook 03, results.md'],
 ['4. Explanation and advice','Calibration, correction to official rates, chance range, SHAP, area scores, one-change-at-a-time fixes, verdict rule','advice.py, notebook 04, explanation_and_verdict.md'],
 ['5. App','Streamlit app with 7 pages, deployed from GitHub to Streamlit Community Cloud; two redesigns without changing any number; on 3.12, after the second feedback session ("less technical, a useful tool"), a simpler version with 4 pages (section 10.7)','app/ folder, live app'],
-['6. Presentation','First a 15-minute voice-over deck (dropped by the course on 3.12). Final: an 8-minute live talk as an interactive web deck (step animations, a founder slide whose switches score the example plan, presenter view with talking points and timer), exported to PDF and PPTX; Q&amp;A sheet','presentation/talk/, Group11_slides.pdf']],[28,92,50])
+['6. Presentation','First a 15-minute voice-over deck (dropped by the course on 3.12), then an 11-slide talk (6.12 morning). Final: an 8-minute live talk in three parts (the founder, following the app\'s example campaign; the coach view; how we built the app), as an interactive web deck with real app screens, a QR code so the audience follows the live app, and a presenter view with keywords and timer; exported to PDF and PPTX; Q&amp;A sheet','presentation/story/, Group11_slides.pdf']],[28,92,50])
 
 h1('3. The data')
 h2('3.1 Source and merge')

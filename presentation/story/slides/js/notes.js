@@ -443,28 +443,28 @@ window.TALK = {
    "caveat": "Details (inputs, calibration, range, other models) are for the Q&A."
   },
   {
-   "id": "feasible",
-   "title": "Does it run?",
-   "section": "Part 3 · Technical feasibility",
+   "id": "models",
+   "title": "Which model?",
+   "section": "Part 3 · How we built it",
    "theme": "paper",
    "steps": [
     {
      "sp": "F",
-     "cue": "Notebooks → 4 files → GitHub → Streamlit Cloud",
+     "cue": "Five on the same test: tree 0.82 · LR, RF, XGBoost ≈ 0.86",
      "beat": 0.7,
-     "keys": "it runs · notebooks → 4 small files, 5 MB → GitHub → Streamlit Cloud, free",
-     "say": "It already runs: the notebooks write four small files, five megabytes. GitHub holds the code, Streamlit Community Cloud runs it for free."
+     "keys": "why XGBoost? · class models, same test · tree 0.82 · LR, RF, XGBoost ≈ 0.86 → the inputs made the difference",
+     "say": "Why XGBoost? We let the models from class compete on the same test. The decision tree reaches 0.82; logistic regression, random forest and XGBoost all about 0.86. So the algorithm hardly matters: our inputs made the difference."
     },
     {
      "sp": "F",
-     "cue": "Live scoring · same code · tests",
+     "cue": "Why XGBoost · every model has a job",
      "beat": 0.7,
-     "keys": "model loaded once, every click scored live · same feature code as training · tests before each update · «details → Q&A»",
-     "say": "The model is cached, every click is scored live with the training code, and tests check every number before each update. The technical details, we are happy to take in the questions."
+     "keys": "kept XGBoost: one rule, a higher goal never raises the chance · jobs: LR = cross-check · small tree = «why» path · text mining = title + blurb",
+     "say": "We kept XGBoost because it takes one rule: a higher goal never raises the chance. And every model has a job: logistic regression is our cross-check, a small tree gives the why-path in the app, and text mining scores the title and blurb."
     }
    ],
-   "source": "app/requirements.txt (pinned), app/models (4 files), preprocess.py, analysis/tests.",
-   "caveat": "Python 3.13."
+   "source": "docs/results.md, section 2 (AUC within category, test 2025): category rule 0.500, decision tree 0.823, logistic regression 0.857, random forest 0.858, XGBoost 0.859.",
+   "caveat": "The goal rule (monotone constraint) is beyond class. LightGBM (beyond class) 0.866: for the Q&A."
   },
   {
    "id": "close",
@@ -483,8 +483,8 @@ window.TALK = {
      "sp": "F",
      "cue": "Lea doesn't need luck · QR",
      "beat": 2,
-     "keys": "founders: what to fix · coaches: who first · «Lea doesn't need luck. She needs a compass.» · thank you",
-     "say": "Founders learn what to fix, coaches who needs help first. Lea doesn't need luck. She needs a compass. Thank you."
+     "keys": "founders: what to fix · coaches: who first · «it's live: scan the code» · «Lea doesn't need luck. She needs a compass.» · thank you",
+     "say": "Founders learn what to fix, coaches who needs help first. And it's live: scan the code. Lea doesn't need luck. She needs a compass. Thank you."
     }
    ],
    "source": "docs/results.md, AUC within category by main category, 2025.",

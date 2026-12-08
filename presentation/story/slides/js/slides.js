@@ -609,6 +609,36 @@
     ]);
   } };
 
+
+  // ------------------------------------------------------------------ 20 models: which model? (replaces "It already runs")
+  const models = { build(svg) {
+    // AUC within category, test 2025 (docs/results.md, section 2)
+    const rows = [['category rule · baseline', 0.500, 'soft'], ['decision tree', 0.823, 'ink'], ['logistic regression', 0.857, 'ink'], ['random forest', 0.858, 'ink'], ['XGBoost · ours', 0.859, 'pen']];
+    const x0 = 480, W = 440, X = (v) => x0 + (v - 0.5) / 0.4 * W, y0 = 352, dy = 70;
+    const jobs = [['XGBoost', 'the chance in the app'], ['logistic regression', 'the cross-check: same result'], ['decision tree, 3 questions', 'the “why” path in the app'], ['text mining (TF-IDF)', 'the score of title and blurb']];
+    put(svg, [
+      F(0, [
+        kick('PART 3 · HOW WE BUILT IT · WHICH MODEL?'),
+        head('We let the class models compete.', 52),
+        TI(110, 282, 't-mute', 'a funded vs a failed campaign of the same kind: how often ranked right (AUC) · test 2025', 'font-size="21"'),
+        P(`M${x0} ${y0 - 40} L${x0} ${y0 + 4 * dy + 30}`, 'ln ln-1 ln-soft', 'stroke-dasharray="4 6"'),
+        T(x0, y0 + 4 * dy + 62, 't-mute', '0.5 = coin flip', 'font-size="19" text-anchor="middle"'),
+        ...rows.map(([l, v, c], i) => G([
+          T(110, y0 + i * dy + 9, c === 'pen' ? 't-title t-pen' : c === 'soft' ? 't-serif t-soft' : 't-serif', l, `font-size="${c === 'pen' ? 30 : 28}"`),
+          v > 0.5 ? `<rect x="${x0}" y="${y0 + i * dy - 17}" width="${X(v) - x0}" height="34" rx="4" class="${c === 'pen' ? 'fill-pen' : 'fill-ink'}" opacity="${c === 'pen' ? 0.88 : 0.42 + i * 0.06}"/>` : dot(x0, y0 + i * dy, 9, 'fill-soft'),
+          T(X(v) + 14, y0 + i * dy + 10, c === 'pen' ? 't-title t-pen' : 't-title', v.toFixed(v === 0.5 ? 2 : 3), `font-size="${c === 'pen' ? 32 : 28}"`)], 'data-a="grow" data-gap="150"')),
+        ring(X(0.858) + 34, y0 + 3 * dy, 128, 231, 3, 'ln ln-pen', 'opacity=".55"', 104),
+        note(110, 772, 'top three within 0.002: the algorithm hardly matters, our inputs did', 32),
+      ]),
+      F(1, [
+        G([card(1060, 196, 430, 200, 233), T(1086, 238, 't-kicker', 'WHY XGBOOST ANYWAY', 'font-size="17"'), T(1086, 284, 't-title', 'it takes one rule:', 'font-size="32"'),
+          T(1086, 324, 't-title t-pen', 'a higher goal never', 'font-size="32"'), T(1086, 362, 't-title t-pen', 'raises the chance', 'font-size="32"'), T(1464, 382, 't-mute', 'beyond class', 'font-size="17" text-anchor="end"')], 'data-a="rise" data-dy="30"'),
+        TI(1060, 460, 't-kicker', 'EVERY MODEL HAS A JOB', 'font-size="17"'),
+        ...jobs.map(([a, b], i) => G([tick(1062, 508 + i * 72, 0.55), T(1100, 500 + i * 72, 't-title', a, 'font-size="27"'), T(1100, 530 + i * 72, 't-mute', b, 'font-size="21"')], 'data-a="rise" data-dy="16" data-gap="160"')),
+      ]),
+    ]);
+  } };
+
   // ------------------------------------------------------------------ 22 close: where it fails, limits, the line
   const close = { build(svg) {
     const q = window.QR, s = 7.2, qx = 1236, qy = 520;
@@ -960,5 +990,5 @@
   } };
 
   window.PAGES = { title, twousers, lea, leaplan, allornothing, odds, advice, checkup, verdict: verdictPage, why, bestmove, trail: trail2, podium: podium2,
-    coach, coachupload, coachmap, coachlist, coachresult, data, features, model: model2, test, hypothesis, feasible, close, b_best, b_models, b_calib };
+    coach, coachupload, coachmap, coachlist, coachresult, data, features, model: model2, test, hypothesis, feasible, models, close, b_best, b_models, b_calib };
 })();

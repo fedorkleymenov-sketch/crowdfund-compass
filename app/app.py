@@ -751,56 +751,14 @@ if page == "How it works":
                 f"<div class='cc-keep'><div>{ui.icon('pattern', 18)} <b>Patterns, not causes.</b> It shows what funded campaigns did, not what makes them succeed.</div>"
                 f"<div>{ui.icon('range', 18)} <b>The ranking is solid, the % is rough.</b> That is why you see a range.</div>"
                 f"<div>{ui.icon('hidden', 18)} <b>Many failed campaigns are hidden.</b> Our data misses about half of them.</div></div>", unsafe_allow_html=True)
-    # 5. Everything else, folded: for profs and the curious
-    st.markdown("<div style='height:1rem'></div>", unsafe_allow_html=True)
-    with st.expander("For the curious: test results, calibration, limits and methods", icon=":material/science:"):
-        st.markdown(f"""<div class='cc-proof'>
-<div><div class='n'>{T['auc_within_category_2025']:.2f}</div><div class='t'><b>AUC within category</b>, 2025 test ({T['auc_within_category_2026h1']:.2f} on Jan–Jun 2026). Above 0.85 = high on the course's scale.</div></div>
-<div><div class='n'>{T['accuracy_2025'] * 100:.0f}%</div><div class='t'><b>Accuracy</b> on 2025, against 71% for always saying "funded".</div></div>
-<div><div class='n'>51.1% / 44.5%</div><div class='t'><b>Failures reached</b> with 30% capacity: model vs best category rule (one-page scorecard 47.6%). Re-weighted 2025 test.</div></div>
-<div><div class='n'>85% / 47%</div><div class='t'><b>Coverage</b> of funded / unsuccessful Kickstarter campaigns in our data.</div></div></div>""",
-                    unsafe_allow_html=True)
-        a, b = st.columns(2, gap="large")
-        with a:
-            cal = pd.concat([pd.DataFrame(META["calibration"]["before"], columns=["x", "y"]).assign(s="before correction"),
-                             pd.DataFrame(META["calibration"]["after"], columns=["x", "y"]).assign(s="after correction")])
-            diag = alt.Chart(pd.DataFrame({"x": [0, 100], "y": [0, 100]})).mark_line(color="#B6C0CC", strokeDash=[4, 3]).encode(x="x:Q", y="y:Q")
-            lines = alt.Chart(cal).mark_line(point=True, strokeWidth=2.5).encode(
-                x=alt.X("x:Q", title="Predicted chance (%)", scale=alt.Scale(domain=[0, 100])), y=alt.Y("y:Q", title="Actually funded (%)", scale=alt.Scale(domain=[0, 100])),
-                color=alt.Color("s:N", scale=alt.Scale(domain=["after correction", "before correction"], range=[ui.TEAL, "#B6C0CC"]), legend=alt.Legend(title=None, orient="top-left")),
-                tooltip=[alt.Tooltip("s:N", title=" "), alt.Tooltip("x:Q", title="Predicted (%)", format=".0f"), alt.Tooltip("y:Q", title="Funded (%)", format=".0f")])
-            st.markdown("<span class='cc-eyebrow'>When we say 70%, is it 70%?</span>", unsafe_allow_html=True)
-            st.altair_chart((diag + lines).properties(height=260), width='stretch')
-            st.caption("After correction, within 5 points of what happened in 2025, in our data (dashed line = perfect).")
-        with b:
-            st.markdown(f"**The range.** {RANGE_LABELS}\n\n"
-                        f"**The verdict rule.** Rethink: lower end of the range below {META['verdict']['reference_cut'] * 100:.1f}%. "
-                        f"Adjust: one change adds at least {META['verdict']['adjust_gain']:.0f} points to the estimate. Launch: otherwise.\n\n"
-                        f"**Coaching slots** go to the riskiest teams by rank, up to the coach's capacity (default {META['verdict']['default_capacity'] * 100:.0f}%). "
-                        f"They never change a verdict. {COACH_TEST}")
-        st.markdown("**Limits**\n"
-                    "- We hold about 85% of all funded campaigns but about 47% of the unsuccessful ones (failed, cancelled or suspended). The model compares funded with failed campaigns; cancelled ones are left out.\n"
-                    "- The estimate (middle of the range) was checked on one public figure: 80% official for tabletop games in 2024, 78% here.\n"
-                    f"- {FOUNDER_CONTROL}: product type and track record explain 57% of the model's explanation; goal, timing, presentation and pitch 43%.\n"
-                    "- We measured who gets flagged, not how much coaching helps.\n"
-                    "- Funding is a market test, not proof that the company will survive.\n"
-                    "- Data up to November 2026; the model should be retrained as Kickstarter changes.")
-        st.markdown("""**Methods: from class and beyond**
-
-| Step | Method | Where it comes from |
-|---|---|---|
-| Prediction | XGBoost (gradient boosting), compared with a decision tree and a random forest | BADS: Trees, Forests and Ensembles |
-| Comparison model | Logistic regression | DSF (Data Science Fundamentals) |
-| Tuning and testing | Grid search with cross-validation, confusion matrix, precision, recall, ROC-AUC | BADS (and DSF) |
-| Testing on the future | Time-ordered split, walk-forward test, only inputs known before launch | BADS: VibeCoding ML; DSF: time-series cross-validation |
-| Explanation path | Decision tree, depth 3, shown as a path | BADS |
-| Product-type score | TF-IDF of title and blurb + logistic regression, fed into the main model | Beyond class |
-| Goal rule | The model may only learn that a higher goal lowers the chance | Beyond class |
-| Chance range | Calibration (Platt scaling) and adjustment to official rates | Beyond class |
-| Area bars and "why" | SHAP values | Beyond class |
-| What to change / what if | Score the same plan with one setting changed | Beyond class (uses the model like any prediction) |
-| Similar campaigns | Nearest neighbours | Beyond class |
-| The app | Streamlit, saved model, caching, upload and download, deployed from GitHub | BADS: Building Data Products |
-""")
-        st.caption("AI use: code and analysis were developed with Claude (Anthropic) in November–December 2026 and reviewed by the team. "
-                   "Official rates: Kickstarter stats page, last updated 1 January 2026. Data: Web Robots (webrobots.io/kickstarter-datasets).")
+    # 5. The numbers behind it: shown directly, one plain sentence each
+    st.markdown("<div class='cc-h' style='margin-top:1.3rem'>The numbers behind it</div>"
+                "<span class='cc-note'>Measured on real campaigns the model had never seen.</span>", unsafe_allow_html=True)
+    st.markdown(f"""<div class='cc-proof cc-fade'>
+<div><div class='n'>{T['auc_within_category_2025']:.2f}</div><div class='t'><b>Ranking quality</b> on 2025 campaigns ({T['auc_within_category_2026h1']:.2f} on Jan–Jun 2026). 0.5 is a coin flip, 1 is perfect; above 0.85 is high on the course's scale.</div></div>
+<div><div class='n'>{T['accuracy_2025'] * 100:.0f}%</div><div class='t'><b>Right calls</b> (funded or not) on 2025, against 71% for always saying "funded".</div></div>
+<div><div class='n'>51.1% / 44.5%</div><div class='t'><b>Failures a coach reaches</b> with slots for 30 of 100 teams: with the model vs. the best category rule (a one-page scorecard: 47.6%). 2025 test, re-weighted to Kickstarter's official mix.</div></div>
+<div><div class='n'>85% / 47%</div><div class='t'><b>What our data holds</b> of Kickstarter's funded / unsuccessful campaigns. That is why you see a range, not one number.</div></div></div>""",
+                unsafe_allow_html=True)
+    st.caption("AI use: code and analysis were developed with Claude (Anthropic) in November–December 2026 and reviewed by the team. "
+               "Official rates: Kickstarter stats page, last updated 1 January 2026. Data: Web Robots (webrobots.io/kickstarter-datasets).")

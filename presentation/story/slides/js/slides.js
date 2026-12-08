@@ -118,7 +118,7 @@
       TI(100, 535, 't-huge', 'Compass', 'font-size="150"'),
       T(108, 610, 't-it', 'Know before you launch.', 'font-size="54" data-a="ink"'),
       stroke(110, 636, 640, 630, 5, 7, 'ln ln-pen', 'data-ms="800"'),
-      TI(112, 712, 't-soft', 'Alex Arcauz  ·  Fedor Kleymenov  ·  Nico Braun', 'font-size="28"'),
+      TI(112, 712, 't-soft', 'Alexandre Arcauz  ·  Fedor Kleymenov  ·  Nico Braun', 'font-size="28"'),
       TI(112, 752, 't-mute', 'University of St. Gallen  ·  Business Analytics & Data Science  ·  9 December 2026', 'font-size="21"'),
       seal(700, 468, 66, -5),
     ]));
@@ -654,7 +654,7 @@
         P(`M${X(0.745)} 240 L${X(0.905)} 240`, 'ln ln-2'),
         G(auc.map(([n, a]) => dot(X(a), 240, 9, a < 0.8 ? 'fill-pen' : a > 0.875 ? 'fill-jade' : 'fill-ink', 'opacity=".85" data-gap="30"')), 'data-a="stagger"'),
         G([T(X(0.901), 206, 't-title t-jade', 'sharpest: comics 0.90', 'font-size="30" text-anchor="end"'), T(X(0.752), 290, 't-title t-pen', 'weakest: theatre 0.75, film 0.76', 'font-size="30"')], 'data-a="ink"'),
-        note(1490, 300, '→ top ideas: a direction, not a promise', 32, 't-hand t-pen', 'text-anchor="end"'),
+        note(1490, 300, '→ a range, not a promise', 32, 't-hand t-pen', 'text-anchor="end"'),
         ...limits.map(([a, b], i) => G([card(110 + i * 470, 340, 440, 120, 221 + i), T(140 + i * 470, 392, 't-title', a, 'font-size="38"'), T(140 + i * 470, 436, 't-it t-soft', b, 'font-size="30"')], 'data-a="rise" data-dy="30" data-gap="200"')),
       ]),
       F(1, [
@@ -742,7 +742,7 @@
         note(800, 672, 'both: weeks before launch', 40, 't-hand t-pen', 'text-anchor="middle"'),
       ]),
       F(1, [
-        sign(110, 706, 340, '1 · the founder', 'Alex', 'data-a="ink"'),
+        sign(110, 706, 340, '1 · the founder', 'Alexandre', 'data-a="ink"'),
         sign(600, 706, 340, '2 · the coach', 'Nico', 'data-a="ink"'),
         sign(1090, 706, 340, '3 · how we built it', 'Fedor', 'data-a="ink"'),
       ]),

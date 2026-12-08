@@ -1,12 +1,12 @@
 // The talk «Crowdfund Compass · Lea's story». One entry per page, one step per press of →.
-// sp: A = Alex (the story), N = Nico (the coach), F = Fedor (how we built it, feasibility; leads the Q&A).
+// sp: A = Alexandre (the story), N = Nico (the coach), F = Fedor (how we built it, feasibility; leads the Q&A).
 // say = what to say (learn it, then say it in your own words); keys = the keywords shown big in the presenter view.
 // beat = seconds of silence/clicks planned after the words. Every number: tools/best_idea.py (best.js),
 // ../talk/tools/compute.py (data.js) or docs/results.md; see SOURCES.md.
 window.TALK = {
  "title": "Crowdfund Compass",
  "header": "CROWDFUND COMPASS  ·  BUSINESS ANALYTICS & DATA SCIENCE  ·  HSG",
- "footer": "Group 11 · Alex Arcauz · Fedor Kleymenov · Nico Braun · 9 December 2026",
+ "footer": "Group 11 · Alexandre Arcauz · Fedor Kleymenov · Nico Braun · 9 December 2026",
  "date": "9 December 2026",
  "target": 450,
  "limit": 480,
@@ -16,7 +16,7 @@ window.TALK = {
   "F": 128
  },
  "speakers": {
-  "A": "Alex",
+  "A": "Alexandre",
   "N": "Nico",
   "F": "Fedor"
  },
@@ -31,8 +31,8 @@ window.TALK = {
      "sp": "A",
      "cue": "Title, compass, mountains",
      "beat": 2.5,
-     "keys": "Group 11 · Nico, Fedor, Alex · «scan the code, follow on your phone» · wait 3 s",
-     "say": "Hi everyone, we're Group 11: Nico, Fedor and me, Alex. This is Crowdfund Compass. Scan the code and follow along on your phone: the app is live."
+     "keys": "Group 11 · Nico, Fedor, Alexandre · «scan the code, follow on your phone» · wait 3 s",
+     "say": "Hi everyone, we're Group 11: Nico, Fedor and me, Alexandre. This is Crowdfund Compass. Scan the code and follow along on your phone: the app is live."
     }
    ],
    "source": "—",
@@ -272,45 +272,14 @@ window.TALK = {
     },
     {
      "sp": "A",
-     "cue": "21 days 72 · 90 days 74",
+     "cue": "21 days 72 · 90 days 74 · handover Nico",
      "beat": 1.5,
-     "keys": "3. 21 days: 72 · 4. prepare 90 days: 74 · same game: 40 → 74 (model estimate)",
-     "say": "21 days instead of 30: 72. Three months to prepare: 74. Same game: 40 to 74 in the model's estimate."
+     "keys": "3. 21 days: 72 · 4. prepare 90 days: 74 · same game: 40 → 74 (model estimate) · «And Lea's coach? Nico.»",
+     "say": "21 days instead of 30: 72. Three months to prepare: 74. Same game: 40 to 74 in the model's estimate. And Lea's coach? Nico."
     }
    ],
    "source": "data.js alpine.stack (middle estimates 40.4 → 62.6 → 69.0 → 72.5 → 73.7).",
    "caveat": "Patterns, not promises."
-  },
-  {
-   "id": "podium",
-   "title": "Is a board game a good idea?",
-   "section": "Part 1 · The founder",
-   "theme": "paper",
-   "steps": [
-    {
-     "sp": "A",
-     "cue": "Same plan, 75 kinds: the summit",
-     "beat": 0.7,
-     "keys": "last doubt: is a board game a good idea? · same plan, 75 kinds · top: music + film · #1 folk album 86%",
-     "say": "One last doubt: is a board game a good idea? We gave 75 kinds of projects the same good plan. At the top: music and film. Number one, a folk album: 86 percent."
-    },
-    {
-     "sp": "A",
-     "cue": "Board game #12 · hardware #7",
-     "beat": 0.7,
-     "keys": "board game #12 of 75 → Lea's choice holds · highest product type: hardware, #7, 83%",
-     "say": "Board games: 12th of 75, so Lea keeps her game. The highest product type: hardware, 7th, 83."
-    },
-    {
-     "sp": "A",
-     "cue": "The valley: app 22, website · handover",
-     "beat": 0.5,
-     "keys": "bottom: app 22%, website last · under the same plan: hardware far above apps · «Nico»",
-     "say": "At the bottom: an app, 22, and a website. So under the same plan, hardware did far better than apps. And Lea's coach? Nico."
-    }
-   ],
-   "source": "best.js (reference plan: first campaign, $10,000, 21 days, 60 days of preparation, video, pre-launch page); robust in 12 variants.",
-   "caveat": "Film and music are where the model is least sharp (slide 21): a direction, not a promise."
   },
   {
    "id": "coach",
@@ -402,17 +371,17 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "First plan → 24 snapshots → 489,000",
+     "cue": "Kaggle to 2017 → our own data: 489,000",
      "beat": 0.7,
-     "keys": "first plan: Kaggle, 5 inputs, to 2017 → 24 snapshots · 489,000 campaigns to 2026",
-     "say": "Our first plan used the old Kaggle file: five inputs, to 2017. We merged 24 snapshots instead: 489,000 campaigns, up to 2026."
+     "keys": "proposal: old Kaggle file, 5 inputs, ends 2017 → we built our own: 24 public snapshots · 489,000 campaigns to 2026",
+     "say": "Our proposal started from the old Kaggle file: five inputs, ending in 2017. So we built our own data: 24 public snapshots, 489,000 campaigns, up to 2026."
     },
     {
      "sp": "F",
      "cue": "The trap: 85% vs 47%",
      "beat": 0.7,
-     "keys": "trap: failures vanish · we keep 85% of funded, 47% of unsuccessful · → within category + a range",
-     "say": "The trap: unsuccessful campaigns vanish from public lists. We keep 85 percent of the funded, only 47 percent of the unsuccessful. So we compare within categories and show a range."
+     "keys": "trap: failed campaigns vanish · we see 85% of funded, only 47% of unsuccessful → compare inside categories + show a range",
+     "say": "One trap: failed campaigns quietly vanish from public lists. We see 85 percent of the funded ones, only 47 percent of the unsuccessful. So we compare inside categories, and show a range."
     }
    ],
    "source": "README (488,967 campaigns); docs/semantic_layer.md (85% / 47%).",
@@ -426,17 +395,17 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "XGBoost · 32 inputs · train 2023–24 · test 2025 · again 2026",
+     "cue": "XGBoost · 32 inputs · learns 2023–24 → predicts 2025",
      "beat": 0.7,
-     "keys": "XGBoost from class · 32 inputs, all known before launch · train 2023–24 (43,904) · test 2025 · re-test 2026",
-     "say": "The model is XGBoost, from class, on 32 inputs a founder knows before launch. We trained it on 2023 and 2024, about 44,000 campaigns, tested it on 2025, and re-tested it on 2026."
+     "keys": "XGBoost from class · 32 inputs a founder knows before launch · learns 2023–24 (about 44,000) · must predict 2025, never seen",
+     "say": "The model: XGBoost, from class, on 32 inputs a founder knows before launch. It learns from 2023 and 2024, about 44,000 campaigns, and must predict 2025, a year it never saw."
     },
     {
      "sp": "F",
-     "cue": "AUC 0.50 · 0.75 · 0.86",
+     "cue": "86 / 100 · coin 50 · Kaggle 75 · hypothesis",
      "beat": 0.7,
-     "keys": "funded vs failed, same kind: right 86 / 100 (87 on 2026) · coin 50 · classic Kaggle inputs 75 · hypothesis: goal matters, product + track record more",
-     "say": "A funded and a failed campaign of the same kind: ranked right 86 times out of 100, 87 on 2026. A coin flip: 50. The classic Kaggle inputs: 75. And our hypothesis? The goal matters, but the product and the track record matter even more."
+     "keys": "funded vs failed, same kind: right 86 / 100 (87 on 2026) · coin flip 50 · classic Kaggle inputs 75 · hypothesis: goal matters, product + track record more",
+     "say": "One funded, one failed campaign of the same kind: it picks the right one 86 times out of 100, 87 on 2026. A coin flip: 50. The classic Kaggle inputs: 75. Our hypothesis? The goal matters, but product and track record matter more."
     }
    ],
    "source": "data.js test; docs/results.md (XGBoost, 32 inputs, 43,904 training campaigns).",
@@ -450,17 +419,17 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "Five on the same test: tree 0.82 · LR, RF, XGBoost ≈ 0.86",
+     "cue": "Same test: tree 0.82 · LR, RF, XGBoost ≈ 0.86",
      "beat": 0.7,
-     "keys": "why XGBoost? · class models, same test · tree 0.82 · LR, RF, XGBoost ≈ 0.86 → the inputs made the difference",
-     "say": "Why XGBoost? We let the models from class compete on the same test. The decision tree reaches 0.82; logistic regression, random forest and XGBoost all about 0.86. So the algorithm hardly matters: our inputs made the difference."
+     "keys": "why XGBoost? all class models, same test · tree 0.82 · LR, RF, XGBoost ≈ 0.86 → the algorithm barely matters, the inputs do",
+     "say": "Why XGBoost? All class models, same test. Decision tree: 0.82. Logistic regression, random forest and XGBoost: all about 0.86. The algorithm barely matters; our inputs do."
     },
     {
      "sp": "F",
-     "cue": "Why XGBoost · every model has a job",
+     "cue": "One rule · every model has a job",
      "beat": 0.7,
-     "keys": "kept XGBoost: one rule, raising the goal alone never raises the estimate · jobs: LR = cross-check · small tree = «why» path · text mining = title + blurb",
-     "say": "We kept XGBoost because it takes one rule: raising the goal alone, with the rest of the plan fixed, never raises the estimate. And every model has a job: logistic regression is our cross-check, a small tree gives the why-path in the app, and text mining scores the title and blurb."
+     "keys": "kept XGBoost for one rule: raising the goal alone never raises the estimate → never «ask for more» · jobs: cross-check · why-path · text score",
+     "say": "We kept XGBoost for one rule: raising the goal alone never raises the estimate, so the app never says 'ask for more'. Each model has a job: a cross-check, the why-path, the text score."
     }
    ],
    "source": "docs/results.md, section 2 (AUC within category, test 2025): category rule 0.500, decision tree 0.823, logistic regression 0.857, random forest 0.858, XGBoost 0.859.",
@@ -474,21 +443,21 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "Where it works, where it fails · limits",
+     "cue": "Where it fails · patterns, not causes",
      "beat": 0.7,
-     "keys": "sharpest: comics 0.90 · weakest: theatre 0.75, film 0.76 → top ideas = a direction · patterns, not causes · % rough → range",
-     "say": "Where it fails: sharpest for comics, 0.90, weakest for theatre and film, about 0.75. So our top ideas are a direction, not a promise, and patterns, not causes."
+     "keys": "sharpest: comics 0.90 · weakest: theatre and film, about 0.75 · patterns, not causes → a range, not a promise",
+     "say": "Where does it fail? Sharpest for comics, 0.90, weakest for theatre and film, about 0.75. And it shows patterns, not causes: a range, not a promise."
     },
     {
      "sp": "F",
-     "cue": "Lea doesn't need luck · QR",
+     "cue": "Live · scan · Lea needs a compass",
      "beat": 2,
-     "keys": "founders: what to fix · coaches: who first · «runs on Streamlit Cloud: loads the trained model, scores your plan live · scan the code» · «Lea doesn't need luck. She needs a compass.» · thank you",
-     "say": "Founders learn what to fix, coaches who needs help first. The app runs on Streamlit Community Cloud: it loads the trained model and scores your plan every time you change it. Scan the code. Lea doesn't need luck. She needs a compass. Thank you."
+     "keys": "runs live on Streamlit Cloud · re-scores your plan at every change · «scan the code» · founders: what to fix · coaches: who first · «Lea doesn't need luck. She needs a compass.» · thank you",
+     "say": "It runs live on Streamlit Cloud, re-scoring your plan at every change: scan the code. Founders learn what to fix, coaches who needs them first. Lea doesn't need luck. She needs a compass. Thank you."
     }
    ],
    "source": "docs/results.md, AUC within category by main category, 2025.",
-   "caveat": "Stay on this slide for the discussion."
+   "caveat": "Details (inputs, calibration, the range, the other models) are for the Q&A."
   }
  ]
 };

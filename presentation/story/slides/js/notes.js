@@ -371,17 +371,17 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "Kaggle to 2017 → our own data: 489,000",
+     "cue": "Kaggle stops in 2017 → our own: 489,000",
      "beat": 0.7,
-     "keys": "proposal: old Kaggle file, 5 inputs, ends 2017 → we built our own: 24 public snapshots · 489,000 campaigns to 2026",
-     "say": "Our proposal started from the old Kaggle file: five inputs, ending in 2017. So we built our own data: 24 public snapshots, 489,000 campaigns, up to 2026."
+     "keys": "proposal: the Kaggle file everyone uses · stops in 2017 → we built our own · 24 snapshots · 489,000 campaigns",
+     "say": "Our proposal used the Kaggle dataset everyone uses, but it stops in 2017. So we built our own: 24 public snapshots, 489,000 campaigns, up to this year."
     },
     {
      "sp": "F",
-     "cue": "The trap: 85% vs 47%",
+     "cue": "The problem: 85% vs 47%",
      "beat": 0.7,
-     "keys": "trap: failed campaigns vanish · we see 85% of funded, only 47% of unsuccessful → compare inside categories + show a range",
-     "say": "One trap: failed campaigns quietly vanish from public lists. We see 85 percent of the funded ones, only 47 percent of the unsuccessful. So we compare inside categories, and show a range."
+     "keys": "problem: failed campaigns just disappear · we have 85% of funded, only 47% of those that didn't make it → a range, not one number",
+     "say": "We quickly hit a problem: failed campaigns just disappear from Kickstarter's lists. We still have 85 percent of the funded ones, but only 47 percent of the ones that didn't make it. That's why the app shows a range, not one number."
     }
    ],
    "source": "README (488,967 campaigns); docs/semantic_layer.md (85% / 47%).",
@@ -395,17 +395,17 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "XGBoost · 32 inputs · learns 2023–24 → predicts 2025",
+     "cue": "XGBoost · 32 things known before launch · tested on 2025",
      "beat": 0.7,
-     "keys": "XGBoost from class · 32 inputs a founder knows before launch · learns 2023–24 (about 44,000) · must predict 2025, never seen",
-     "say": "The model: XGBoost, from class, on 32 inputs a founder knows before launch. It learns from 2023 and 2024, about 44,000 campaigns, and must predict 2025, a year it never saw."
+     "keys": "XGBoost, from class · only 32 things a founder knows before launch · trained 2023–24 · tested on 2025, never seen",
+     "say": "The model is XGBoost, from class. It only uses 32 things a founder knows before launch. We trained it on 2023 and 2024 and tested it on 2025, a year it had never seen."
     },
     {
      "sp": "F",
-     "cue": "86 / 100 · coin 50 · Kaggle 75 · hypothesis",
+     "cue": "86 out of 100 · guessing 50 · Kaggle 75 · hypothesis",
      "beat": 0.7,
-     "keys": "funded vs failed, same kind: right 86 / 100 (87 on 2026) · coin flip 50 · classic Kaggle inputs 75 · hypothesis: goal matters, product + track record more",
-     "say": "One funded, one failed campaign of the same kind: it picks the right one 86 times out of 100, 87 on 2026. A coin flip: 50. The classic Kaggle inputs: 75. Our hypothesis? The goal matters, but product and track record matter more."
+     "keys": "one funded + one failed, same type → picks the funded one 86 / 100 · guessing 50 · Kaggle inputs 75 · hypothesis: goal matters, what you make + track record more",
+     "say": "Take one funded and one failed campaign of the same type: it picks the funded one 86 times out of 100. Guessing gives 50, the Kaggle inputs 75. And our hypothesis? The goal matters, but what you make and your track record matter more."
     }
    ],
    "source": "data.js test; docs/results.md (XGBoost, 32 inputs, 43,904 training campaigns).",
@@ -419,17 +419,17 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "Same test: tree 0.82 · LR, RF, XGBoost ≈ 0.86",
+     "cue": "All class models: tree 0.82 · the rest ≈ 0.86",
      "beat": 0.7,
-     "keys": "why XGBoost? all class models, same test · tree 0.82 · LR, RF, XGBoost ≈ 0.86 → the algorithm barely matters, the inputs do",
-     "say": "Why XGBoost? All class models, same test. Decision tree: 0.82. Logistic regression, random forest and XGBoost: all about 0.86. The algorithm barely matters; our inputs do."
+     "keys": "every model from class, same data · tree 0.82 · logistic regression, random forest, XGBoost ≈ 0.86 → model choice barely mattered, the data work did",
+     "say": "We tested every model from class on the same data. The decision tree gets 0.82; logistic regression, random forest and XGBoost all land around 0.86. So the model choice barely mattered. The data work did."
     },
     {
      "sp": "F",
-     "cue": "One rule · every model has a job",
+     "cue": "Why XGBoost: one rule",
      "beat": 0.7,
-     "keys": "kept XGBoost for one rule: raising the goal alone never raises the estimate → never «ask for more» · jobs: cross-check · why-path · text score",
-     "say": "We kept XGBoost for one rule: raising the goal alone never raises the estimate, so the app never says 'ask for more'. Each model has a job: a cross-check, the why-path, the text score."
+     "keys": "kept XGBoost: we could give it one rule · a higher goal never raises your chances · otherwise: «ask for more money»",
+     "say": "We kept XGBoost because we could give it one rule: a higher goal can never raise your chances. Otherwise the app would sometimes tell you to ask for more money."
     }
    ],
    "source": "docs/results.md, section 2 (AUC within category, test 2025): category rule 0.500, decision tree 0.823, logistic regression 0.857, random forest 0.858, XGBoost 0.859.",
@@ -443,17 +443,17 @@ window.TALK = {
    "steps": [
     {
      "sp": "F",
-     "cue": "Where it fails · patterns, not causes",
+     "cue": "Not perfect: comics best, theatre + film weakest",
      "beat": 0.7,
-     "keys": "sharpest: comics 0.90 · weakest: theatre and film, about 0.75 · patterns, not causes → a range, not a promise",
-     "say": "Where does it fail? Sharpest for comics, 0.90, weakest for theatre and film, about 0.75. And it shows patterns, not causes: a range, not a promise."
+     "keys": "not perfect · best for comics · weakest for theatre and film · what funded campaigns had in common, not what made them work",
+     "say": "It's not perfect. It works best for comics and is weakest for theatre and film. And it shows what funded campaigns had in common, not what made them work."
     },
     {
      "sp": "F",
      "cue": "Live · scan · Lea needs a compass",
      "beat": 2,
-     "keys": "runs live on Streamlit Cloud · re-scores your plan at every change · «scan the code» · founders: what to fix · coaches: who first · «Lea doesn't need luck. She needs a compass.» · thank you",
-     "say": "It runs live on Streamlit Cloud, re-scoring your plan at every change: scan the code. Founders learn what to fix, coaches who needs them first. Lea doesn't need luck. She needs a compass. Thank you."
+     "keys": "live on Streamlit Cloud · recalculates at every change · «scan the code and try it» · «Lea doesn't need luck. She needs a compass.» · thank you",
+     "say": "It runs live on Streamlit Cloud and recalculates every time you change your plan. Scan the code and try it. Lea doesn't need luck. She needs a compass. Thank you."
     }
    ],
    "source": "docs/results.md, AUC within category by main category, 2025.",

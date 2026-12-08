@@ -552,7 +552,7 @@ Crowdfund Compass checks a plan before it goes live and tells you what to change
         with st.container(border=True, key="home_ex_coach"):
             st.markdown(f"<span class='cc-eyebrow'>Live example · six teams, time for {n_home}</span>"
                         f"<div style='font-weight:600;margin:.15rem 0;font-size:.9rem'>"
-                        + " ".join(f"{ui.badge(v)} {counts.get(v, 0)}" for v in ("Rethink", "Adjust", "Launch")) + "</div>", unsafe_allow_html=True)
+                        + " ".join(f"<span style='white-space:nowrap'>{ui.badge(v)} {counts.get(v, 0)}</span>" for v in ("Rethink", "Adjust", "Launch")) + "</div>", unsafe_allow_html=True)
             st.altair_chart(coach_map_chart(cohort, n_home, height=205, compact=True), width="stretch")
         st.button("Open Coach view →", type="primary", on_click=go, args=("Coach view",), width="stretch", key="door_coach")
     st.markdown("<div class='cc-h' style='margin-top:1.4rem'>How it works for you</div>"

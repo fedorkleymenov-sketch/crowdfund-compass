@@ -159,6 +159,31 @@ div[data-testid="stVerticalBlockBorderWrapper"] {{border-radius: 16px !important
   .cc-ba .row {{grid-template-columns: 6.5rem 1fr 3rem;}}
   .cc-pipe .box:not(:last-child)::after {{content: '';}} .cc-tag {{display: none;}} [data-tip]:hover::after {{width: 180px;}}
 }}
+/* Phones: one centred column, so every card, number and heading sits in the middle of the screen */
+@media (max-width: 640px) {{
+  .block-container, [data-testid="stMainBlockContainer"] {{padding-left: 1rem !important; padding-right: 1rem !important;}}
+  .cc-top {{justify-content: center;}}
+  .cc-hero, .cc-hero * {{text-align: center;}}
+  .cc-door, .cc-card, .cc-mini, .cc-verdict, .cc-next {{text-align: center;}}
+  .cc-door .cc-ic, .cc-card .cc-ic {{margin-left: auto; margin-right: auto;}}
+  .cc-eyebrow {{display: block; text-align: center;}}
+  .cc-h, .cc-note {{text-align: center;}}
+  .cc-note {{display: block;}}
+  .cc-verdict .head .cc-note {{display: inline;}}
+  .cc-verdict .head {{flex-direction: column; justify-content: center; gap: .35rem;}}
+  .cc-dial {{flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: .5rem !important;}}
+  .cc-dial svg {{margin: 0 auto;}}
+  .cc-counts, .cc-estimates {{justify-content: center;}}
+  .cc-counts > span {{white-space: nowrap;}}
+  .st-key-home_ex_coach .stMarkdown div {{text-align: center;}}
+  .cc-steps > div, .cc-big3 > div, .cc-verdicts > div, .cc-keep > div, .cc-proof > div, .cc-flow > div {{text-align: center;}}
+  .cc-step {{justify-content: center;}}
+  .cc-try {{display: inline-flex;}}
+  [data-testid="stMarkdownContainer"] h1, [data-testid="stMarkdownContainer"] h2, [data-testid="stMarkdownContainer"] h3 {{text-align: center;}}
+  [data-testid="stCaptionContainer"] {{text-align: center;}}
+  [data-testid="stVegaLiteChart"], [data-testid="stArrowVegaLiteChart"] {{margin-left: auto; margin-right: auto;}}
+  .cc-ba .row {{text-align: left;}}
+}}
 </style>
 """
 

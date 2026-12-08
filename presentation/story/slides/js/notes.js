@@ -373,39 +373,63 @@ window.TALK = {
      "sp": "F",
      "cue": "Kaggle stops in 2017 → our own: 489,000",
      "beat": 0.7,
-     "keys": "proposal: the Kaggle file everyone uses · stops in 2017 → we built our own · 24 snapshots · 489,000 campaigns",
-     "say": "Our proposal used the Kaggle dataset everyone uses, but it stops in 2017. So we built our own: 24 public snapshots, 489,000 campaigns, up to this year."
+     "keys": "proposal: the Kaggle dataset · stops in 2017 → we collected our own · 489,000 Kickstarter campaigns, up to 2026",
+     "say": "First, the data. Our proposal planned to use the Kaggle dataset, but it stops in 2017. So we collected our own: 489,000 Kickstarter campaigns, up to 2026."
     },
     {
      "sp": "F",
      "cue": "The problem: 85% vs 47%",
      "beat": 0.7,
-     "keys": "problem: failed campaigns just disappear · we have 85% of funded, only 47% of those that didn't make it → a range, not one number",
-     "say": "We quickly hit a problem: failed campaigns just disappear from Kickstarter's lists. We still have 85 percent of the funded ones, but only 47 percent of the ones that didn't make it. That's why the app shows a range, not one number."
+     "keys": "problem: a failed campaign drops out of Kickstarter's public lists → the snapshots miss it · 85% of funded · only 47% of those that didn't make it → a range, not one number",
+     "say": "We quickly hit a problem: when a campaign fails, Kickstarter stops showing it in its public lists, so the snapshots often miss it. We still have 85 percent of the funded campaigns, but only 47 percent of the ones that didn't make it. That's why the app shows a range, not one number."
     }
    ],
    "source": "README (488,967 campaigns); docs/semantic_layer.md (85% / 47%).",
    "caveat": "—"
   },
   {
-   "id": "test",
-   "title": "The model, tested on the future",
+   "id": "xgb",
+   "title": "How the model decides",
    "section": "Part 3 · How we built it",
    "theme": "paper",
    "steps": [
     {
      "sp": "F",
-     "cue": "XGBoost · 32 things known before launch · tested on 2025",
      "beat": 0.7,
-     "keys": "XGBoost, from class · only 32 things a founder knows before launch · trained 2023–24 · tested on 2025, never seen",
-     "say": "The model is XGBoost, from class. It only uses 32 things a founder knows before launch. We trained it on 2023 and 2024 and tested it on 2025, a year it had never seen."
+     "cue": "32 inputs, 6 groups",
+     "keys": "XGBoost reads 32 things known before launch · ambition · timing · pitch · founder · presentation · product",
+     "say": "The model is XGBoost. It reads 32 things a founder knows before launch, in six groups: the ambition, the timing, the pitch, the founder, the presentation and the product."
     },
     {
      "sp": "F",
-     "cue": "86 out of 100 · guessing 50 · Kaggle 75 · hypothesis",
      "beat": 0.7,
-     "keys": "one funded + one failed, same type → picks the funded one 86 / 100 · guessing 50 · Kaggle inputs 75 · hypothesis: goal matters, what you make + track record more",
-     "say": "Take one funded and one failed campaign of the same type: it picks the funded one 86 times out of 100. Guessing gives 50, the Kaggle inputs 75. And our hypothesis? The goal matters, but what you make and your track record matter more."
+     "cue": "One tree, Lea's path · × 400",
+     "keys": "400 small decision trees · Lea's path: no strong track record → no pre-launch page → goal above $10,000 → 18% funded · each tree fixes the last ones' mistakes → together: Lea 40%",
+     "say": "XGBoost is a team of 400 small decision trees. Here is one, with Lea's path: no strong track record, no pre-launch page, a goal above 10,000 dollars. Past campaigns like that: 18 percent funded. Each new tree corrects the mistakes of the ones before, and together they give Lea's 40 percent."
+    }
+   ],
+   "source": "Tree: META['tree'] in app/models/meta.json (depth-3 tree, notebook 04 §8: 780 of 4,245 training campaigns funded on Lea's path). XGBoost: 400 trees, depth 3, learning rate 0.03 (notebook 03).",
+   "caveat": "The tree shown is the small explanation tree the app uses, built like the trees inside XGBoost; XGBoost adds up 400 of them."
+  },
+  {
+   "id": "test",
+   "title": "Tested on the future",
+   "section": "Part 3 · How we built it",
+   "theme": "paper",
+   "steps": [
+    {
+     "sp": "F",
+     "cue": "learns 2023–24 → predicts 2025",
+     "beat": 0.7,
+     "keys": "trained on 2023–24 (about 44,000 campaigns) · tested on 2025, never seen · re-tested on 2026",
+     "say": "Then we tested it the way the app is used: it learned from 2023 and 2024, about 44,000 campaigns, and had to predict 2025, a year it had never seen."
+    },
+    {
+     "sp": "F",
+     "cue": "86 out of 100 · hypothesis",
+     "beat": 0.7,
+     "keys": "one funded + one failed, same type → picks the funded one 86 / 100 · 87 on 2026 · hypothesis: goal matters, what you make + track record more",
+     "say": "Take one funded and one failed campaign of the same type: it picks the funded one 86 times out of 100, and 87 on the first half of 2026. And our hypothesis? The goal matters, but what you make and your track record matter more."
     }
    ],
    "source": "data.js test; docs/results.md (XGBoost, 32 inputs, 43,904 training campaigns).",
@@ -421,8 +445,8 @@ window.TALK = {
      "sp": "F",
      "cue": "All class models: tree 0.82 · the rest ≈ 0.86",
      "beat": 0.7,
-     "keys": "every model from class, same data · tree 0.82 · logistic regression, random forest, XGBoost ≈ 0.86 → model choice barely mattered, the data work did",
-     "say": "We tested every model from class on the same data. The decision tree gets 0.82; logistic regression, random forest and XGBoost all land around 0.86. So the model choice barely mattered. The data work did."
+     "keys": "every model, same data · tree 0.82 · logistic regression, random forest, XGBoost ≈ 0.86 → model choice barely mattered, the data work did",
+     "say": "We tested every model on the same data. The decision tree gets 0.82; logistic regression, random forest and XGBoost all land around 0.86. So the model choice barely mattered. The data work did."
     },
     {
      "sp": "F",

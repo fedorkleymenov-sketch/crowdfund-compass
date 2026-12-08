@@ -481,7 +481,6 @@
     put(svg, [
       F(0, [
         kick('PART 3 · HOW WE BUILT IT · THE DATA'),
-        G([T(1490, 160, 't-hand t-soft', 'first plan: Kaggle file · 5 inputs · to 2017 · a goal slider', 'font-size="30" text-anchor="end"'), P('M1000 150 L1490 150', 'ln ln-3 ln-pen', 'opacity=".8"')], 'data-a="ink"'),
         G(sheets, 'data-a="stagger"'),
         T(140, 572, 't-serif', '24 public snapshots', 'font-size="28" data-a="ink"'),
         arrow('M450 360 L560 360', 'ln ln-3'),
@@ -531,22 +530,51 @@
     put(svg, [
       F(0, [
         kick('PART 3 · HOW WE BUILT IT · THE MODEL, TESTED ON THE FUTURE'),
-        TI(160, 205, 't-serif', 'XGBoost from class · 32 inputs, all known before launch', 'font-size="32"'),
+        TI(160, 205, 't-serif', 'trained on the past, tested on the future', 'font-size="32"'),
         G([`<rect x="160" y="240" width="560" height="70" rx="8" class="fill-jade" opacity=".75"/>`, T(440, 286, 't-title t-bg', `train · 2023 + 2024 · ${D.test.n_train.toLocaleString('en-US')}`, 'font-size="32" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="740" y="240" width="320" height="70" rx="8" class="fill-pen" opacity=".85"/>`, T(900, 286, 't-title t-bg', 'test · 2025', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="1080" y="240" width="330" height="70" rx="8" class="fill-pen" opacity=".5"/>`, T(1245, 286, 't-title t-bg', 're-test · 2026', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
         note(160, 370, 'trained on 2023–24 launches only · 2026 is a retrospective re-test', 34, 't-hand t-soft'),
       ]),
       F(1, [
-        TI(160, 470, 't-it', 'One funded, one failed campaign of the same kind: how often is the funded one ranked higher?', 'font-size="30"'),
-        P(`M${X(0.5)} 640 L${X(1.0)} 640`, 'ln ln-3'),
-        G([0.5, 0.6, 0.7, 0.8, 0.9, 1.0].map((a) => G([P(`M${X(a)} 630 L${X(a)} 650`, 'ln ln-2'), T(X(a), 680, 't-mute', a.toFixed(1), 'font-size="20" text-anchor="middle"')]))),
-        G([dot(X(0.5), 640, 12, 'fill-soft'), T(X(0.5), 600, 't-serif t-soft', 'coin flip', 'font-size="26" text-anchor="middle"')], 'data-a="pop"'),
-        G([dot(X(0.753), 640, 12, 'fill-ink'), T(X(0.753), 600, 't-serif', 'classic Kaggle inputs · 0.75', 'font-size="26" text-anchor="middle"')], 'data-a="pop"'),
-        G([dot(X(t.auc_within_category_2025), 640, 16, 'fill-pen'), ripples(X(t.auc_within_category_2025), 640, 30),
-          T(X(t.auc_within_category_2025) - 20, 590, 't-huge t-pen', t.auc_within_category_2025.toFixed(2), 'font-size="76" text-anchor="middle"'),
-          T(X(t.auc_within_category_2025) - 20, 760, 't-serif', `ours · ${t.auc_within_category_2026h1.toFixed(2)} on 2026`, 'font-size="28" text-anchor="middle"')], 'data-a="pop"'),
-        note(160, 790, 'right 86 times out of 100', 40, 't-hand t-pen'),
+        TI(160, 470, 't-it', 'One funded, one failed campaign of the same type: how often does it pick the funded one?', 'font-size="30"'),
+        G([T(160, 650, 't-huge t-pen', '86', 'font-size="170"'), T(400, 650, 't-title', 'out of 100', 'font-size="52"')], 'data-a="pop"'),
+        TI(162, 712, 't-serif', `on the 2025 test · and ${t.auc_within_category_2026h1 * 100 > 86.5 ? '87' : '86'} out of 100 on January–June 2026`, 'font-size="30"'),
+        note(160, 800, 'hypothesis: the goal matters · product and track record matter more', 36, 't-hand t-pen'),
+      ]),
+    ]);
+  } };
+
+
+  // ------------------------------------------------------------- 18 how the model decides (XGBoost explained with Lea's tree)
+  const xgb = { build(svg) {
+    const g = [['Ambition', 5, 'the goal, the length'], ['Timing', 4, 'launch date, preparation'], ['Pitch', 12, 'title and description'], ['Founder', 5, 'earlier campaigns'], ['Presentation', 2, 'video, pre-launch page'], ['Product', 4, 'category, country, the text']];
+    const box = (cx, cy, w, txt, sub, cls = 'ln ln-2', fill = 'fill-card', tcls = 't-title') => G([`<rect x="${cx - w / 2}" y="${cy - 36}" width="${w}" height="${sub ? 74 : 60}" rx="10" class="${fill}"/>`,
+      `<rect x="${cx - w / 2}" y="${cy - 36}" width="${w}" height="${sub ? 74 : 60}" rx="10" fill="none" class="${cls}"/>`,
+      T(cx, cy + (sub ? -4 : 2), tcls, txt, 'font-size="24" text-anchor="middle"'), sub ? T(cx, cy + 25, 't-mute', sub, 'font-size="18" text-anchor="middle"') : '']);
+    const edge = (x1, y1, x2, y2, lab, red) => G([P(`M${x1} ${y1} L${x2} ${y2}`, red ? 'ln ln-4 ln-pen' : 'ln ln-2', red ? '' : 'opacity=".55"'),
+      T((x1 + x2) / 2 + (x2 < x1 ? -16 : 16), (y1 + y2) / 2, red ? 't-hand t-pen' : 't-mute', lab, `font-size="${red ? 26 : 20}" text-anchor="${x2 < x1 ? 'end' : 'start'}"`)]);
+    put(svg, [
+      F(0, [
+        kick('PART 3 · HOW WE BUILT IT · HOW THE MODEL DECIDES'),
+        G([COUNT(108, 300, 32, 110, 't-huge t-pen'), T(245, 270, 't-serif', 'inputs a founder', 'font-size="30"'), T(245, 306, 't-serif', 'knows before launch', 'font-size="30"')], 'data-a="ink"'),
+        ...g.map(([n, c, e], i) => G([T(112, 378 + i * 66, 't-title', n, 'font-size="31"'), T(340, 378 + i * 66, 't-title t-pen', String(c), 'font-size="31" text-anchor="end"'),
+          T(362, 378 + i * 66, 't-it t-soft', e, 'font-size="26"')], 'data-a="rise" data-dy="16" data-gap="110"')),
+        TI(112, 790, 't-mute', 'not used: backers or pledges (only known later)', 'font-size="21"'),
+      ]),
+      F(1, [
+        TI(1490, 196, 't-mute', 'one small tree, like the 400 inside XGBoost', 'font-size="20" text-anchor="end"'),
+        G([box(1200, 262, 400, 'Strong track record?', 'most earlier campaigns funded', 'ln ln-3 ln-pen'),
+           edge(1110, 300, 1040, 396, 'no', true), edge(1290, 300, 1400, 396, 'yes', false),
+           box(1400, 432, 190, 'other paths', '', 'ln ln-1', 'fill-card', 't-it t-soft'),
+           box(1020, 432, 290, 'Pre-launch page?', '', 'ln ln-3 ln-pen'),
+           edge(960, 456, 900, 556, 'no', true), edge(1080, 456, 1220, 556, 'yes', false),
+           box(1220, 592, 190, 'other paths', '', 'ln ln-1', 'fill-card', 't-it t-soft'),
+           box(880, 592, 340, 'Goal above $10,000?', '', 'ln ln-3 ln-pen'),
+           edge(960, 616, 1080, 718, 'yes', true), edge(800, 616, 785, 714, 'no', false),
+           box(780, 750, 160, 'other paths', '', 'ln ln-1', 'fill-card', 't-it t-soft'),
+           box(1130, 754, 380, 'Lea\u2019s path: 18% funded', 'past campaigns like hers (2023\u201324)', 'ln ln-4 ln-pen', 'fill-card', 't-title t-pen')], 'data-a="rise" data-dy="20"'),
+        note(1425, 822, '× 400 trees, each fixing the last ones\u2019 mistakes → Lea: 40%', 30, 't-hand t-pen', 'text-anchor="end"'),
       ]),
     ]);
   } };
@@ -619,7 +647,7 @@
     put(svg, [
       F(0, [
         kick('PART 3 · HOW WE BUILT IT · WHICH MODEL?'),
-        head('We let the class models compete.', 52),
+        head('We let the models compete.', 52),
         TI(110, 282, 't-mute', 'a funded vs a failed campaign of the same kind: how often ranked right (AUC) · test 2025', 'font-size="21"'),
         P(`M${x0} ${y0 - 40} L${x0} ${y0 + 4 * dy + 30}`, 'ln ln-1 ln-soft', 'stroke-dasharray="4 6"'),
         T(x0, y0 + 4 * dy + 62, 't-mute', '0.5 = coin flip', 'font-size="19" text-anchor="middle"'),
@@ -992,5 +1020,5 @@
   } };
 
   window.PAGES = { title, twousers, lea, leaplan, allornothing, odds, advice, checkup, verdict: verdictPage, why, bestmove, trail: trail2, podium: podium2,
-    coach, coachupload, coachmap, coachlist, coachresult, data, features, model: model2, test, hypothesis, feasible, models, close, b_best, b_models, b_calib };
+    coach, coachupload, coachmap, coachlist, coachresult, data, xgb, features, model: model2, test, hypothesis, feasible, models, close, b_best, b_models, b_calib };
 })();

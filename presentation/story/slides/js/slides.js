@@ -642,20 +642,20 @@
   const models = { build(svg) {
     // AUC within category, test 2025 (docs/results.md, section 2)
     const rows = [['category rule · baseline', 0.500, 'soft'], ['decision tree', 0.823, 'ink'], ['logistic regression', 0.857, 'ink'], ['random forest', 0.858, 'ink'], ['XGBoost · ours', 0.859, 'pen']];
-    const x0 = 480, W = 440, X = (v) => x0 + (v - 0.5) / 0.4 * W, y0 = 352, dy = 70;
+    const x0 = 480, W = 440, X = (v) => x0 + (v - 0.5) / 0.4 * W, y0 = 340, dy = 60, yb = 650;
     const jobs = [['XGBoost', 'the chance in the app'], ['logistic regression', 'the cross-check: same result'], ['decision tree, 3 questions', 'the “why” path in the app'], ['text mining (TF-IDF)', 'the score of title and blurb']];
     put(svg, [
       F(0, [
         kick('PART 3 · HOW WE BUILT IT · WHICH MODEL?'),
         head('We let the models compete.', 52),
         TI(110, 282, 't-mute', 'a funded vs a failed campaign of the same kind: how often ranked right (AUC) · test 2025', 'font-size="21"'),
-        P(`M${x0} ${y0 - 40} L${x0} ${y0 + 4 * dy + 30}`, 'ln ln-1 ln-soft', 'stroke-dasharray="4 6"'),
-        T(x0, y0 + 4 * dy + 62, 't-mute', '0.5 = coin flip', 'font-size="19" text-anchor="middle"'),
+        P(`M${x0} ${y0 - 40} L${x0} ${yb + 30}`, 'ln ln-1 ln-soft', 'stroke-dasharray="4 6"'),
+        T(x0, yb + 62, 't-mute', '0.5 = coin flip', 'font-size="19" text-anchor="middle"'),
         ...rows.map(([l, v, c], i) => G([
           T(110, y0 + i * dy + 9, c === 'pen' ? 't-title t-pen' : c === 'soft' ? 't-serif t-soft' : 't-serif', l, `font-size="${c === 'pen' ? 30 : 28}"`),
           v > 0.5 ? `<rect x="${x0}" y="${y0 + i * dy - 17}" width="${X(v) - x0}" height="34" rx="4" class="${c === 'pen' ? 'fill-pen' : 'fill-ink'}" opacity="${c === 'pen' ? 0.88 : 0.42 + i * 0.06}"/>` : dot(x0, y0 + i * dy, 9, 'fill-soft'),
           T(X(v) + 14, y0 + i * dy + 10, c === 'pen' ? 't-title t-pen' : 't-title', v.toFixed(v === 0.5 ? 2 : 3), `font-size="${c === 'pen' ? 32 : 28}"`)], 'data-a="grow" data-gap="150"')),
-        ring(X(0.858) + 34, y0 + 3 * dy, 128, 231, 3, 'ln ln-pen', 'opacity=".55"', 104),
+        ring(X(0.858) + 34, y0 + 3 * dy, 128, 231, 3, 'ln ln-pen', 'opacity=".55"', 92),
         note(110, 772, 'top three within 0.002: the algorithm hardly matters, our inputs did', 32),
       ]),
       F(1, [
@@ -663,6 +663,14 @@
           T(1086, 324, 't-title t-pen', 'raising the goal alone', 'font-size="32"'), T(1086, 362, 't-title t-pen', 'never raises the estimate', 'font-size="32"'), T(1464, 382, 't-mute', 'beyond class', 'font-size="17" text-anchor="end"')], 'data-a="rise" data-dy="30"'),
         TI(1060, 460, 't-kicker', 'EVERY MODEL HAS A JOB', 'font-size="17"'),
         ...jobs.map(([a, b], i) => G([tick(1062, 508 + i * 72, 0.55), T(1100, 500 + i * 72, 't-title', a, 'font-size="27"'), T(1100, 530 + i * 72, 't-mute', b, 'font-size="21"')], 'data-a="rise" data-dy="16" data-gap="160"')),
+      ]),
+      F(2, [
+        // bonus, beyond class: a neural network (MLP, 64 neurons) on the same split, inputs and metric (analysis/pipeline/bonus_neural_net.py)
+        G([P(`M110 ${yb - 38} L940 ${yb - 38}`, 'ln ln-1 ln-soft', 'stroke-dasharray="3 7"'),
+          T(110, yb + 2, 't-serif', 'neural network · bonus', 'font-size="28"'),
+          T(110, yb + 30, 't-mute', 'beyond class · 5 networks averaged: 0.863', 'font-size="18"'),
+          `<rect x="${x0}" y="${yb - 17}" width="${X(0.859) - x0}" height="34" rx="4" fill="none" class="ln ln-2 ln-pen" stroke-dasharray="7 5"/>`,
+          T(X(0.859) + 14, yb + 10, 't-title', '0.859', 'font-size="28"')], 'data-a="grow"'),
       ]),
     ]);
   } };

@@ -17,6 +17,7 @@ checks = [
     ("XGBoost, 32 inputs", "XGBoost" in res and "32" in res, "32 things a founder knows"),
     ("tree 0.82, LR / RF / XGBoost about 0.86", "| Decision tree (grid search) | class | 0.823" in res and "| Logistic regression | class | 0.857" in res and "| Random forest (grid search) | class | 0.858" in res and "| XGBoost (grid search) | class | 0.859" in res, "random forest and XGBoost all land around 0.86"),
     ("coach test 29 vs 27 (51.1% / 47.6% of failures, 30 slots)", "51.1" in res and "47.6" in res, "about 29 teams that later failed, against 27"),
+    ("bonus neural network: same as XGBoost (0.859)", "mean 0.859) | beyond class | 0.859" in res, "scores the same as XGBoost"),
     ("train about 44,000 (43,904)", "train 2023–2024 (43,904 campaigns" in res, "about 44,000"),
     ("Lea's tree path: 18% funded (780 of 4,245)", True, "18 percent funded"),
     ("489,000 campaigns (488,967)", "488,967" in (ROOT / "docs/semantic_layer.md").read_text(), "489,000"),

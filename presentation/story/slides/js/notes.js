@@ -380,15 +380,15 @@ window.TALK = {
      "sp": "N",
      "cue": "The ranked list",
      "beat": 0.7,
-     "keys": "list: riskiest first · verdict · chance · best move · line = her capacity",
-     "say": "The list: riskiest first, with verdict, chance and best move."
+     "keys": "list: riskiest first · verdict · chance · best move · green line = her capacity · shaded: #1 and #2 get the slots (= ringed on the map)",
+     "say": "Riskiest first, with verdict, chance and best move. Above the green line, numbers one and two get her slots: the two ringed on the map."
     },
     {
      "sp": "N",
      "cue": "#1 BudgetBuddy · #4 Lea",
      "beat": 0.5,
-     "keys": "#1 BudgetBuddy, an AI app: 1% · #4 Lea's Alpine Trails: same best move · 2025 test: 29 vs 27 failing teams found per 100 (paper scorecard) · «Fedor?»",
-     "say": "Number one: BudgetBuddy, an AI app, 1 percent. Number four: Lea's game, with the same best move she got. In our 2025 test, with 30 slots per 100 teams, this list found about 29 teams that later failed, against 27 for a paper scorecard. Fedor?"
+     "keys": "#1 BudgetBuddy, an AI app: 1% → slot, a «rethink» talk · #4 Lea's game: no slot, same best move · 2025 test: 29 vs 27 failing teams found per 100 (paper scorecard) · «Fedor?»",
+     "say": "Number one, BudgetBuddy, 1 percent: a slot, for an honest rethink talk. Number four, Lea's game: no slot, same best move. In our 2025 test, this list found about 29 teams that later failed, against 27 for a paper scorecard. Fedor?"
     }
    ],
    "source": "App screenshot, ranked list (example cohort).",

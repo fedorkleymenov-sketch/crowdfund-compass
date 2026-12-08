@@ -925,14 +925,16 @@
       F(0, [
         kick('PART 2 · THE COACH VIEW · STEP 3: THE LIST'),
         screen(110, 190, w, h, 'img/app/coach_list.jpg', 171),
+        G([`<rect x="114" y="228" width="${w - 8}" height="176" rx="6" class="fill-jade" opacity=".10"/>`, `<rect x="114" y="228" width="${w - 8}" height="176" rx="6" fill="none" class="ln ln-jade" style="stroke-width:3px"/>`], 'data-a="fade"'),
         G([T(940, 290, 't-title', 'riskiest first', 'font-size="40"'), T(940, 350, 't-title', 'verdict · chance · best move', 'font-size="36"'), T(940, 410, 't-title', 'the green line = her capacity', 'font-size="36"')], 'data-a="stagger"'),
+        note(940, 475, 'her 2 slots: #1 and #2, as on the map', 34, 't-hand t-jade'),
       ]),
       F(1, [
         G([ring(110 + 330 * k, top + 26 * k, 370, 172, 4, 'ln ln-pen', '', 26)], 'data-a="draw" data-ms="600"'),
-        G([ring(110 + 330 * k, top + 296 * k, 370, 173, 4, 'ln ln-pen', '', 30)], 'data-a="draw" data-ms="600"'),
-        note(940, 540, '#1 BudgetBuddy, an AI app · 1%', 38),
-        note(940, 610, "#4 Lea's Alpine Trails · 40%", 38),
-        TI(942, 650, 't-it t-soft', 'best move: open a pre-launch page', 'font-size="28"'),
+        G([`<rect x="118" y="${top + 278 * k}" width="${w - 16}" height="${36 * k}" rx="8" fill="none" style="stroke:#b7791f;stroke-width:3.5px;stroke-dasharray:10 7"/>`], 'data-a="draw" data-ms="600"'),
+        note(940, 560, '#1 BudgetBuddy · 1%: a slot, for a "rethink" talk', 32),
+        note(940, 625, "#4 Lea's game · 40%: no slot", 32, 't-hand', 'style="fill:#b7791f"'),
+        TI(942, 665, 't-it t-soft', 'same best move she got: a pre-launch page', 'font-size="27"'),
       ]),
     ]);
   } };

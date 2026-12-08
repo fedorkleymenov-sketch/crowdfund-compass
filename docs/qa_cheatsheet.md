@@ -12,7 +12,7 @@ The Kaggle file has about six fields known before launch. The Web Robots scrapes
 Three rules. Only inputs a founder knows before launch: nothing about pledges, backers or "Projects We Love". History inputs use only campaigns that ended before the launch; we rechecked 695 campaigns by hand-written code with zero mismatches. And we found one hidden leak ourselves: whether a video is recorded depends on when Kickstarter last listed the project, which depends on the outcome, so those fields are used only where they are known for every campaign.
 
 **4. Why a time split instead of a random split?**
-The tool is used on future campaigns, so we test on the future. We train on 2023–2024 and test once on 2025 and on January–June 2026. A walk-forward check from 2019 gives the same picture every year.
+The tool is used on future campaigns, so we test on the future. We train on 2023–2024 and evaluate on later launches: 2025 (we revisited it during development, so it is not untouched) and a retrospective re-test on January–June 2026. A walk-forward check from 2019 gives the same picture every year.
 
 **5. What does AUC mean, and why "within category"?**
 Take one funded and one failed campaign at random: AUC is how often the model gives the funded one the higher score. 0.5 is guessing, 1 is perfect. We compute it inside each category that has both funded and failed campaigns (163 in 2025), because our data covers failed campaigns differently in each category. Across categories a model can look good just by learning which categories we cover well.

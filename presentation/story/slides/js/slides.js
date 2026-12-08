@@ -542,7 +542,7 @@
         P(`M${X(0.5)} 640 L${X(1.0)} 640`, 'ln ln-3'),
         G([0.5, 0.6, 0.7, 0.8, 0.9, 1.0].map((a) => G([P(`M${X(a)} 630 L${X(a)} 650`, 'ln ln-2'), T(X(a), 680, 't-mute', a.toFixed(1), 'font-size="20" text-anchor="middle"')]))),
         G([dot(X(0.5), 640, 12, 'fill-soft'), T(X(0.5), 600, 't-serif t-soft', 'coin flip', 'font-size="26" text-anchor="middle"')], 'data-a="pop"'),
-        G([dot(X(0.753), 640, 12, 'fill-ink'), T(X(0.753), 600, 't-serif', 'six classic inputs · 0.75', 'font-size="26" text-anchor="middle"')], 'data-a="pop"'),
+        G([dot(X(0.753), 640, 12, 'fill-ink'), T(X(0.753), 600, 't-serif', 'classic Kaggle inputs · 0.75', 'font-size="26" text-anchor="middle"')], 'data-a="pop"'),
         G([dot(X(t.auc_within_category_2025), 640, 16, 'fill-pen'), ripples(X(t.auc_within_category_2025), 640, 30),
           T(X(t.auc_within_category_2025) - 20, 590, 't-huge t-pen', t.auc_within_category_2025.toFixed(2), 'font-size="76" text-anchor="middle"'),
           T(X(t.auc_within_category_2025) - 20, 760, 't-serif', `ours · ${t.auc_within_category_2026h1.toFixed(2)} on 2026`, 'font-size="28" text-anchor="middle"')], 'data-a="pop"'),
@@ -653,7 +653,7 @@
         T(110, 258, 't-mute', '(AUC within category, 2025)', 'font-size="19" data-a="ink"'),
         P(`M${X(0.745)} 240 L${X(0.905)} 240`, 'ln ln-2'),
         G(auc.map(([n, a]) => dot(X(a), 240, 9, a < 0.8 ? 'fill-pen' : a > 0.875 ? 'fill-jade' : 'fill-ink', 'opacity=".85" data-gap="30"')), 'data-a="stagger"'),
-        G([T(X(0.901), 206, 't-title t-jade', 'sharpest: comics 0.90', 'font-size="30" text-anchor="end"'), T(X(0.752), 290, 't-title t-pen', 'weakest: film, theatre 0.75', 'font-size="30"')], 'data-a="ink"'),
+        G([T(X(0.901), 206, 't-title t-jade', 'sharpest: comics 0.90', 'font-size="30" text-anchor="end"'), T(X(0.752), 290, 't-title t-pen', 'weakest: theatre 0.75, film 0.76', 'font-size="30"')], 'data-a="ink"'),
         note(1490, 300, '→ top ideas: a direction, not a promise', 32, 't-hand t-pen', 'text-anchor="end"'),
         ...limits.map(([a, b], i) => G([card(110 + i * 470, 340, 440, 120, 221 + i), T(140 + i * 470, 392, 't-title', a, 'font-size="38"'), T(140 + i * 470, 436, 't-it t-soft', b, 'font-size="30"')], 'data-a="rise" data-dy="30" data-gap="200"')),
       ]),
@@ -784,14 +784,14 @@
   // ------------------------------------------------------------------ 9 verdict
   const verdictPage = { build(svg) {
     const w = 660, h = 34 + w * 624 / 1089;
-    const vd = [['Launch', 'fill-jade', 'go ahead as planned'], ['Adjust', 'fill-ochre', 'one change adds 5+ points'], ['Rethink', 'fill-pen', 'even the cautious end is very low']];
+    const vd = [['Launch', 'fill-jade', 'no change stands out'], ['Adjust', 'fill-ochre', 'one change adds 5+ points'], ['Rethink', 'fill-pen', 'even the cautious end is very low']];
     put(svg, [
       F(0, [
         kick("PART 1 · LEA'S VERDICT"),
         screen(110, 190, w, h, 'img/app/verdict.jpg', 91),
         G([ring(110 + 412, 190 + 254, 108, 92, 4, 'ln ln-pen', '', 60)], 'data-a="draw" data-ms="700"'),
         note(110, 680, 'about 40% · somewhere between 23 and 60', 40, 't-hand t-pen'),
-        TI(112, 730, 't-mute', 'why a range: Fedor, slide 20', 'font-size="22"'),
+        TI(112, 730, 't-mute', 'low end: shifted to Kickstarter\'s official rates · high end: our data', 'font-size="22"'),
       ]),
       F(1, [
         TI(860, 200, 't-kicker', 'THREE POSSIBLE VERDICTS', 'font-size="18"'),

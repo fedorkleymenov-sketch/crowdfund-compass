@@ -16,7 +16,7 @@ All figures are computed on our sample, which over-represents funded campaigns. 
 |---|---|---|---|---|---|---|---|---|---|---|
 | Baseline: always "funded" | – | 0.500 | 0.500 | 0.500 | 0.708 | 0.708 | 1.000 | 0.829 | 0.207 | 0.500 |
 | Baseline: category funding rate | – | 0.500 | 0.722 | 0.825 | 0.790 | 0.804 | 0.929 | 0.862 | 0.148 | 0.500 |
-| XGBoost, 6 Kaggle-style features | class | 0.753 | 0.817 | 0.861 | 0.804 | 0.812 | 0.941 | 0.872 | 0.135 | 0.743 |
+| XGBoost, compact Kaggle-style features (category at two levels: 7 columns) | class | 0.753 | 0.817 | 0.861 | 0.804 | 0.812 | 0.941 | 0.872 | 0.135 | 0.743 |
 | Decision tree, depth 3 | class | 0.778 | 0.822 | 0.862 | 0.806 | 0.868 | 0.856 | 0.862 | 0.132 | 0.783 |
 | Decision tree (grid search) | class | 0.823 | 0.863 | 0.895 | 0.835 | 0.851 | 0.929 | 0.888 | 0.116 | 0.829 |
 | Logistic regression | class | 0.857 | 0.894 | 0.919 | 0.854 | 0.866 | 0.939 | 0.901 | 0.103 | 0.864 |

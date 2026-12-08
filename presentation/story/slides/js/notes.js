@@ -195,19 +195,19 @@ window.TALK = {
      "sp": "A",
      "cue": "Adjust · 40% (23–60)",
      "beat": 0.7,
-     "keys": "verdict: Adjust · about 40%, range 23–60",
-     "say": "Her verdict: Adjust. About 40 percent, between 23 and 60."
+     "keys": "verdict: Adjust · about 40%, range 23–60 · low end = Kickstarter's official rates · high end = our data",
+     "say": "Her verdict: Adjust. About 40 percent, between 23 and 60: the low end is adjusted to Kickstarter's official rates, the high end comes from our data."
     },
     {
      "sp": "A",
      "cue": "The three verdicts",
      "beat": 0.7,
-     "keys": "Launch · Adjust = one change adds 5+ points · Rethink = even the cautious end very low",
-     "say": "Launch: go. Adjust: one change clearly helps. Rethink: it needs more than a fix."
+     "keys": "Launch = no change stands out · Adjust = one change adds 5+ points · Rethink = even the cautious end very low",
+     "say": "Launch: no single change stands out. Adjust: one change clearly helps. Rethink: it needs more than a fix."
     }
    ],
    "source": "advice.py verdict(): Rethink if the low end < 11.5%; Adjust if one change adds ≥ 5 points; otherwise Launch.",
-   "caveat": "The range is explained by Fedor (slide 21)."
+   "caveat": "The range in one sentence here: no later slide explains it (details in the Q&A)."
   },
   {
    "id": "why",
@@ -310,7 +310,7 @@ window.TALK = {
     }
    ],
    "source": "best.js (reference plan: first campaign, $10,000, 21 days, 60 days of preparation, video, pre-launch page); robust in 12 variants.",
-   "caveat": "Film and music are where the model is least sharp (slide 25): a direction, not a promise."
+   "caveat": "Film and music are where the model is least sharp (slide 21): a direction, not a promise."
   },
   {
    "id": "coach",
@@ -435,8 +435,8 @@ window.TALK = {
      "sp": "F",
      "cue": "AUC 0.50 · 0.75 · 0.86",
      "beat": 0.7,
-     "keys": "funded vs failed, same kind: right 86 / 100 (87 on 2026) · coin 50 · six classic 75 · hypothesis: goal matters, product + track record more",
-     "say": "A funded and a failed campaign of the same kind: ranked right 86 times out of 100, 87 on 2026. A coin flip: 50. Six classic inputs: 75. And our hypothesis? The goal matters, but the product and the track record matter even more."
+     "keys": "funded vs failed, same kind: right 86 / 100 (87 on 2026) · coin 50 · classic Kaggle inputs 75 · hypothesis: goal matters, product + track record more",
+     "say": "A funded and a failed campaign of the same kind: ranked right 86 times out of 100, 87 on 2026. A coin flip: 50. The classic Kaggle inputs: 75. And our hypothesis? The goal matters, but the product and the track record matter even more."
     }
    ],
    "source": "data.js test; docs/results.md (XGBoost, 32 inputs, 43,904 training campaigns).",
@@ -476,8 +476,8 @@ window.TALK = {
      "sp": "F",
      "cue": "Where it works, where it fails · limits",
      "beat": 0.7,
-     "keys": "sharpest: comics 0.90 · weakest: film, theatre 0.75 → top ideas = a direction · patterns, not causes · % rough → range",
-     "say": "Where it fails: sharpest for comics, 0.90, weakest for film and theatre, 0.75. So our top ideas are a direction, not a promise, and patterns, not causes."
+     "keys": "sharpest: comics 0.90 · weakest: theatre 0.75, film 0.76 → top ideas = a direction · patterns, not causes · % rough → range",
+     "say": "Where it fails: sharpest for comics, 0.90, weakest for theatre and film, about 0.75. So our top ideas are a direction, not a promise, and patterns, not causes."
     },
     {
      "sp": "F",

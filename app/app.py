@@ -743,7 +743,7 @@ if page == "How it works":
 <div><div class='n'>39,500</div><div class='t'>campaigns from 2025–26 it had never seen, used as the test</div></div></div>""", unsafe_allow_html=True)
     # 3. The three verdicts, one line each
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>What the verdict means</div>"
-                f"<div class='cc-verdicts'><div>{ui.badge('Launch')}<span>No change stands out. Go, but it is not a guarantee.</span></div>"
+                f"<div class='cc-verdicts'><div>{ui.badge('Launch')}<span>No single tested change stands out and the risk is not extreme. Check the range before deciding.</span></div>"
                 f"<div>{ui.badge('Adjust')}<span>One change is linked to at least {META['verdict']['adjust_gain']:.0f} more points.</span></div>"
                 f"<div>{ui.badge('Rethink')}<span>Among the riskiest plans. Talk to a coach first.</span></div></div>", unsafe_allow_html=True)
     # 4. Keep in mind: three one-liners

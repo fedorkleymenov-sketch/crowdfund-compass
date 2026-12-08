@@ -16,7 +16,7 @@ checks = [
     ("AUC 0.86 / 0.87", round(D["test"]["auc_within_category_2025"], 2) == 0.86 and round(D["test"]["auc_within_category_2026h1"], 2) == 0.87, "86 times out of 100"),
     ("XGBoost, 32 inputs", "XGBoost" in res and "32" in res, "32 inputs a founder knows"),
     ("tree 0.82, LR / RF / XGBoost about 0.86", "| Decision tree (grid search) | class | 0.823" in res and "| Logistic regression | class | 0.857" in res and "| Random forest (grid search) | class | 0.858" in res and "| XGBoost (grid search) | class | 0.859" in res, "random forest and XGBoost all about 0.86"),
-    ("six classic inputs 0.75", "| 0.753 |" in res, "classic inputs: 75"),
+    ("six classic inputs 0.75", "| 0.753 |" in res, "Kaggle inputs: 75"),
     ("489,000 campaigns (488,967)", "488,967" in (ROOT / "docs/semantic_layer.md").read_text(), "489,000"),
     ("85% of funded, 47% of unsuccessful", "about 85% of all funded projects but about 47% of the unsuccessful" in (ROOT / "docs/semantic_layer.md").read_text(), "47 percent of the unsuccessful"),
     ("podium ranks 1 / 3 / 7 / 74 / 75 of 75", [pod[k]["rank"] for k in ("Country & Folk", "Shorts", "Hardware", "Apps", "Web")] == [1, 3, 7, 74, 75] and B["n"] == 75, "and a website"),

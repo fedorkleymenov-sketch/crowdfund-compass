@@ -24,10 +24,10 @@ All figures are computed on our sample, which over-represents funded campaigns. 
 | XGBoost (grid search) | class | 0.859 | 0.891 | 0.917 | 0.850 | 0.860 | 0.941 | 0.899 | 0.105 | 0.867 |
 | **XGBoost + goal rule — final model** | class + rule | **0.859** | 0.891 | 0.917 | 0.849 | 0.860 | 0.941 | 0.898 | 0.105 | **0.866** |
 | LightGBM + Optuna | beyond class | 0.866 | 0.900 | 0.924 | 0.857 | 0.869 | 0.940 | 0.903 | 0.100 | 0.874 |
-| Neural network, 1 hidden layer of 64 (MLP, one network; 5 seeds: 0.858–0.861, mean 0.859) | beyond class | 0.859 | – | – | – | – | – | – | – | – |
-| Neural network, 5 averaged | beyond class | 0.863 | 0.898 | 0.922 | 0.857 | 0.868 | 0.941 | 0.903 | 0.101 | 0.871 |
+| Neural network, 1 hidden layer of 64 (MLP, one network; 5 seeds: 0.858–0.861, mean 0.859) | DSF course | 0.859 | – | – | – | – | – | – | – | – |
+| Neural network, 5 averaged | DSF course + averaging | 0.863 | 0.898 | 0.922 | 0.857 | 0.868 | 0.941 | 0.903 | 0.101 | 0.871 |
 
-Bonus (beyond class, 8 December): a neural network (scikit-learn MLP, same 32 inputs, one-hot categories, scaled numbers, early stopping) chosen on the 2023 → 2024 validation (best: one hidden layer of 64; validation 0.837 against 0.839 for logistic regression), then trained on 2023–24 and tested once. One network ties XGBoost (0.859); five averaged reach 0.863, still below LightGBM (0.866), without the goal rule and harder to explain. Code: analysis/pipeline/bonus_neural_net.py (logistic regression reproduced at 0.857 as a check).
+Bonus (8 December): a neural network as seen in the DSF course (scikit-learn MLP, same 32 inputs, one-hot categories, scaled numbers, early stopping) chosen on the 2023 → 2024 validation (best: one hidden layer of 64; validation 0.837 against 0.839 for logistic regression), then trained on 2023–24 and tested once. One network ties XGBoost (0.859); five averaged reach 0.863, still below LightGBM (0.866), without the goal rule and harder to explain. Code: analysis/pipeline/bonus_neural_net.py (logistic regression reproduced at 0.857 as a check).
 
 Confusion matrix, final model, 2025, threshold 0.5: failed and predicted failed 4,853 · failed but predicted funded 2,885 · funded but predicted failed 1,118 · funded and predicted funded 17,677. The model finds 63% of the failures (4,853 of 7,738); when it says "will fail" it is right 81% of the time.
 

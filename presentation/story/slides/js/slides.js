@@ -665,10 +665,10 @@
         ...jobs.map(([a, b], i) => G([tick(1062, 508 + i * 72, 0.55), T(1100, 500 + i * 72, 't-title', a, 'font-size="27"'), T(1100, 530 + i * 72, 't-mute', b, 'font-size="21"')], 'data-a="rise" data-dy="16" data-gap="160"')),
       ]),
       F(2, [
-        // bonus, beyond class: a neural network (MLP, 64 neurons) on the same split, inputs and metric (analysis/pipeline/bonus_neural_net.py)
+        // bonus: a neural network as in DSF (Neural Networks I–II) (MLP, 64 neurons) on the same split, inputs and metric (analysis/pipeline/bonus_neural_net.py)
         G([P(`M110 ${yb - 38} L940 ${yb - 38}`, 'ln ln-1 ln-soft', 'stroke-dasharray="3 7"'),
           T(110, yb + 2, 't-serif', 'neural network · bonus', 'font-size="28"'),
-          T(110, yb + 30, 't-mute', 'beyond class · 5 networks averaged: 0.863', 'font-size="18"'),
+          T(110, yb + 30, 't-mute', 'one hidden layer of 64 neurons (DSF)', 'font-size="18"'),
           `<rect x="${x0}" y="${yb - 17}" width="${X(0.859) - x0}" height="34" rx="4" fill="none" class="ln ln-2 ln-pen" stroke-dasharray="7 5"/>`,
           T(X(0.859) + 14, yb + 10, 't-title', '0.859', 'font-size="28"')], 'data-a="grow"'),
       ]),

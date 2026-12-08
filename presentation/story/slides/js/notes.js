@@ -459,8 +459,8 @@ window.TALK = {
      "sp": "F",
      "beat": 0.5,
      "cue": "Bonus: a neural network",
-     "keys": "bonus, beyond class: neural network · 0.859, same as XGBoost · 5 averaged 0.863 · no rule, harder to explain → not worth it",
-     "say": "As a bonus, we also tried a neural network. It scores the same as XGBoost, so it wasn't worth losing the goal rule."
+     "keys": "bonus: neural network (DSF), one hidden layer of 64 · 0.859, same as XGBoost · no goal rule, harder to explain → not worth it",
+     "say": "As a bonus, we also tried a neural network, like the ones we saw in DSF. It scores the same as XGBoost, so it wasn't worth losing the goal rule."
     }
    ],
    "source": "docs/results.md, section 2 (AUC within category, test 2025): category rule 0.500, decision tree 0.823, logistic regression 0.857, random forest 0.858, XGBoost 0.859.",

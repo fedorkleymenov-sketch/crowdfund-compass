@@ -454,13 +454,6 @@ window.TALK = {
      "beat": 0.7,
      "keys": "kept XGBoost: we could give it one rule · a higher goal never raises your chances · otherwise: «ask for more money»",
      "say": "We kept XGBoost because we could give it one rule: a higher goal can never raise your chances. Otherwise the app would sometimes tell you to ask for more money."
-    },
-    {
-     "sp": "F",
-     "beat": 0.5,
-     "cue": "Bonus: a neural network",
-     "keys": "bonus: neural network (DSF), one hidden layer of 64 · 0.859, same as XGBoost · no goal rule, harder to explain → not worth it",
-     "say": "As a bonus, we also tried a neural network, like the ones we saw in DSF. It scores the same as XGBoost, so it wasn't worth losing the goal rule."
     }
    ],
    "source": "docs/results.md, section 2 (AUC within category, test 2025): category rule 0.500, decision tree 0.823, logistic regression 0.857, random forest 0.858, XGBoost 0.859.",

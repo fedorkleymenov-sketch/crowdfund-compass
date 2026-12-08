@@ -479,7 +479,7 @@ def coach_map(out, n_coach):
     """The coach map in its box, as on the Coach view."""
     with st.container(border=True):
         st.markdown("<span class='cc-eyebrow'>Coach map</span><div class='cc-h' style='margin-top:.2rem'>Where each team stands</div>"
-                    "<span class='cc-note'>Each dot is a team. Further right = better chance. Higher up = one change helps more. "
+                    "<span class='cc-note'>Each dot is a team. Further right = better chance. Higher up = its best tested change adds more points. "
                     "Ringed dots get your coaching slots. #1 = riskiest, as in the list below; hover a dot for its name.</span>", unsafe_allow_html=True)
         st.altair_chart(coach_map_chart(out, n_coach), width="stretch")
 

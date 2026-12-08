@@ -530,7 +530,8 @@
     const t = D.test, X = (a) => 160 + (a - 0.5) * 2560;
     put(svg, [
       F(0, [
-        kick('PART 3 · HOW WE BUILT IT · TESTED ON THE FUTURE'),
+        kick('PART 3 · HOW WE BUILT IT · THE MODEL, TESTED ON THE FUTURE'),
+        TI(160, 205, 't-serif', 'XGBoost from class · 32 inputs, all known before launch', 'font-size="32"'),
         G([`<rect x="160" y="240" width="560" height="70" rx="8" class="fill-jade" opacity=".75"/>`, T(440, 286, 't-title t-bg', `train · 2023 + 2024 · ${D.test.n_train.toLocaleString('en-US')}`, 'font-size="32" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="740" y="240" width="320" height="70" rx="8" class="fill-pen" opacity=".85"/>`, T(900, 286, 't-title t-bg', 'test · 2025', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="1080" y="240" width="330" height="70" rx="8" class="fill-pen" opacity=".5"/>`, T(1245, 286, 't-title t-bg', 're-test · 2026', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),

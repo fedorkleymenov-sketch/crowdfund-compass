@@ -419,100 +419,28 @@ window.TALK = {
    "caveat": "—"
   },
   {
-   "id": "features",
-   "title": "32 inputs",
-   "section": "Part 3 · How we built it",
-   "theme": "paper",
-   "steps": [
-    {
-     "sp": "F",
-     "cue": "Six groups, 32 inputs",
-     "beat": 0.7,
-     "keys": "32 inputs, 6 groups: ambition, timing, pitch, founder, presentation, product",
-     "say": "32 inputs in six groups, from ambition to the product itself."
-    },
-    {
-     "sp": "F",
-     "cue": "Only what is known before launch",
-     "beat": 0.7,
-     "keys": "only known before launch · history = ended campaigns only · split by launch date",
-     "say": "Only what is known before launch, and the data split by launch date."
-    }
-   ],
-   "source": "docs/results.md: Ambition 5, Timing 4, Pitch 12, Founder 5, Presentation 2, labels 3 + text score.",
-   "caveat": "Text score (TF-IDF on title + blurb) is beyond class."
-  },
-  {
-   "id": "model",
-   "title": "The model",
-   "section": "Part 3 · How we built it",
-   "theme": "paper",
-   "steps": [
-    {
-     "sp": "F",
-     "cue": "Trees × 400 = XGBoost · LR / RF",
-     "beat": 0.7,
-     "keys": "XGBoost (class): 400 small trees · LR, RF ≈ same → data, not algorithm · rule: higher goal never helps",
-     "say": "XGBoost from class: 400 small trees, each fixing the last. Logistic regression and random forest score the same: the data made the difference. One rule: a higher goal never raises the chance."
-    },
-    {
-     "sp": "F",
-     "cue": "From score to the app: range, middle, best move",
-     "beat": 0.7,
-     "keys": "score → Platt: our data (high end) · shifted to official rates (cautious end) · middle · best move = one change at a time",
-     "say": "Platt scaling gives the chance in our data, the high end; Kickstarter's official rates, the cautious end; the app shows the middle. The best move: the plan re-scored, one change at a time."
-    }
-   ],
-   "source": "docs/results.md; advice.py (chances, middle on log-odds, fixes: one change per lever, shown if ≥ 2 points).",
-   "caveat": "Monotone rule and Platt calibration are beyond class."
-  },
-  {
    "id": "test",
-   "title": "Tested on the future",
+   "title": "The model, tested on the future",
    "section": "Part 3 · How we built it",
    "theme": "paper",
    "steps": [
     {
      "sp": "F",
-     "cue": "Train 2023–24 · test 2025 · again 2026",
+     "cue": "XGBoost · 32 inputs · train 2023–24 · test 2025 · again 2026",
      "beat": 0.7,
-     "keys": "train 2023–24 (43,904) · test 2025 · re-test 2026",
-     "say": "Tested on the future: trained on 2023 and 2024, about 44,000 campaigns, tested on 2025, and re-tested on 2026."
+     "keys": "XGBoost from class · 32 inputs, all known before launch · train 2023–24 (43,904) · test 2025 · re-test 2026",
+     "say": "The model is XGBoost, from class, on 32 inputs a founder knows before launch. We trained it on 2023 and 2024, about 44,000 campaigns, tested it on 2025, and re-tested it on 2026."
     },
     {
      "sp": "F",
      "cue": "AUC 0.50 · 0.75 · 0.86",
      "beat": 0.7,
-     "keys": "funded vs failed, same kind: right 86 / 100 (87 on 2026) · coin 50 · six classic 75",
-     "say": "A funded and a failed campaign of the same kind: ranked right 86 times out of 100, 87 on 2026. A coin flip: 50. Six classic inputs: 75."
+     "keys": "funded vs failed, same kind: right 86 / 100 (87 on 2026) · coin 50 · six classic 75 · hypothesis: goal matters, product + track record more",
+     "say": "A funded and a failed campaign of the same kind: ranked right 86 times out of 100, 87 on 2026. A coin flip: 50. Six classic inputs: 75. And our hypothesis? The goal matters, but the product and the track record matter even more."
     }
    ],
-   "source": "data.js test; docs/results.md.",
-   "caveat": "—"
-  },
-  {
-   "id": "hypothesis",
-   "title": "Back to our hypothesis",
-   "section": "Part 3 · Results",
-   "theme": "paper",
-   "steps": [
-    {
-     "sp": "F",
-     "cue": "Raw: 89% vs 20%",
-     "beat": 0.7,
-     "keys": "hypothesis, raw: true · 89% under $1k · 20% above $100k",
-     "say": "Our hypothesis? In raw numbers, true: 89 percent funded under 1,000 dollars, 20 percent above 100,000."
-    },
-    {
-     "sp": "F",
-     "cue": "In the model: 34 · 23 · 19 … 43% yours",
-     "beat": 0.7,
-     "keys": "model: goal + length 19% · product ⅓ · track record ¼ · 43% from inputs founders can change",
-     "say": "But in the model, goal and length explain only 19 percent. The product a third, the track record a quarter. 43 percent of the explanation comes from inputs a founder can change."
-    }
-   ],
-   "source": "data.js sample_bands, shap (mean |SHAP| shares, 2025 test).",
-   "caveat": "—"
+   "source": "data.js test; docs/results.md (XGBoost, 32 inputs, 43,904 training campaigns).",
+   "caveat": "Details (inputs, calibration, range, other models) are for the Q&A."
   },
   {
    "id": "feasible",
@@ -531,8 +459,8 @@ window.TALK = {
      "sp": "F",
      "cue": "Live scoring · same code · tests",
      "beat": 0.7,
-     "keys": "model loaded once, every click scored live · same feature code as training · tests before each update",
-     "say": "The model is cached, every click is scored live with the training code, and tests check every number before each update."
+     "keys": "model loaded once, every click scored live · same feature code as training · tests before each update · «details → Q&A»",
+     "say": "The model is cached, every click is scored live with the training code, and tests check every number before each update. The technical details, we are happy to take in the questions."
     }
    ],
    "source": "app/requirements.txt (pinned), app/models (4 files), preprocess.py, analysis/tests.",
@@ -561,24 +489,6 @@ window.TALK = {
    ],
    "source": "docs/results.md, AUC within category by main category, 2025.",
    "caveat": "Stay on this slide for the discussion."
-  },
-  {
-   "id": "b_models",
-   "title": "Backup · models and the leak",
-   "section": "Backup",
-   "theme": "paper",
-   "backup": true,
-   "steps": [
-    {
-     "sp": "F",
-     "cue": "All models · the video leak",
-     "beat": 0,
-     "keys": "six inputs 0.753 · LR 0.857 · RF 0.858 · XGB 0.859 · video leak found and fixed",
-     "say": "Every model on the same split. We found one leak ourselves: the video field is filled mostly for campaigns Kickstarter showed recently, which depends on success. So video and pre-launch page are used only from 2023, where every campaign has them."
-    }
-   ],
-   "source": "docs/results.md.",
-   "caveat": "—"
   }
  ]
 };

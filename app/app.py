@@ -52,11 +52,11 @@ def similar_table():
 CATS = category_table()
 
 LABELS = {
-    "text_score": "the type of product (as described in title and blurb)", "cat_id": "the category", "parent_c": "the main category",
+    "text_score": "what you're making, judging by your title and blurb", "cat_id": "the category", "parent_c": "the main category",
     "country_c": "the country", "log_goal_usd": "the size of the goal", "goal_ratio": "the goal compared with similar campaigns",
     "log_goal_per_day": "the goal per campaign day", "duration_days": "the campaign length", "goal_is_round": "a round-number goal",
     "launch_month": "the launch month", "launch_weekday": "the launch weekday", "holiday_window": "running over Christmas",
-    "log_prep_days": "the preparation time", "creator_prior_rate": "the creator's share of earlier campaigns funded",
+    "log_prep_days": "the preparation time", "creator_prior_rate": "how many of your earlier campaigns were funded",
     "creator_prior_funded": "the number of earlier funded campaigns", "creator_prior_n": "the number of earlier campaigns",
     "first_timer": "being a first-time creator", "log_days_since_last": "the time since the last campaign",
     "has_video": "the campaign video", "prelaunch_activated": "the pre-launch page", "name_len": "the title length",
@@ -78,12 +78,12 @@ DEFAULT = {"parent": "Games", "cat_name": "Tabletop Games", "country": "CH",
            "blurb": "Plan your route, share your supplies and reach the summit together before the weather turns.",
            "goal_usd": 15000.0, "min_budget_usd": 9000.0, "duration_days": 30, "launch_date": dt.date(2027, 1, 15),     # fixed, so the example gives the same result every day (slide 13)
            "prep_days": 30, "has_video": 1, "prelaunch": 0, "prior_n": 0, "prior_funded": 0, "prior_cancelled": 0, "days_since_last": 180}
-RANGE_LABELS = ("The two ends are two estimates: one from our data, one adjusted to Kickstarter's official funding rate for the category "
-                "(usually the lower one, because our data misses failed campaigns). Our estimate is halfway between the two; it was checked against one public figure only.")
-TIP_CHANCE = "The range is wide because our data shows fewer than half of the unsuccessful campaigns. " + RANGE_LABELS
+RANGE_LABELS = ("We give two estimates: one from our data, and one adjusted to Kickstarter's official success rate for your category "
+                "(usually the lower one, because our data misses failed campaigns). The number in the middle is our best guess; we could only check it against one public figure.")
+TIP_CHANCE = "Why a range? Our data shows fewer than half of the campaigns that failed. " + RANGE_LABELS
 COACH_TEST = ("In a test on 2025 campaigns, re-weighted to Kickstarter's official mix, a coach who sees the riskiest "
               "30% reached about half of all failures, and about 95% of the flagged campaigns failed. A new cohort may differ.")
-FOUNDER_CONTROL = "Less than half of the model's explanation comes from things a founder can change"
+FOUNDER_CONTROL = "Most of the estimate depends on things you can't change before launch, like your product and your track record"
 
 
 #### Helpers (logic unchanged from version 1)
@@ -102,15 +102,15 @@ def tree_path(x):
         val = x[f]; val = -1 if pd.isna(val) else val
         go_left = val <= thr
         if f == "creator_prior_rate" and thr > 0.9:
-            steps.append("Most, but not all, earlier campaigns funded" if go_left else "All earlier campaigns funded")
+            steps.append("most, but not all, of your earlier campaigns funded" if go_left else "all of your earlier campaigns funded")
         elif f == "creator_prior_rate":
-            steps.append("No strong track record yet" if go_left else "Strong track record: most earlier campaigns were funded")
+            steps.append("no strong track record yet" if go_left else "a strong track record")
         elif f == "prelaunch_activated":
-            steps.append("No pre-launch page" if go_left else "Has a pre-launch page")
+            steps.append("no pre-launch page" if go_left else "a pre-launch page")
         elif f == "log_goal_usd":
-            steps.append(f"Goal up to about ${10 ** thr:,.0f}" if go_left else f"Goal above about ${10 ** thr:,.0f}")
+            steps.append(f"a goal up to about ${max(1000, round(10 ** thr, -3)):,.0f}" if go_left else f"a goal above about ${max(1000, round(10 ** thr, -3)):,.0f}")
         elif f == "creator_prior_funded":
-            steps.append(f"Up to {int(thr)} earlier funded campaigns" if go_left else f"More than {int(thr)} earlier funded campaigns")
+            steps.append(f"up to {int(thr)} earlier funded campaigns" if go_left else f"more than {int(thr)} earlier funded campaigns")
         else:
             steps.append(f"{LABELS.get(f, f)} {'low' if go_left else 'high'}")
         node = t["left"][node] if go_left else t["right"][node]
@@ -274,7 +274,7 @@ def score_cohort(df, code_version=CODE_VERSION):
             r = check(c)
             rows.append({"Campaign": c["name"], "Middle estimate (%)": round(r["mid"] * 100), "Chance (low)": round(r["low"] * 100),
                          "Chance (high)": round(r["high"] * 100), "Weakest area": min(LEVERS, key=lambda a: r["areas"][a]),
-                         "Top fix": r["fixes"][0]["change"] if r["fixes"] else "No single change stands out",
+                         "Top fix": r["fixes"][0]["change"] if r["fixes"] else "No single change would help much",
                          "Gain (points)": shown_gain(r["fixes"][0]) if r["fixes"] else 0,                                    # gain rounded as on the check-up card
                          "Gain before rounding": int(r["fixes"][0]["gain"] * 10) / 10 if r["fixes"] else 0.0,              # the number the Adjust test uses (5 or more = Adjust)
                          "Assessment": r["verdict"],
@@ -330,20 +330,20 @@ def goal_tab(c):
     with left:
         st.markdown("<div class='cc-h'>How the chance changes with the goal</div>", unsafe_allow_html=True)
         st.altair_chart(alt.layer(*layers).properties(height=380), width='stretch')
-        st.markdown("<span class='cc-note'>Line = our estimate. Shaded band = range. Green dot = recommended goal. "
-                    "A pattern in past campaigns, not a cause: only the size of the goal changes along the line.</span>", unsafe_allow_html=True)
+        st.markdown("<span class='cc-note'>The line is our estimate for each goal, the shaded band is the range, and the green dot is the goal we recommend. "
+                    "Only the goal changes along the line; everything else in your plan stays the same.</span>", unsafe_allow_html=True)
     with right:
         if rec is None:
             st.markdown(f"<div class='cc-card'><span class='cc-eyebrow'>Recommended goal</span><div class='cc-h' style='color:{ui.RED}'>None covers your budget</div>"
-                        "<span class='cc-note'>Even the lowest goal that covers your budget stays among the riskiest. The goal is not the main problem.</span></div>", unsafe_allow_html=True)
+                        "<span class='cc-note'>Even the lowest goal that covers your budget stays among the riskiest plans, so the goal isn't the main problem.</span></div>", unsafe_allow_html=True)
         else:
             keep = rec.goal == here.goal
             atmin = exact.iloc[(exact.goal - c["min_budget_usd"]).abs().argmin()]
-            why = (f" A goal at your minimum budget: {atmin.mid:.0f}%, but less money."
+            why = (f" Going down to your minimum budget gives {atmin.mid:.0f}%, but you'd raise less."
                    if keep and c["min_budget_usd"] < c["goal_usd"] * 0.98 else "")
             st.markdown(f"<div class='cc-next'><span class='cc-eyebrow'>Recommended goal</span><div class='big' style='font-size:1.7rem'>${(c['goal_usd'] if keep else rec.goal):,.0f}</div>"
-                        f"<div class='sub'>{'Keep your goal.' if keep else 'The highest goal that stays out of the riskiest group.'} "
-                        f"Estimate {rec.mid:.0f}% (range {rec.low:.0f}–{rec.high:.0f}%).{why}</div></div>", unsafe_allow_html=True)
+                        f"<div class='sub'>{'We would keep your goal: about' if keep else 'The highest goal that stays out of the riskiest group: about'} "
+                        f"{rec.mid:.0f}% (range {rec.low:.0f}–{rec.high:.0f}%).{why}</div></div>", unsafe_allow_html=True)
 
 
 def similar_tab(c):
@@ -365,7 +365,7 @@ def similar_tab(c):
     tip_sim = "Similar = same main category and closest on goal, length, preparation time, creator experience, video, pre-launch page and type of product."
     st.markdown(f"<div class='cc-card cc-fade'><span class='cc-eyebrow'>{ui.tip('Most similar past campaigns', tip_sim)}</span>"
                 f"<div style='font-size:2rem;font-weight:800;color:{ui.INK};margin:.2rem 0'>{funded} of 10 were funded</div>"
-                f"<span class='cc-note'>Our data misses many failed campaigns, so this count is on the optimistic side.</span></div>", unsafe_allow_html=True)
+                f"<span class='cc-note'>Our data misses many failed campaigns, so the real count is probably a bit lower.</span></div>", unsafe_allow_html=True)
     cards = ""
     for _, r in near.iterrows():
         colr = ui.GREEN if r.success == 1 else ui.RED
@@ -415,13 +415,13 @@ def what_if(c, r):
         needle = ui.VERDICT["Rethink"] if risky else ui.TEAL
         st.markdown(f"<div class='cc-dial'>{ui.compass(mid2 * 100, float(lo2[0]) * 100, float(hi2[0]) * 100, needle, ghost=r['mid'] * 100, size=200)}"
                     f"<div class='cc-whatif'><span class='pctl'>Your plan</span> <b>{pct(r['mid'])}</b> <span class='pctl'>(grey needle)</span><br>"
-                    f"<span class='pctl'>What-if version</span> <b style='font-size:1.6rem;color:{needle}'>{pct(mid2)}</b></div></div>", unsafe_allow_html=True)
+                    f"<span class='pctl'>With your changes</span> <b style='font-size:1.6rem;color:{needle}'>{pct(mid2)}</b></div></div>", unsafe_allow_html=True)
         diff = round(mid2 * 100) - round(r["mid"] * 100)
         if not changed:
-            st.caption("Move a control to compare.")
+            st.caption("Move a slider to see the difference.")
         else:
-            st.caption(f"{'+' if diff >= 0 else ''}{diff} points · range {pct(float(lo2[0]))}–{pct(float(hi2[0]))}"
-                       + (" · among the riskiest plans (Rethink)" if risky else ""))
+            st.caption(f"That's {abs(diff)} {'point' if abs(diff) == 1 else 'points'} {'more' if diff >= 0 else 'less'} than your plan (range {pct(float(lo2[0]))}–{pct(float(hi2[0]))})."
+                       + (" This version would still be among the riskiest plans." if risky else ""))
 
 def result_card(c, r):
     """A one-page summary to download (HTML, opens in any browser and prints to PDF)."""
@@ -439,8 +439,8 @@ def result_card(c, r):
 <div class='box'><span class='v'>{r['verdict']}</span> <b>{ui.HEADLINE[r['verdict']]}</b>
 <div class='n'>{pct(r['mid'])}</div><small>our estimate of the chance to reach the goal · range {pct(r['low'])}–{pct(r['high'])}</small></div>
 <div class='box'>{move}{'<p><b>Also worth trying:</b></p><ul>' + others + '</ul>' if others else ''}</div>
-<small>Patterns in past Kickstarter campaigns (489,000 collected, 2016–2026), not causes and not a promise. Kickstarter hides many failed campaigns,
-so the chance is shown as a range. HSG · Business Analytics &amp; Data Science Applications · Group 11 · Kleymenov, Arcauz, Braun.</small></body></html>"""
+<small>Based on 489,000 past Kickstarter campaigns (2016–2026). It shows what worked for others, not what will work for you. Many failed campaigns
+never show up in Kickstarter's public lists, so your chance is shown as a range. HSG · Business Analytics &amp; Data Science Applications · Group 11 · Kleymenov, Arcauz, Braun.</small></body></html>"""
 
 
 def coach_map_chart(out, n_coach, height=320, compact=False):
@@ -479,8 +479,8 @@ def coach_map(out, n_coach):
     """The coach map in its box, as on the Coach view."""
     with st.container(border=True):
         st.markdown("<span class='cc-eyebrow'>Coach map</span><div class='cc-h' style='margin-top:.2rem'>Where each team stands</div>"
-                    "<span class='cc-note'>Each dot is a team. Further right = better chance. Higher up = its best tested change adds more points. "
-                    "Ringed dots get your coaching slots. #1 = riskiest, as in the list below; hover a dot for its name.</span>", unsafe_allow_html=True)
+                    "<span class='cc-note'>Each dot is one team. The further right, the better its chances; the higher up, the more its best change would help. "
+                    "Circled teams get your slots. The numbers match the list below; hover over a dot to see its name.</span>", unsafe_allow_html=True)
         st.altair_chart(coach_map_chart(out, n_coach), width="stretch")
 
 def cohort_table(scored, n_coach):
@@ -523,12 +523,12 @@ with st.container(horizontal=True, vertical_alignment="center", gap="small", key
 if page == "Home":
     st.markdown("""<div class='cc-hero cc-fade' style='padding:2.2rem 2.4rem'><span class='cc-eyebrow' style='color:#7FE3C4'>Pre-launch check for Kickstarter</span>
 <h1>Know before you launch.</h1>
-<p>On Kickstarter, a campaign that misses its goal gets nothing, and more than half of all campaigns miss it.
-Crowdfund Compass checks a plan before it goes live and tells you what to change.</p></div>""", unsafe_allow_html=True)
+<p>On Kickstarter, if you miss your goal, you get nothing, and most campaigns do miss it.
+Check your plan here before you launch, and see what to change while you still can.</p></div>""", unsafe_allow_html=True)
     founder, coach = st.columns(2, gap="medium")
     # Left door: the founder, with the example campaign scored live by the same check() as the Check-up page
     with founder:
-        st.markdown(ui.door("founder", "I'm a founder", "Check my campaign in two minutes: a clear verdict, my chance, and the one change that helps most."), unsafe_allow_html=True)
+        st.markdown(ui.door("founder", "I'm a founder", "Describe your campaign in two minutes. You'll see your chances and the one change that would help most."), unsafe_allow_html=True)
         ex = dict(DEFAULT, cat_id=int(CATS[(CATS.parent == DEFAULT["parent"]) & (CATS.name == DEFAULT["cat_name"])].cat_id.iloc[0]),
                   launch_date=pd.Timestamp(DEFAULT["launch_date"]))
         rx = check(ex)
@@ -544,7 +544,7 @@ Crowdfund Compass checks a plan before it goes live and tells you what to change
         st.button("Check my campaign →", type="primary", on_click=go, args=("Check-up", dict(DEFAULT)), width="stretch", key="home_example")
     # Right door: the coach, with the example cohort scored by the same score_cohort() as the Coach view
     with coach:
-        st.markdown(ui.door("coach", "I'm a coach", "Rank a whole cohort and see who needs my time first, and what each team should fix."), unsafe_allow_html=True)
+        st.markdown(ui.door("coach", "I'm a coach", "Upload your teams and see who needs you first, and what to work on with each of them."), unsafe_allow_html=True)
         sc, _ = score_cohort(EXAMPLE_COHORT, CODE_VERSION)
         n_home = int(round(len(sc) * META["verdict"]["default_capacity"]))
         cohort = cohort_table(sc, n_home)
@@ -556,11 +556,11 @@ Crowdfund Compass checks a plan before it goes live and tells you what to change
             st.altair_chart(coach_map_chart(cohort, n_home, height=205, compact=True), width="stretch")
         st.button("Open Coach view →", type="primary", on_click=go, args=("Coach view",), width="stretch", key="door_coach")
     st.markdown("<div class='cc-h' style='margin-top:1.4rem'>How it works for you</div>"
-                "<div class='cc-steps'><div><b>1 · Describe</b>Goal, timing, video, pre-launch page, your track record.</div>"
+                "<div class='cc-steps'><div><b>1 · Describe</b>Your plan: goal, dates, video, pre-launch page and past campaigns.</div>"
                 "<div><b>2 · Get a verdict</b>"
                 f"{ui.badge('Launch')} {ui.badge('Adjust')} {ui.badge('Rethink')}</div>"
-                "<div><b>3 · Improve</b>See the one change linked to the biggest gain, and try your own.</div></div>", unsafe_allow_html=True)
-    st.markdown("<span class='cc-note'>Built on 489,000 past Kickstarter campaigns. Patterns in past campaigns, not promises. "
+                "<div><b>3 · Improve</b>Start with the change that helps most, then try your own ideas.</div></div>", unsafe_allow_html=True)
+    st.markdown("<span class='cc-note'>Based on 489,000 past Kickstarter campaigns. It shows what worked for others; it can't promise what will work for you. "
                 "HSG · Business Analytics & Data Science Applications · Group 11 · Kleymenov, Arcauz, Braun</span>", unsafe_allow_html=True)
 
 
@@ -575,9 +575,9 @@ if page == "Check-up":
         st.markdown("<a class='cc-jump' href='#result'>See my result ↓</a>", unsafe_allow_html=True)
     r = check(c)
     colour = ui.VERDICT[r["verdict"]]
-    explain = {"Launch": "No change stands out. Not a guarantee.",
-               "Adjust": "One change is linked to a clearly higher chance.",
-               "Rethink": "Among the riskiest plans. Talk to a coach first."}[r["verdict"]]
+    explain = {"Launch": "No single change would help much, and the risk isn't extreme. That's still no guarantee.",
+               "Adjust": "One change could make a real difference.",
+               "Rethink": "This plan looks very risky as it stands. Talk it through with a coach before you launch."}[r["verdict"]]
     with right:
         # Layer 1: verdict, one number, one action
         st.markdown(f"<div id='result' style='scroll-margin-top:1rem'></div><div class='cc-verdict cc-fade' style='border-top:5px solid {colour}'>"
@@ -589,15 +589,15 @@ if page == "Check-up":
                     f"<span class='pctl'>range {pct(r['low'])}–{pct(r['high'])}</span></div></div></div>", unsafe_allow_html=True)
         if r["fixes"]:
             f = r["fixes"][0]
-            groundwork = (" It stands for building an audience early." if f["lever"] in ("Pre-launch page", "Preparation") else "")
+            groundwork = (" What counts is building an audience before you launch, not just ticking the box." if f["lever"] in ("Pre-launch page", "Preparation") else "")
             st.markdown(f"<div class='cc-next cc-fade'><span class='cc-eyebrow'>Your best move</span><div class='big' style='font-size:1.35rem'>{escape(f['change'])}</div>"
                         f"{ui.before_after(f['mid_before'], f['mid'], 'Your plan', 'With this change')}"
                         f"<span class='cc-gain'>{gain_text(f)}</span>"
-                        f"<div class='sub' style='margin-top:.5rem'>Funded campaigns did this more often.{groundwork}</div>"
+                        f"<div class='sub' style='margin-top:.5rem'>Campaigns that did this were funded more often.{groundwork}</div>"
                         f"<a class='cc-try' href='#try'>{ui.icon('sliders', 16, '#FFFFFF')} Try your own changes ↓</a></div>", unsafe_allow_html=True)
         else:
             st.markdown("<div class='cc-card cc-fade'><span class='cc-eyebrow'>Your best move</span><div class='cc-h'>No single change stands out</div>"
-                        "<span class='cc-note'>None of the changes we test adds 2 points. Try your own below.</span></div>", unsafe_allow_html=True)
+                        "<span class='cc-note'>None of the changes we test adds even 2 points. Try your own ideas below.</span></div>", unsafe_allow_html=True)
         what_if(c, r)
         if len(r["fixes"]) > 1:
             chips = "".join(f"<span class='cc-chip'><b>{escape(x['change'])}</b> · {x['mid_before']:.0f}% → {x['mid']:.0f}%</span>" for x in r["fixes"][1:])
@@ -614,17 +614,17 @@ if page == "Check-up":
                 """One line under a weak bar when no single change in that area helps much."""
                 if float(r["areas"][area]) > 25: return ""
                 g = r["area_best"].get(area, 0)
-                if g < 2: return "Weak, but no single change here helps: it is the overall set-up."
-                if g < 8: return f"Weak, and the best single change here adds only about {int(g)} points."
+                if g < 2: return "This is a weak spot, but no single change fixes it: it comes from the plan as a whole."
+                if g < 8: return f"This is a weak spot, but changing it alone adds only about {int(g)} points."
                 return ""
             bars = "".join(ui.bar(a_, sub, float(r["areas"][a_]), weak_note(a_)) for a_, sub in LEVERS.items())
-            st.markdown(f"<span class='cc-eyebrow'>What you can change</span><span class='cc-note'> · compared with recent campaigns, 50 = typical</span>"
+            st.markdown(f"<span class='cc-eyebrow'>What you can change</span><span class='cc-note' style='display:block'>Compared with recent campaigns; 50 is average.</span>"
                         f"<div style='margin-top:.6rem'>{bars}</div>", unsafe_allow_html=True)
-            founder = ("<b>First campaign.</b> No track record yet, so preparation matters more." if c["prior_n"] == 0 else
+            founder = ("<b>First campaign.</b> You have no track record yet, so good preparation matters even more." if c["prior_n"] == 0 else
                        f"<b>Track record:</b> {c['prior_funded']} of {c['prior_n'] - c.get('prior_cancelled', 0)} earlier campaigns that ended funded or not funded "
                        f"({ui.band(float(r['areas']['Founder']))[1]} compared with other creators).")
-            product = f"<b>Product type:</b> campaigns for this kind of product have done {'well' if market > 60 else 'about average' if market > 25 else 'poorly'} on Kickstarter."
-            st.markdown(f"<span class='cc-eyebrow'>What you cannot change before launch</span><div style='margin-top:.5rem'><span class='cc-chip'>{founder}</span>"
+            product = f"<b>Product type:</b> {'your kind of product has done well on Kickstarter in the past' if market > 60 else 'your kind of product has done about average on Kickstarter' if market > 25 else 'your kind of product has rarely been funded on Kickstarter'}."
+            st.markdown(f"<span class='cc-eyebrow'>What you can't change before launch</span><div style='margin-top:.5rem'><span class='cc-chip'>{founder}</span>"
                         f"<span class='cc-chip'>{product}</span></div><span class='cc-note'>{FOUNDER_CONTROL}.</span>", unsafe_allow_html=True)
             up = r["shap"][r["shap"] > 0.03].sort_values(ascending=False).head(4); down = r["shap"][r["shap"] < -0.03].head(4)
             st.markdown("<div style='height:.4rem'></div><span class='cc-eyebrow'>What helps and what holds you back</span>", unsafe_allow_html=True)
@@ -632,8 +632,10 @@ if page == "Check-up":
             a.markdown("**Helps your chances**\n\n" + ("\n".join(f"- {LABELS.get(k, k).capitalize()}" for k in up.index) or "- Nothing stands out"))
             b.markdown("**Holds your chances back**\n\n" + ("\n".join(f"- {LABELS.get(k, k).capitalize()}" for k in down.index) or "- Nothing stands out"))
             steps, level = tree_path(r["X"].iloc[0])
-            st.markdown("**In three steps:** " + " → ".join(steps) + f" → campaigns on this path had a **{level}** funding rate.")
-            st.caption("Patterns in past campaigns, not causes. One change is tried at a time, never a goal below your minimum budget.")
+            path = steps[0] if len(steps) == 1 else ", ".join(steps[:-1]) + " and " + steps[-1]
+            outcome = {"lower": "were funded less often than most", "middle": "were funded about as often as most", "higher": "were funded more often than most"}[level]
+            st.markdown(f"**Put simply:** {path}. Past campaigns like that {outcome}.")
+            st.caption("These are patterns from past campaigns, not proof of cause and effect. We test one change at a time and never suggest a goal below your minimum budget.")
     # Go deeper: the former Goal optimizer and Similar campaigns pages (Benchmarks removed 03.12: it did not help a decision)
     st.markdown("<div class='cc-h' style='margin-top:1.4rem;font-size:1.2rem'>Go deeper</div>", unsafe_allow_html=True)
     t1, t2 = st.tabs(["Find your goal", "Similar past campaigns"])
@@ -657,8 +659,8 @@ def read_upload(f):
 
 
 if page == "Coach view":
-    st.markdown("<div class='cc-h' style='font-size:1.5rem'>Who needs your time first?</div><span class='cc-note'>Upload one row per team. "
-                "Teams are ranked from riskiest to safest, and the riskiest get your coaching slots.</span>", unsafe_allow_html=True)
+    st.markdown("<div class='cc-h' style='font-size:1.5rem'>Who needs your time first?</div><span class='cc-note'>Upload a file with one row per team. "
+                "We rank the teams from most to least at risk, and the ones at the top get your coaching slots.</span>", unsafe_allow_html=True)
     a, b = st.columns([3, 2], gap="large")
     uploaded = a.file_uploader("Your cohort (CSV file)", type="csv")
     b.download_button("Download the CSV template", EXAMPLE_COHORT.to_csv(index=False).encode("utf-8"), file_name="cohort_template.csv", width="stretch")
@@ -667,7 +669,7 @@ if page == "Coach view":
         st.error("This file could not be read as a table (empty, or not a CSV). Download the template, fill in one row per team and upload it again.")
         st.stop()
     if uploaded is None:
-        b.caption("No file yet: showing an example cohort of 6 teams.")
+        b.caption("No file uploaded yet, so here's an example with 6 teams.")
     scored, message = score_cohort(data, CODE_VERSION)
     if message["problems"]:
         st.warning(f"**{message['scored']} of {message['n']} rows scored.** Fix these rows in your file and upload it again:\n\n" + "\n".join(f"- {p}" for p in message["problems"]))
@@ -691,7 +693,7 @@ if page == "Coach view":
         summary = " ".join(f"<span>{ui.badge(v)} {counts.get(v, 0)}</span>" for v in ("Rethink", "Adjust", "Launch"))
         st.markdown(f"<div class='cc-counts' style='margin:.4rem 0 .8rem 0'>{summary}</div>", unsafe_allow_html=True)
         coach_map(out, n_coach)
-        cutoff = f"<div class='cc-cutoff'>Your capacity: {n_coach} {'team' if n_coach == 1 else 'teams'} · above this line = coaching slot</div>"
+        cutoff = f"<div class='cc-cutoff'>You have time for {n_coach} {'team' if n_coach == 1 else 'teams'}: everyone above this line gets a slot.</div>"
         if n_coach == 0:
             st.markdown(cutoff, unsafe_allow_html=True)
         for i, row in out.iterrows():
@@ -712,7 +714,7 @@ if page == "Coach view":
                 d2.button("Open in Check-up →", key=f"open_{rank}", on_click=go, args=("Check-up", campaigns.iloc[i]), width="stretch")
             if rank == n_coach:
                 st.markdown(cutoff, unsafe_allow_html=True)
-        st.caption("Ranked by risk: the cautious end of each team's range. The % is our estimate of the chance to reach the goal.")
+        st.caption("Teams are ranked by the low end of their range, to stay on the safe side. The % is our estimate of each team's chance to reach its goal.")
         with st.expander("Full table and download", expanded=False):
             tint = {v: ui.SOFT[c] for v, c in ui.VERDICT.items()}
             st.dataframe(out.style.apply(lambda row: [f"background-color: {tint[row.Verdict]}" if col == "Verdict" else "" for col in out.columns], axis=1),
@@ -739,26 +741,26 @@ if page == "How it works":
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>Can you trust it?</div>", unsafe_allow_html=True)
     st.markdown(f"""<div class='cc-big3 cc-fade'>
 <div><div class='n'>{pairs} / 100</div><div class='t'>times it ranks a funded campaign above a failed one of the same kind</div></div>
-<div><div class='n'>29 vs 27</div><div class='t'>per 100 teams with 30 coaching slots: teams that later missed their goal, flagged by the model vs. a paper scorecard (2025, re-weighted to Kickstarter's official mix)</div></div>
-<div><div class='n'>39,523</div><div class='t'>later campaigns (2025 and Jan–Jun 2026), not used to train the model, used to evaluate it</div></div></div>""", unsafe_allow_html=True)
+<div><div class='n'>29 vs 27</div><div class='t'>with 30 slots for 100 teams, our list found about 29 of the teams that later failed; a simple paper checklist found 27 (tested on 2025)</div></div>
+<div><div class='n'>39,523</div><div class='t'>newer campaigns (2025 and early 2026) that the model never saw while learning; we used them to test it</div></div></div>""", unsafe_allow_html=True)
     # 3. The three verdicts, one line each
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>What the verdict means</div>"
-                f"<div class='cc-verdicts'><div>{ui.badge('Launch')}<span>No single tested change stands out and the risk is not extreme. Check the range before deciding.</span></div>"
-                f"<div>{ui.badge('Adjust')}<span>One change is linked to at least {META['verdict']['adjust_gain']:.0f} more points.</span></div>"
-                f"<div>{ui.badge('Rethink')}<span>Among the riskiest plans. Talk to a coach first.</span></div></div>", unsafe_allow_html=True)
+                f"<div class='cc-verdicts'><div>{ui.badge('Launch')}<span>No single change would help much, and the risk isn't extreme. Still, look at the range before you decide.</span></div>"
+                f"<div>{ui.badge('Adjust')}<span>One change could add {META['verdict']['adjust_gain']:.0f} points or more.</span></div>"
+                f"<div>{ui.badge('Rethink')}<span>One of the riskiest plans we see. Talk to a coach before you launch.</span></div></div>", unsafe_allow_html=True)
     # 4. Keep in mind: three one-liners
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>Keep in mind</div>"
-                f"<div class='cc-keep'><div>{ui.icon('pattern', 18)} <b>Patterns, not causes.</b> It shows what funded campaigns did, not what makes them succeed.</div>"
-                f"<div>{ui.icon('range', 18)} <b>The ranking is solid, the % is rough.</b> That is why you see a range.</div>"
-                f"<div>{ui.icon('hidden', 18)} <b>Many failed campaigns are hidden.</b> Our data misses about half of them.</div></div>", unsafe_allow_html=True)
+                f"<div class='cc-keep'><div>{ui.icon('pattern', 18)} <b>It learns from the past.</b> It shows what funded campaigns had in common, not what made them succeed.</div>"
+                f"<div>{ui.icon('range', 18)} <b>The order is reliable; the exact % less so.</b> That's why you see a range.</div>"
+                f"<div>{ui.icon('hidden', 18)} <b>Many failures are missing.</b> About half of the failed campaigns never show up in Kickstarter's public lists, so our numbers lean optimistic.</div></div>", unsafe_allow_html=True)
     # 5. The numbers behind it: shown directly, one plain sentence each
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>The numbers behind it</div>"
                 "<span class='cc-note'>Measured on real campaigns the model had never seen.</span>", unsafe_allow_html=True)
     st.markdown(f"""<div class='cc-proof cc-fade'>
-<div><div class='n'>{T['auc_within_category_2025']:.2f}</div><div class='t'><b>Ranking quality</b> on 2025 campaigns ({T['auc_within_category_2026h1']:.2f} on Jan–Jun 2026). 0.5 is a coin flip, 1 is perfect; above 0.85 is high on the course's scale.</div></div>
-<div><div class='n'>{T['accuracy_2025'] * 100:.0f}%</div><div class='t'><b>Right calls</b> (funded or not) on 2025, against 71% for always saying "funded".</div></div>
-<div><div class='n'>51.1% / 44.5%</div><div class='t'><b>Eventual failures flagged by the coach's list</b> with slots for 30 of 100 teams: with the model vs. the best category rule (a one-page scorecard: 47.6%). 2025 test, re-weighted to Kickstarter's official mix.</div></div>
-<div><div class='n'>85% / 47%</div><div class='t'><b>What our data holds</b> of Kickstarter's funded / unsuccessful campaigns. That is why you see a range, not one number.</div></div></div>""",
+<div><div class='n'>{T['auc_within_category_2025']:.2f}</div><div class='t'><b>How well it ranks campaigns</b>, tested on 2025 ({T['auc_within_category_2026h1']:.2f} on early 2026). A coin flip would get 0.5 and a perfect model 1; above 0.85 counts as high in our course.</div></div>
+<div><div class='n'>{T['accuracy_2025'] * 100:.0f}%</div><div class='t'><b>Right calls</b> on 2025 campaigns, funded or not. Always guessing "funded" would get 71%.</div></div>
+<div><div class='n'>51.1% / 44.5%</div><div class='t'><b>Of the teams that later failed</b>, the share our list puts in 30 slots per 100 teams, against the best rule based on the category alone (a one-page checklist gets 47.6%). Tested on 2025.</div></div>
+<div><div class='n'>85% / 47%</div><div class='t'><b>How much of Kickstarter's</b> funded and unsuccessful campaigns our data contains. That's why you see a range, not one number.</div></div></div>""",
                 unsafe_allow_html=True)
     st.caption("AI use: code and analysis were developed with Claude (Anthropic) in November–December 2026 and reviewed by the team. "
                "Official rates: Kickstarter stats page, last updated 1 January 2026. Data: Web Robots (webrobots.io/kickstarter-datasets).")

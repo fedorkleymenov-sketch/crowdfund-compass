@@ -8,10 +8,10 @@ def txt(at): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," "," ".join(m.value for
 def ni(at,label): return [w for w in at.number_input if w.label.startswith(label)][0]
 def report(name, at):
     t=txt(at)
-    whatif=re.findall(r"Your plan (\d+)% \(grey needle\) What-if version (\d+)%",t)
+    whatif=re.findall(r"Your plan (\d+)% \(grey needle\) With your changes (\d+)%",t)
     ver=re.findall(r"\b(Rethink|Adjust|Launch)\b",t)[:1]
     pctv=re.findall(r"(\d+)% chance to reach",t)[:1]
-    cap=[c.value for c in at.caption if "Move a control" in c.value or "points ·" in c.value]
+    cap=[c.value for c in at.caption if "Move a slider" in c.value or "than your plan" in c.value]
     print(f"{name:38} exc={len(at.exception)} verdict={ver} pct={pctv} whatif={whatif[:1]} cap={cap[:1]} warn={[w.value[:60] for w in at.warning]}")
     for e in at.exception: print("   EXC:", e.message[:300])
 # 1 odd goals

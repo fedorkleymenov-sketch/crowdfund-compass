@@ -7,7 +7,7 @@ def txt(at): return re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," "," ".join(m.value for
 at=AppTest.from_file(APP,default_timeout=180); at.query_params["page"]="Check-up"; at.run()
 t=[x for x in at.toggle if x.label=="Pre-launch page" and x.key and x.key.startswith("wi_")][0]
 t.set_value(True).run()
-m=re.findall(r"Your plan (\d+)% \(grey needle\) What-if version (\d+)%", txt(at)); print("what-if pre-launch:", m, [c.value for c in at.caption if "points against" in c.value])
+m=re.findall(r"Your plan (\d+)% \(grey needle\) With your changes (\d+)%", txt(at)); print("what-if pre-launch:", m, [c.value for c in at.caption if "than your plan" in c.value])
 assert m and m[0]==("40","63"), m
 # 2 home example buttons
 at=AppTest.from_file(APP,default_timeout=180); at.run()

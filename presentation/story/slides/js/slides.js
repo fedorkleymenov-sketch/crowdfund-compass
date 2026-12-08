@@ -486,6 +486,11 @@
         arrow('M450 360 L560 360', 'ln ln-3'),
         COUNT(590, 400, 489000, 110, 't-huge', { sep: true, ms: 1500 }),
         TI(600, 450, 't-serif', 'campaigns, up to 2026', 'font-size="32"'),
+        G([card(1080, 196, 410, 340, 177), T(1106, 240, 't-kicker', 'OUR DATA · SOURCE', 'font-size="17"'),
+          T(1106, 290, 't-title', 'Kickstarter campaigns', 'font-size="32"'), T(1106, 322, 't-mute', 'goal, dates, category, text, result…', 'font-size="20"'),
+          T(1106, 376, 't-serif', 'Source: Web Robots', 'font-size="28"'), T(1106, 406, 't-mute', 'webrobots.io · free public archive that', 'font-size="20"'),
+          T(1106, 432, 't-mute', 'regularly saves Kickstarter\u2019s public lists', 'font-size="20"'),
+          T(1106, 482, 't-serif t-pen', '24 saves merged,', 'font-size="26"'), T(1106, 514, 't-serif t-pen', 'each campaign kept once', 'font-size="26"')], 'data-a="rise" data-dy="30"'),
 
       ]),
       F(1, [
@@ -560,7 +565,6 @@
         G([COUNT(108, 300, 32, 110, 't-huge t-pen'), T(245, 270, 't-serif', 'inputs a founder', 'font-size="30"'), T(245, 306, 't-serif', 'knows before launch', 'font-size="30"')], 'data-a="ink"'),
         ...g.map(([n, c, e], i) => G([T(112, 378 + i * 66, 't-title', n, 'font-size="31"'), T(340, 378 + i * 66, 't-title t-pen', String(c), 'font-size="31" text-anchor="end"'),
           T(362, 378 + i * 66, 't-it t-soft', e, 'font-size="26"')], 'data-a="rise" data-dy="16" data-gap="110"')),
-        TI(112, 790, 't-mute', 'not used: backers or pledges (only known later)', 'font-size="21"'),
       ]),
       F(1, [
         TI(1490, 196, 't-mute', 'one small tree, like the 400 inside XGBoost', 'font-size="20" text-anchor="end"'),

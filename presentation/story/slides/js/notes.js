@@ -195,15 +195,15 @@ window.TALK = {
      "sp": "A",
      "cue": "Adjust · 40% (23–60)",
      "beat": 0.7,
-     "keys": "verdict: Adjust · about 40%, range 23–60 · low end = Kickstarter's official rates · high end = our data",
-     "say": "Her verdict: Adjust. About 40 percent, between 23 and 60: the low end is adjusted to Kickstarter's official rates, the high end comes from our data."
+     "keys": "verdict: Adjust · about 40%, range 23–60 · two estimates: our data · adjusted to Kickstarter's official rates",
+     "say": "Her verdict: Adjust. About 40 percent, between 23 and 60. The range comes from two estimates: one from our data, one adjusted to Kickstarter's official rates."
     },
     {
      "sp": "A",
      "cue": "The three verdicts",
      "beat": 0.7,
-     "keys": "Launch = no change stands out · Adjust = one change adds 5+ points · Rethink = even the cautious end very low",
-     "say": "Launch: no single change stands out. Adjust: one change clearly helps. Rethink: it needs more than a fix."
+     "keys": "Launch = no change stands out · Adjust = one tested change moves the estimate 5+ points · Rethink = even the cautious end very low",
+     "say": "Launch: no single change stands out. Adjust: one tested change moves the estimate by at least five points. Rethink: it needs more than a fix."
     }
    ],
    "source": "advice.py verdict(): Rethink if the low end < 11.5%; Adjust if one change adds ≥ 5 points; otherwise Launch.",
@@ -237,14 +237,14 @@ window.TALK = {
      "cue": "Best move: a pre-launch page",
      "beat": 0.7,
      "keys": "best move: pre-launch page · fans sign up before day one · 3 in 4 board games have one, Lea not",
-     "say": "Her best move: a pre-launch page, where fans sign up before day one. 3 in 4 board games have one; Lea doesn't."
+     "say": "Her best move: a pre-launch page, where fans sign up before day one. In our data, 3 in 4 board games have one; Lea doesn't."
     },
     {
      "sp": "A",
      "cue": "She tries it: 40 → 63",
      "beat": 1.5,
-     "keys": "she tries it: 40 → 63 · «try it on your phone»",
-     "say": "She switches it on: 40 to 63."
+     "keys": "she tries it: estimate 40 → 63 · «try it on your phone»",
+     "say": "She switches it on: the estimate moves from 40 to 63."
     }
    ],
    "source": "App screenshots; 75.6% of Tabletop Games campaigns 2023–26 with a pre-launch page (similar.parquet).",
@@ -261,7 +261,7 @@ window.TALK = {
      "cue": "The trail: page 63",
      "beat": 0.7,
      "keys": "1. pre-launch page: 63 · build fans first",
-     "say": "Now she decides, step by step. The pre-launch page: 63."
+     "say": "Now she decides, step by step, each change added to the last. The pre-launch page: 63."
     },
     {
      "sp": "A",
@@ -298,15 +298,15 @@ window.TALK = {
      "sp": "A",
      "cue": "Board game #12 · hardware #7",
      "beat": 0.7,
-     "keys": "board game #12 of 75 → Lea's choice holds · best product: hardware 83%",
-     "say": "Board games: 12th of 75, so Lea keeps her game. The best product: hardware, 83."
+     "keys": "board game #12 of 75 → Lea's choice holds · highest product type: hardware, #7, 83%",
+     "say": "Board games: 12th of 75, so Lea keeps her game. The highest product type: hardware, 7th, 83."
     },
     {
      "sp": "A",
      "cue": "The valley: app 22, website · handover",
      "beat": 0.5,
-     "keys": "bottom: app 22%, website last · for a startup: something people can hold · «Nico»",
-     "say": "At the bottom: an app, 22, and a website. So for a startup: build something people can hold, not an app. And Lea's coach? Nico."
+     "keys": "bottom: app 22%, website last · under the same plan: hardware far above apps · «Nico»",
+     "say": "At the bottom: an app, 22, and a website. So under the same plan, hardware did far better than apps. And Lea's coach? Nico."
     }
    ],
    "source": "best.js (reference plan: first campaign, $10,000, 21 days, 60 days of preparation, video, pre-launch page); robust in 12 variants.",
@@ -356,8 +356,8 @@ window.TALK = {
      "sp": "N",
      "cue": "The coach map",
      "beat": 0.7,
-     "keys": "map: each dot a team · → chance · ↑ gain of its best move · ringed = gets a slot",
-     "say": "Each dot is a team: right means a better chance, up means one change helps more. Ringed dots get a slot."
+     "keys": "map: each dot a team · → middle estimate · ↑ what its best tested change adds · ringed = gets a slot",
+     "say": "Each dot is a team: right means a higher estimate, up means its best tested change adds more. Ringed dots get a slot."
     },
     {
      "sp": "N",
@@ -387,8 +387,8 @@ window.TALK = {
      "sp": "N",
      "cue": "#1 BudgetBuddy · #4 Lea",
      "beat": 0.5,
-     "keys": "#1 BudgetBuddy, an AI app: 1% · #4 Lea's Alpine Trails: same best move · coach knows who first + what to work on · «Fedor?»",
-     "say": "Number one: BudgetBuddy, an AI app, 1 percent. Number four: Lea's game, with the same best move she got. So the coach knows who comes first, and what to work on with each team. Fedor?"
+     "keys": "#1 BudgetBuddy, an AI app: 1% · #4 Lea's Alpine Trails: same best move · 2025 test: 29 vs 27 failing teams found per 100 (paper scorecard) · «Fedor?»",
+     "say": "Number one: BudgetBuddy, an AI app, 1 percent. Number four: Lea's game, with the same best move she got. In our 2025 test, with 30 slots per 100 teams, this list found about 29 teams that later failed, against 27 for a paper scorecard. Fedor?"
     }
    ],
    "source": "App screenshot, ranked list (example cohort).",
@@ -459,8 +459,8 @@ window.TALK = {
      "sp": "F",
      "cue": "Why XGBoost · every model has a job",
      "beat": 0.7,
-     "keys": "kept XGBoost: one rule, a higher goal never raises the chance · jobs: LR = cross-check · small tree = «why» path · text mining = title + blurb",
-     "say": "We kept XGBoost because it takes one rule: a higher goal never raises the chance. And every model has a job: logistic regression is our cross-check, a small tree gives the why-path in the app, and text mining scores the title and blurb."
+     "keys": "kept XGBoost: one rule, raising the goal alone never raises the estimate · jobs: LR = cross-check · small tree = «why» path · text mining = title + blurb",
+     "say": "We kept XGBoost because it takes one rule: raising the goal alone, with the rest of the plan fixed, never raises the estimate. And every model has a job: logistic regression is our cross-check, a small tree gives the why-path in the app, and text mining scores the title and blurb."
     }
    ],
    "source": "docs/results.md, section 2 (AUC within category, test 2025): category rule 0.500, decision tree 0.823, logistic regression 0.857, random forest 0.858, XGBoost 0.859.",
@@ -483,8 +483,8 @@ window.TALK = {
      "sp": "F",
      "cue": "Lea doesn't need luck · QR",
      "beat": 2,
-     "keys": "founders: what to fix · coaches: who first · «it's live: scan the code» · «Lea doesn't need luck. She needs a compass.» · thank you",
-     "say": "Founders learn what to fix, coaches who needs help first. And it's live: scan the code. Lea doesn't need luck. She needs a compass. Thank you."
+     "keys": "founders: what to fix · coaches: who first · «runs on Streamlit Cloud: loads the trained model, scores your plan live · scan the code» · «Lea doesn't need luck. She needs a compass.» · thank you",
+     "say": "Founders learn what to fix, coaches who needs help first. The app runs on Streamlit Community Cloud: it loads the trained model and scores your plan every time you change it. Scan the code. Lea doesn't need luck. She needs a compass. Thank you."
     }
    ],
    "source": "docs/results.md, AUC within category by main category, 2025.",

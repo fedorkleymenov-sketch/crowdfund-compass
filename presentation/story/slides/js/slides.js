@@ -632,7 +632,7 @@
       ]),
       F(1, [
         G([card(1060, 196, 430, 200, 233), T(1086, 238, 't-kicker', 'WHY XGBOOST ANYWAY', 'font-size="17"'), T(1086, 284, 't-title', 'it takes one rule:', 'font-size="32"'),
-          T(1086, 324, 't-title t-pen', 'a higher goal never', 'font-size="32"'), T(1086, 362, 't-title t-pen', 'raises the chance', 'font-size="32"'), T(1464, 382, 't-mute', 'beyond class', 'font-size="17" text-anchor="end"')], 'data-a="rise" data-dy="30"'),
+          T(1086, 324, 't-title t-pen', 'raising the goal alone', 'font-size="32"'), T(1086, 362, 't-title t-pen', 'never raises the estimate', 'font-size="32"'), T(1464, 382, 't-mute', 'beyond class', 'font-size="17" text-anchor="end"')], 'data-a="rise" data-dy="30"'),
         TI(1060, 460, 't-kicker', 'EVERY MODEL HAS A JOB', 'font-size="17"'),
         ...jobs.map(([a, b], i) => G([tick(1062, 508 + i * 72, 0.55), T(1100, 500 + i * 72, 't-title', a, 'font-size="27"'), T(1100, 530 + i * 72, 't-mute', b, 'font-size="21"')], 'data-a="rise" data-dy="16" data-gap="160"')),
       ]),
@@ -784,14 +784,14 @@
   // ------------------------------------------------------------------ 9 verdict
   const verdictPage = { build(svg) {
     const w = 660, h = 34 + w * 624 / 1089;
-    const vd = [['Launch', 'fill-jade', 'no change stands out'], ['Adjust', 'fill-ochre', 'one change adds 5+ points'], ['Rethink', 'fill-pen', 'even the cautious end is very low']];
+    const vd = [['Launch', 'fill-jade', 'no change stands out'], ['Adjust', 'fill-ochre', 'one tested change: +5 points or more'], ['Rethink', 'fill-pen', 'even the cautious end is very low']];
     put(svg, [
       F(0, [
         kick("PART 1 · LEA'S VERDICT"),
         screen(110, 190, w, h, 'img/app/verdict.jpg', 91),
         G([ring(110 + 412, 190 + 254, 108, 92, 4, 'ln ln-pen', '', 60)], 'data-a="draw" data-ms="700"'),
         note(110, 680, 'about 40% · somewhere between 23 and 60', 40, 't-hand t-pen'),
-        TI(112, 730, 't-mute', 'low end: shifted to Kickstarter\'s official rates · high end: our data', 'font-size="22"'),
+        TI(112, 730, 't-mute', 'two estimates: one from our data, one adjusted to Kickstarter\'s official rates', 'font-size="22"'),
       ]),
       F(1, [
         TI(860, 200, 't-kicker', 'THREE POSSIBLE VERDICTS', 'font-size="18"'),
@@ -874,13 +874,13 @@
         note(sx - 170, Y(folk.mid) + 150, 'projects with fans', 36, 't-hand t-pen', 'text-anchor="end"'),
       ]),
       F(1, [
-        side(hw, `#${hw.rank} OF ${B.n} · THE BEST PRODUCT`, 1010, 470, 874, Y(hw.mid), 'fill-jade'),
+        side(hw, `#${hw.rank} OF ${B.n} · HIGHEST PRODUCT TYPE`, 1010, 470, 874, Y(hw.mid), 'fill-jade'),
         side(bg, `#${bg.rank} OF ${B.n} · LEA'S CHOICE ✓`, 1010, 560, 884, Y(bg.mid) + 6, 'fill-ochre', false),
         G([meeple(1440, 572, 1.1, 'fill-ochre')], 'data-a="pop"'),
       ]),
       F(2, [
         low(app, 330, Y(app.mid), 'start'), low(web, 1270, Y(web.mid), 'end'),
-        note(800, 800, 'for a startup: something people can hold, not an app', 36, 't-hand t-pen', 'text-anchor="middle"'),
+        note(800, 800, 'under the same plan: hardware far above apps and websites', 36, 't-hand t-pen', 'text-anchor="middle"'),
       ]),
     ]);
   } };
@@ -904,7 +904,7 @@
   // ------------------------------------------------------------------ 16 coach view: map
   const coachmap = { build(svg) {
     const w = 900, h = 34 + w * 686 / 1400;
-    const how = [['each dot = one team', 't-title'], ['→ right: a better chance', 't-title'], ['↑ up: one change helps more', 't-title'], ['◎ ringed: gets a slot', 't-title t-pen']];
+    const how = [['each dot = one team', 't-title'], ['→ right: a better chance', 't-title'], ['↑ up: its best tested change adds more', 't-title'], ['◎ ringed: gets a slot', 't-title t-pen']];
     put(svg, [
       F(0, [
         kick('PART 2 · THE COACH VIEW · STEP 2: THE MAP'),

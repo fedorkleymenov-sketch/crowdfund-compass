@@ -739,8 +739,8 @@ if page == "How it works":
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>Can you trust it?</div>", unsafe_allow_html=True)
     st.markdown(f"""<div class='cc-big3 cc-fade'>
 <div><div class='n'>{pairs} / 100</div><div class='t'>times it ranks a funded campaign above a failed one of the same kind</div></div>
-<div><div class='n'>29 vs 27</div><div class='t'>per 100 teams with 30 coaching slots: teams that missed their goal, found by the model vs. a paper scorecard</div></div>
-<div><div class='n'>39,500</div><div class='t'>campaigns from 2025–26 it had never seen, used as the test</div></div></div>""", unsafe_allow_html=True)
+<div><div class='n'>29 vs 27</div><div class='t'>per 100 teams with 30 coaching slots: teams that later missed their goal, flagged by the model vs. a paper scorecard (2025, re-weighted to Kickstarter's official mix)</div></div>
+<div><div class='n'>39,523</div><div class='t'>later campaigns (2025 and Jan–Jun 2026), not used to train the model, used to evaluate it</div></div></div>""", unsafe_allow_html=True)
     # 3. The three verdicts, one line each
     st.markdown("<div class='cc-h' style='margin-top:1.3rem'>What the verdict means</div>"
                 f"<div class='cc-verdicts'><div>{ui.badge('Launch')}<span>No single tested change stands out and the risk is not extreme. Check the range before deciding.</span></div>"
@@ -757,7 +757,7 @@ if page == "How it works":
     st.markdown(f"""<div class='cc-proof cc-fade'>
 <div><div class='n'>{T['auc_within_category_2025']:.2f}</div><div class='t'><b>Ranking quality</b> on 2025 campaigns ({T['auc_within_category_2026h1']:.2f} on Jan–Jun 2026). 0.5 is a coin flip, 1 is perfect; above 0.85 is high on the course's scale.</div></div>
 <div><div class='n'>{T['accuracy_2025'] * 100:.0f}%</div><div class='t'><b>Right calls</b> (funded or not) on 2025, against 71% for always saying "funded".</div></div>
-<div><div class='n'>51.1% / 44.5%</div><div class='t'><b>Failures a coach reaches</b> with slots for 30 of 100 teams: with the model vs. the best category rule (a one-page scorecard: 47.6%). 2025 test, re-weighted to Kickstarter's official mix.</div></div>
+<div><div class='n'>51.1% / 44.5%</div><div class='t'><b>Eventual failures flagged by the coach's list</b> with slots for 30 of 100 teams: with the model vs. the best category rule (a one-page scorecard: 47.6%). 2025 test, re-weighted to Kickstarter's official mix.</div></div>
 <div><div class='n'>85% / 47%</div><div class='t'><b>What our data holds</b> of Kickstarter's funded / unsuccessful campaigns. That is why you see a range, not one number.</div></div></div>""",
                 unsafe_allow_html=True)
     st.caption("AI use: code and analysis were developed with Claude (Anthropic) in November–December 2026 and reviewed by the team. "

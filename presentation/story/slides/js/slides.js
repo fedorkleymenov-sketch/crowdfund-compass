@@ -480,7 +480,7 @@
     const groups = ['ambition', 'timing', 'pitch', 'founder', 'presentation', 'product'];
     put(svg, [
       F(0, [
-        kick('PART 3 · HOW WE BUILT IT · THE DATA'),
+        kick('BACKUP · HOW WE BUILT IT · THE DATA'),
         G(sheets, 'data-a="stagger"'),
         T(140, 572, 't-serif', '24 public snapshots', 'font-size="28" data-a="ink"'),
         arrow('M450 360 L560 360', 'ln ln-3'),
@@ -534,7 +534,7 @@
     const t = D.test, X = (a) => 160 + (a - 0.5) * 2560;
     put(svg, [
       F(0, [
-        kick('PART 3 · HOW WE BUILT IT · THE MODEL, TESTED ON THE FUTURE'),
+        kick('BACKUP · HOW WE BUILT IT · THE MODEL, TESTED ON THE FUTURE'),
         TI(160, 205, 't-serif', 'trained on the past, tested on the future', 'font-size="32"'),
         G([`<rect x="160" y="240" width="560" height="70" rx="8" class="fill-jade" opacity=".75"/>`, T(440, 286, 't-title t-bg', `train · 2023 + 2024 · ${D.test.n_train.toLocaleString('en-US')}`, 'font-size="32" text-anchor="middle"')], 'data-a="grow"'),
         G([`<rect x="740" y="240" width="320" height="70" rx="8" class="fill-pen" opacity=".85"/>`, T(900, 286, 't-title t-bg', 'test · 2025', 'font-size="34" text-anchor="middle"')], 'data-a="grow"'),
@@ -561,7 +561,7 @@
       T((x1 + x2) / 2 + (x2 < x1 ? -16 : 16), (y1 + y2) / 2, red ? 't-hand t-pen' : 't-mute', lab, `font-size="${red ? 26 : 20}" text-anchor="${x2 < x1 ? 'end' : 'start'}"`)]);
     put(svg, [
       F(0, [
-        kick('PART 3 · HOW WE BUILT IT · HOW THE MODEL DECIDES'),
+        kick('BACKUP · HOW WE BUILT IT · HOW THE MODEL DECIDES'),
         G([COUNT(108, 300, 32, 110, 't-huge t-pen'), T(245, 270, 't-serif', 'inputs a founder', 'font-size="30"'), T(245, 306, 't-serif', 'knows before launch', 'font-size="30"')], 'data-a="ink"'),
         ...g.map(([n, c, e], i) => G([T(112, 378 + i * 66, 't-title', n, 'font-size="31"'), T(340, 378 + i * 66, 't-title t-pen', String(c), 'font-size="31" text-anchor="end"'),
           T(362, 378 + i * 66, 't-it t-soft', e, 'font-size="26"')], 'data-a="rise" data-dy="16" data-gap="110"')),
@@ -650,7 +650,7 @@
     const jobs = [['XGBoost', 'the chance in the app'], ['logistic regression', 'the cross-check: same result'], ['decision tree, 3 questions', 'the “why” path in the app'], ['text mining (TF-IDF)', 'the score of title and blurb']];
     put(svg, [
       F(0, [
-        kick('PART 3 · HOW WE BUILT IT · WHICH MODEL?'),
+        kick('BACKUP · HOW WE BUILT IT · WHICH MODEL?'),
         head('We let the models compete.', 52),
         TI(110, 282, 't-mute', 'a funded vs a failed campaign of the same kind: how often ranked right (AUC) · test 2025', 'font-size="21"'),
         P(`M${x0} ${y0 - 40} L${x0} ${y0 + 4 * dy + 30}`, 'ln ln-1 ln-soft', 'stroke-dasharray="4 6"'),
@@ -680,7 +680,7 @@
     const limits = [['patterns,', 'not causes'], ['the exact %', 'is rough → a range'], ['hidden failures', 'leave some bias']];
     put(svg, [
       F(0, [
-        kick('PART 3 · WHERE IT WORKS, WHERE IT FAILS'),
+        kick('WHERE IT WORKS, WHERE IT FAILS'),
         T(110, 226, 't-serif', 'ranking quality by category', 'font-size="26" data-a="ink"'),
         T(110, 258, 't-mute', '(AUC within category, 2025)', 'font-size="19" data-a="ink"'),
         P(`M${X(0.745)} 240 L${X(0.905)} 240`, 'ln ln-2'),
@@ -697,6 +697,21 @@
           T(qx + q.n * s / 2, qy + q.n * s + 46, 't-type', 'crowdfund-compass.streamlit.app', 'font-size="15" text-anchor="middle"')], 'data-a="pop" data-from="1.3"'),
         seal(1120, 640, 60, -6),
         note(112, 806, 'Thank you!', 44, 't-hand t-pen'),
+      ]),
+    ]);
+  } };
+
+
+  // ----------------------------------------------------------------- backup divider: part 3 (how we built it) for the Q&A
+  const backup3 = { build(svg) {
+    const items = [['19', 'The data', '489,000 campaigns · 85% vs 47%'], ['20', 'How the model decides', '32 inputs · 400 small trees'], ['21', 'Tested on the future', '86 out of 100'], ['22', 'We let the models compete', 'every class model ≈ 0.86']];
+    put(svg, [
+      F(0, [
+        kick('BACKUP · FOR THE Q&A'),
+        head('Part 3 · How we built it', 64),
+        ...items.map(([n, t, d], i) => G([T(160, 400 + i * 92, 't-title t-pen', n, 'font-size="40"'), T(250, 400 + i * 92, 't-title', t, 'font-size="40"'),
+          T(820, 400 + i * 92, 't-it t-soft', d, 'font-size="30"')], 'data-a="rise" data-dy="16" data-gap="120"')),
+        note(160, 800, 'Fedor · questions on the data, the model and the tests', 32),
       ]),
     ]);
   } };
@@ -776,7 +791,7 @@
       F(1, [
         sign(110, 706, 340, '1 · the founder', 'Alexandre', 'data-a="ink"'),
         sign(600, 706, 340, '2 · the coach', 'Nico', 'data-a="ink"'),
-        sign(1090, 706, 340, '3 · how we built it', 'Fedor', 'data-a="ink"'),
+        sign(1090, 706, 340, '3 · limits, close, Q&A', 'Fedor', 'data-a="ink"'),
       ]),
     ]);
   } };
@@ -1023,6 +1038,6 @@
     ]);
   } };
 
-  window.PAGES = { title, twousers, lea, leaplan, allornothing, odds, advice, checkup, verdict: verdictPage, why, bestmove, trail: trail2, podium: podium2,
+  window.PAGES = { backup3, title, twousers, lea, leaplan, allornothing, odds, advice, checkup, verdict: verdictPage, why, bestmove, trail: trail2, podium: podium2,
     coach, coachupload, coachmap, coachlist, coachresult, data, xgb, features, model: model2, test, hypothesis, feasible, models, close, b_best, b_models, b_calib };
 })();

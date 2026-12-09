@@ -55,8 +55,8 @@ window.TALK = {
      "sp": "A",
      "cue": "The three parts of the talk",
      "beat": 0.5,
-     "keys": "I: the founder · Nico: the coach · Fedor: how we built it",
-     "say": "I show the founder, Nico the coach, Fedor how we built it."
+     "keys": "I: the founder · Nico: the coach · Fedor: the close + Q&A on how we built it",
+     "say": "I show the founder, Nico the coach, and Fedor closes and takes your questions on how we built it."
     }
    ],
    "source": "App Home page: two doors, founder (Check-up) and coach (Coach view).",
@@ -364,9 +364,51 @@ window.TALK = {
    "caveat": "—"
   },
   {
+   "id": "close",
+   "title": "Where it fails, and close",
+   "section": "",
+   "theme": "paper",
+   "steps": [
+    {
+     "sp": "F",
+     "cue": "Not perfect: comics best, theatre + film weakest",
+     "beat": 0.7,
+     "keys": "how we built it → backup slides (489,000 campaigns · XGBoost · 86/100) · not perfect: best comics, weakest theatre & film · patterns, not causes",
+     "say": "How we built it, our own data on 489,000 campaigns and an XGBoost model right 86 times out of 100, is in our backup slides for your questions. It's not perfect. It works best for comics and is weakest for theatre and film. And it shows what funded campaigns had in common, not what made them work."
+    },
+    {
+     "sp": "F",
+     "cue": "Live · scan · Lea needs a compass",
+     "beat": 2,
+     "keys": "live on Streamlit Cloud · recalculates at every change · «scan the code and try it» · «Lea doesn't need luck. She needs a compass.» · thank you",
+     "say": "It runs live on Streamlit Cloud and recalculates every time you change your plan. Scan the code and try it. Lea doesn't need luck. She needs a compass. Thank you."
+    }
+   ],
+   "source": "docs/results.md, AUC within category by main category, 2025.",
+   "caveat": "Details (inputs, calibration, the range, the other models) are for the Q&A."
+  },
+  {
+   "id": "backup3",
+   "title": "Backup · Part 3 · How we built it",
+   "section": "Backup · How we built it",
+   "theme": "paper",
+   "backup": true,
+   "steps": [
+    {
+     "sp": "F",
+     "beat": 0,
+     "cue": "Backup: jump here in the Q&A",
+     "keys": "Q&A only · 19 data · 20 how the model decides · 21 test · 22 models",
+     "say": "Backup for the Q&A: the data, how the model decides, the test and the model comparison."
+    }
+   ],
+   "source": "Fedor's slides, moved to the backup on 9 December.",
+   "caveat": ""
+  },
+  {
    "id": "data",
    "title": "The data",
-   "section": "Part 3 · How we built it",
+   "section": "Backup · How we built it",
    "theme": "paper",
    "steps": [
     {
@@ -385,12 +427,13 @@ window.TALK = {
     }
    ],
    "source": "README (488,967 campaigns); docs/semantic_layer.md (85% / 47%).",
-   "caveat": "—"
+   "caveat": "—",
+   "backup": true
   },
   {
    "id": "xgb",
    "title": "How the model decides",
-   "section": "Part 3 · How we built it",
+   "section": "Backup · How we built it",
    "theme": "paper",
    "steps": [
     {
@@ -409,12 +452,13 @@ window.TALK = {
     }
    ],
    "source": "Tree: META['tree'] in app/models/meta.json (depth-3 tree, notebook 04 §8: 780 of 4,245 training campaigns funded on Lea's path). XGBoost: 400 trees, depth 3, learning rate 0.03 (notebook 03).",
-   "caveat": "The tree shown is the small explanation tree the app uses, built like the trees inside XGBoost; XGBoost adds up 400 of them."
+   "caveat": "The tree shown is the small explanation tree the app uses, built like the trees inside XGBoost; XGBoost adds up 400 of them.",
+   "backup": true
   },
   {
    "id": "test",
    "title": "Tested on the future",
-   "section": "Part 3 · How we built it",
+   "section": "Backup · How we built it",
    "theme": "paper",
    "steps": [
     {
@@ -433,12 +477,13 @@ window.TALK = {
     }
    ],
    "source": "data.js test; docs/results.md (XGBoost, 32 inputs, 43,904 training campaigns).",
-   "caveat": "Details (inputs, calibration, range, other models) are for the Q&A."
+   "caveat": "Details (inputs, calibration, range, other models) are for the Q&A.",
+   "backup": true
   },
   {
    "id": "models",
    "title": "Which model?",
-   "section": "Part 3 · How we built it",
+   "section": "Backup · How we built it",
    "theme": "paper",
    "steps": [
     {
@@ -457,31 +502,8 @@ window.TALK = {
     }
    ],
    "source": "docs/results.md, section 2 (AUC within category, test 2025): category rule 0.500, decision tree 0.823, logistic regression 0.857, random forest 0.858, XGBoost 0.859.",
-   "caveat": "The goal rule (monotone constraint) is beyond class. LightGBM (beyond class) 0.866: for the Q&A."
-  },
-  {
-   "id": "close",
-   "title": "Where it fails, and close",
-   "section": "",
-   "theme": "paper",
-   "steps": [
-    {
-     "sp": "F",
-     "cue": "Not perfect: comics best, theatre + film weakest",
-     "beat": 0.7,
-     "keys": "not perfect · best for comics · weakest for theatre and film · what funded campaigns had in common, not what made them work",
-     "say": "It's not perfect. It works best for comics and is weakest for theatre and film. And it shows what funded campaigns had in common, not what made them work."
-    },
-    {
-     "sp": "F",
-     "cue": "Live · scan · Lea needs a compass",
-     "beat": 2,
-     "keys": "live on Streamlit Cloud · recalculates at every change · «scan the code and try it» · «Lea doesn't need luck. She needs a compass.» · thank you",
-     "say": "It runs live on Streamlit Cloud and recalculates every time you change your plan. Scan the code and try it. Lea doesn't need luck. She needs a compass. Thank you."
-    }
-   ],
-   "source": "docs/results.md, AUC within category by main category, 2025.",
-   "caveat": "Details (inputs, calibration, the range, the other models) are for the Q&A."
+   "caveat": "The goal rule (monotone constraint) is beyond class. LightGBM (beyond class) 0.866: for the Q&A.",
+   "backup": true
   }
  ]
 };
